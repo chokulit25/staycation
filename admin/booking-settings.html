@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Settings - Staycation Haven Admin</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../shlogo.png">
+    <link rel="shortcut icon" href="../shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        /* White theme overrides */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        .bg-slate-800\/30 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(184, 134, 11, 0.2) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .text-white {
+            color: #1e293b !important;
+        }
+
+        .text-slate-400, .text-slate-300 {
+            color: #64748b !important;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        .bg-slate-700\/50 {
+            background-color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        /* Form input styling */
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        input[type="file"],
+        select,
+        textarea,
+        .form-input,
+        .bg-slate-600:not(button),
+        .bg-slate-700:not(button) {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important; /* amber-600 */
+            color: #92400e !important; /* amber-800 */
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus,
+        .form-input:focus,
+        .bg-slate-600:focus:not(button),
+        .bg-slate-700:focus:not(button) {
+            border-color: #B8860B !important;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+        }
+
+        ::placeholder {
+            color: #d97706 !important; /* amber-600 */
+        }
+
+        .placeholder-slate-400::placeholder {
+            color: #d97706 !important; /* amber-600 */
+        }
+
+        /* Modal styling */
+        .modal-content,
+        .bg-slate-800 {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important;
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* Modal headers and sections */
+        .bg-slate-700,
+        .bg-slate-700\/50 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        /* Button color standardization */
+        .bg-gray-600,
+        .bg-gray-500,
+        button[onclick*="closeModal"],
+        button[onclick*="cancel"] {
+            background-color: #ef4444 !important; /* red-500 */
+            border-color: #ef4444 !important;
+        }
+
+        .bg-gray-600:hover,
+        .bg-gray-500:hover,
+        button[onclick*="closeModal"]:hover,
+        button[onclick*="cancel"]:hover {
+            background-color: #dc2626 !important; /* red-600 */
+        }
+
+        .bg-green-500,
+        .btn-success,
+        button[onclick*="save"],
+        button[onclick*="Save"],
+        button[type="submit"]:not([onclick*="closeModal"]) {
+            background-color: #22c55e !important; /* green-500 */
+            border-color: #22c55e !important;
+        }
+
+        .bg-green-500:hover,
+        .btn-success:hover,
+        button[onclick*="save"]:hover,
+        button[onclick*="Save"]:hover,
+        button[type="submit"]:hover:not([onclick*="closeModal"]) {
+            background-color: #16a34a !important; /* green-600 */
+        }
+
+        /* Fix for remove buttons positioning */
+        button[onclick*="removeBlockedDate"] {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: auto !important;
+            height: auto !important;
+            padding: 0.5rem !important;
+            min-width: 2rem !important;
+            min-height: 2rem !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Ensure blocked date items are properly contained */
+        .blocked-date-item {
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        .blocked-date-item .flex {
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 1rem !important;
+        }
+
+        /* Fix navigation overflow */
+        nav .container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+        }
+
+        nav .flex {
+            min-width: max-content !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-slate-800/50 backdrop-blur-lg border-b border-slate-700/50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <img src="../shlogo.png" alt="Staycation Haven Logo" class="h-8 w-auto">
+                    <h1 class="text-xl font-bold text-white">Booking Settings</h1>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-amber-400" id="currentUser">Admin</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Admin Portal
+                    </a>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-2">Booking Time & Date Settings</h2>
+            <p class="text-slate-400">Control booking schedules and availability for all haven units</p>
+        </div>
+
+        <!-- Settings Tabs -->
+        <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 mb-6">
+            <div class="border-b border-slate-700/50">
+                <nav class="flex space-x-8 px-6">
+                    <button onclick="showTab('schedules')" id="tab-schedules" class="tab-button active py-4 px-2 border-b-2 border-amber-500 text-amber-400 font-medium">
+                        <i class="fas fa-clock mr-2"></i>Time Schedules
+                    </button>
+                    <button onclick="showTab('pricing')" id="tab-pricing" class="tab-button py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-white font-medium">
+                        <i class="fas fa-tag mr-2"></i>Pricing Control
+                    </button>
+                    <button onclick="showTab('availability')" id="tab-availability" class="tab-button py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-white font-medium">
+                        <i class="fas fa-calendar mr-2"></i>Date Availability
+                    </button>
+                    <button onclick="showTab('blocked')" id="tab-blocked" class="tab-button py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-white font-medium">
+                        <i class="fas fa-ban mr-2"></i>Blocked Dates
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Time Schedules Tab -->
+        <div id="content-schedules" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- 6 Hour Stay Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-clock text-amber-500 mr-2"></i>6 Hour Stay Schedule
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Check-in Time</label>
+                                <input type="time" id="checkin-6h" value="09:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Check-out Time</label>
+                                <input type="time" id="checkout-6h" value="15:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="bg-amber-50/10 border border-amber-500/20 rounded-lg p-3">
+                            <p class="text-amber-400 text-sm">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Current: Check-in at <span id="display-checkin-6h">9:00 AM</span>, Check-out at <span id="display-checkout-6h">3:00 PM</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 Hour Stay Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-clock text-amber-500 mr-2"></i>10 Hour Stay Schedule
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Check-in Time</label>
+                                <input type="time" id="checkin-10h" value="10:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">Check-out Time</label>
+                                <input type="time" id="checkout-10h" value="20:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="bg-amber-50/10 border border-amber-500/20 rounded-lg p-3">
+                            <p class="text-amber-400 text-sm">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Current: Check-in at <span id="display-checkin-10h">10:00 AM</span>, Check-out at <span id="display-checkout-10h">8:00 PM</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21 Hour Stay Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-moon text-amber-500 mr-2"></i>21 Hour Stay Schedule (Per Haven)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        
+                        <!-- Haven 1-3 -->
+                        <div class="space-y-3">
+                            <h4 class="text-white font-medium">Havens 1, 2, 3</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-in</label>
+                                    <input type="time" id="checkin-21h-123" value="12:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-out (next day)</label>
+                                    <input type="time" id="checkout-21h-123" value="09:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Current: 12:00 PM - 9:00 AM (+1)</p>
+                        </div>
+
+                        <!-- Haven 4, 5, 7 -->
+                        <div class="space-y-3">
+                            <h4 class="text-white font-medium">Havens 4, 5, 7</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-in</label>
+                                    <input type="time" id="checkin-21h-457" value="15:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-out (next day)</label>
+                                    <input type="time" id="checkout-21h-457" value="12:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Current: 3:00 PM - 12:00 PM (+1)</p>
+                        </div>
+
+                        <!-- Haven 8, 9 -->
+                        <div class="space-y-3">
+                            <h4 class="text-white font-medium">Havens 8, 9</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-in</label>
+                                    <input type="time" id="checkin-21h-89" value="18:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Check-out (next day)</label>
+                                    <input type="time" id="checkout-21h-89" value="15:00" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400">Current: 6:00 PM - 3:00 PM (+1)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-day Stay Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-calendar-alt text-amber-500 mr-2"></i>Multi-day Stay Schedule
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-white font-medium mb-3">Standard Schedule</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-2">Check-in Time</label>
+                                    <input type="time" id="checkin-multiday" value="15:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-400 mb-2">Check-out Time</label>
+                                    <input type="time" id="checkout-multiday" value="11:00" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium mb-3">Flexible Options</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="allow-early-checkin" class="mr-2 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Allow Early Check-in (11:00 AM)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="allow-late-checkout" class="mr-2 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Allow Late Check-out (2:00 PM)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="allow-custom-schedule" class="mr-2 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Allow Custom Schedule</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/10 border border-amber-500/20 rounded-lg p-3 mt-4">
+                        <p class="text-amber-400 text-sm">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Current: Standard check-in at <span id="display-checkin-multiday">3:00 PM</span>, check-out at <span id="display-checkout-multiday">11:00 AM</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="mt-8 text-center">
+                <button onclick="saveTimeSchedules()" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-xl transform hover:scale-105 transition">
+                    <i class="fas fa-save mr-2"></i>Save Time Schedules
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Control Tab -->
+        <div id="content-pricing" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Hourly Rates -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-peso-sign text-amber-500 mr-2"></i>Hourly Rates
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">6 Hours Stay</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-6h" value="999" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">10 Hours Stay</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-10h" value="1599" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Rates -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-calendar-day text-amber-500 mr-2"></i>Daily Rates
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">21 Hours - Weekday</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-21h-weekday" value="1799" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">21 Hours - Weekend (Fri-Sat)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-21h-weekend" value="1999" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Multi-day - Weekday</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-multiday-weekday" value="1799" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Multi-day - Weekend</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="price-multiday-weekend" value="1999" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Discount Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-percentage text-amber-500 mr-2"></i>Bulk Discount Settings
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Minimum Nights for Discount</label>
+                            <input type="number" id="discount-threshold" value="3" min="2" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Discounted Weekday Rate</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="discount-weekday" value="1599" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Discounted Weekend Rate</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="discount-weekend" value="1799" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Fees -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-plus-circle text-amber-500 mr-2"></i>Additional Fees
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Extra Guest Fee (per person)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="extra-guest-fee" value="300" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Applied to guests beyond 2 people</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Security Deposit</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="security-deposit" value="1000" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Refundable upon checkout</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Downpayment (per night)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">₱</span>
+                                <input type="number" id="downpayment-per-night" value="500" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Required to secure booking</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="mt-8 text-center">
+                <button onclick="savePricingSettings()" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-xl transform hover:scale-105 transition">
+                    <i class="fas fa-save mr-2"></i>Save Pricing Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Date Availability Tab -->
+        <div id="content-availability" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Booking Window Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-calendar-check text-amber-500 mr-2"></i>Booking Window
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Maximum Days in Advance</label>
+                            <input type="number" id="max-advance-days" value="60" min="1" max="365" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            <p class="text-xs text-slate-400 mt-1">How far ahead guests can book</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Minimum Notice Hours</label>
+                            <input type="number" id="min-notice-hours" value="2" min="0" max="48" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            <p class="text-xs text-slate-400 mt-1">Minimum hours before check-in</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Availability -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-calendar-week text-amber-500 mr-2"></i>Weekly Availability
+                    </h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-monday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Monday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-tuesday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Tuesday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-wednesday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Wednesday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-thursday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Thursday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-friday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Friday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-saturday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Saturday</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="allow-sunday" checked class="mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-slate-300">Sunday</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Seasonal Settings -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-leaf text-amber-500 mr-2"></i>Seasonal Availability
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-white font-medium mb-3">Holiday Periods</h4>
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-slate-400 mb-1">Christmas Period From</label>
+                                        <input type="date" id="christmas-start" value="2024-12-20" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-400 mb-1">Christmas Period To</label>
+                                        <input type="date" id="christmas-end" value="2025-01-05" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs text-slate-400 mb-1">Holy Week From</label>
+                                        <input type="date" id="holywk-start" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-slate-400 mb-1">Holy Week To</label>
+                                        <input type="date" id="holywk-end" class="w-full bg-slate-700/50 border border-slate-600 rounded px-2 py-1 text-white text-sm focus:border-amber-500 focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-medium mb-3">Holiday Settings</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="holiday-premium" class="mr-3 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Apply Premium Rates (+20%)</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="holiday-extended-stay" class="mr-3 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Require Minimum 2-Night Stay</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="holiday-advance-booking" class="mr-3 text-amber-500 focus:ring-amber-500">
+                                    <span class="text-slate-300">Require 7-Day Advance Booking</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="mt-8 text-center">
+                <button onclick="saveAvailabilitySettings()" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-xl transform hover:scale-105 transition">
+                    <i class="fas fa-save mr-2"></i>Save Availability Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Blocked Dates Tab -->
+        <div id="content-blocked" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Add Blocked Date -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-plus text-amber-500 mr-2"></i>Block New Dates
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Select Haven(s)</label>
+                            <select id="block-haven" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                                <option value="all">All Havens</option>
+                                <option value="1">Tower D - Haven 1</option>
+                                <option value="2">Tower D - Haven 2</option>
+                                <option value="3">Tower D - Haven 3</option>
+                                <option value="4">Tower D - Haven 4</option>
+                                <option value="5">Tower D - Haven 5</option>
+                                <option value="7">Tower D - Haven 7</option>
+                                <option value="8">Tower D - Haven 8</option>
+                                <option value="9">Tower A - Haven 9</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">From Date</label>
+                                <input type="date" id="block-from" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-400 mb-2">To Date</label>
+                                <input type="date" id="block-to" class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-400 mb-2">Reason</label>
+                            <input type="text" id="block-reason" placeholder="Maintenance, renovation, etc." class="w-full bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-amber-500 focus:outline-none placeholder-slate-400">
+                        </div>
+                        <button onclick="addBlockedDate()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition">
+                            <i class="fas fa-ban mr-2"></i>Block These Dates
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Current Blocked Dates -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-list text-amber-500 mr-2"></i>Currently Blocked Dates
+                    </h3>
+                    <div id="blocked-dates-list" class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Existing blocked dates will be populated here -->
+                        <div class="blocked-date-item bg-red-500/20 border border-red-500/30 rounded-lg p-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="text-white font-medium">Haven 1 - Dec 22-25, 2024</div>
+                                    <div class="text-red-400 text-sm">Christmas Period - High Demand</div>
+                                </div>
+                                <button onclick="removeBlockedDate('haven1-dec22')" class="text-red-400 hover:text-red-300 transition">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="blocked-date-item bg-red-500/20 border border-red-500/30 rounded-lg p-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="text-white font-medium">All Havens - Jan 15, 2025</div>
+                                    <div class="text-red-400 text-sm">Maintenance Day</div>
+                                </div>
+                                <button onclick="removeBlockedDate('all-jan15')" class="text-red-400 hover:text-red-300 transition">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Block Templates -->
+                <div class="bg-slate-800/30 backdrop-blur-lg rounded-xl border border-slate-700/50 p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4">
+                        <i class="fas fa-magic text-amber-500 mr-2"></i>Quick Block Templates
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <button onclick="applyTemplate('maintenance')" class="template-btn bg-slate-700 hover:bg-slate-600 text-white p-4 rounded-lg border border-slate-600 transition text-center">
+                            <i class="fas fa-tools text-amber-500 mb-2 text-xl block"></i>
+                            <div class="font-medium">Monthly Maintenance</div>
+                            <div class="text-xs text-slate-400">Block 1st of every month</div>
+                        </button>
+                        <button onclick="applyTemplate('christmas')" class="template-btn bg-slate-700 hover:bg-slate-600 text-white p-4 rounded-lg border border-slate-600 transition text-center">
+                            <i class="fas fa-tree text-green-500 mb-2 text-xl block"></i>
+                            <div class="font-medium">Christmas Period</div>
+                            <div class="text-xs text-slate-400">Dec 20 - Jan 5</div>
+                        </button>
+                        <button onclick="applyTemplate('newyear')" class="template-btn bg-slate-700 hover:bg-slate-600 text-white p-4 rounded-lg border border-slate-600 transition text-center">
+                            <i class="fas fa-fireworks text-amber-500 mb-2 text-xl block"></i>
+                            <div class="font-medium">New Year</div>
+                            <div class="text-xs text-slate-400">Dec 31 - Jan 2</div>
+                        </button>
+                        <button onclick="applyTemplate('custom')" class="template-btn bg-slate-700 hover:bg-slate-600 text-white p-4 rounded-lg border border-slate-600 transition text-center">
+                            <i class="fas fa-calendar-plus text-amber-500 mb-2 text-xl block"></i>
+                            <div class="font-medium">Custom Period</div>
+                            <div class="text-xs text-slate-400">Set your own dates</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-slate-800 rounded-xl p-6 max-w-md mx-4">
+            <div class="text-center">
+                <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                <h3 class="text-xl font-bold text-white mb-2">Settings Saved!</h3>
+                <p class="text-slate-400 mb-4" id="successMessage">Your booking settings have been updated successfully.</p>
+                <button onclick="closeSuccessModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-lg transition">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/booking-settings.js"></script>
+</body>
+</html>

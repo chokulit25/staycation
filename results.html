@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="shlogo.png">
+    <link rel="shortcut icon" href="shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Swiper CSS and JS for mobile carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Leaflet CSS and JS for interactive map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        /* Logo-matching color overrides - Comprehensive */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        /* Background gradient override */
+        .bg-gradient-to-br { background: linear-gradient(135deg, #f5f3e7 0%, #e8dcc6 50%, #B8860B 100%) !important; }
+        .haven-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .haven-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .haven-image {
+            transition: all 0.3s ease;
+        }
+        
+        .haven-card:hover .haven-image {
+            transform: scale(1.05);
+        }
+        
+        .map-container {
+            min-height: 400px;
+        }
+        
+        @media (max-width: 768px) {
+            .map-container {
+                min-height: 300px;
+            }
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+            min-height: 100vh;
+        }
+        
+        .content-overlay {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Custom map styling */
+        #mapView {
+            border-radius: 0;
+        }
+        
+        /* Custom marker styling for Leaflet */
+        .custom-marker {
+            background-color: #f59e0b;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+
+        .custom-marker:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* Blur-up lazy loading effect */
+        .lazy-image-blur {
+            filter: blur(10px);
+            opacity: 0.7;
+            transition: filter 0.4s ease, opacity 0.4s ease;
+        }
+
+        .lazy-image-blur.loaded {
+            filter: blur(0);
+            opacity: 1;
+        }
+        
+        /* Leaflet popup customization */
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .leaflet-popup-content {
+            margin: 16px;
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-3 md:px-6 py-3 md:py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html#top" class="flex items-center">
+                    <img src="shlogo.png" alt="Staycation Haven Logo" class="h-8 md:h-10 w-auto mr-2 md:mr-3">
+                    <span class="text-lg md:text-2xl font-bold bg-gradient-to-r from-amber-500 to-yellow-600 bg-clip-text text-transparent">
+                        Staycation Haven
+                    </span>
+                </a>
+                <div class="flex items-center space-x-3 md:space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-amber-500 transition text-sm md:text-base">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Summary -->
+    <section class="bg-white border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex flex-wrap items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800 mb-2">Available Havens</h1>
+                    <div class="text-sm text-gray-600" id="searchSummary">
+                        <!-- Search parameters will be populated here -->
+                    </div>
+                </div>
+                <div class="text-sm text-gray-500">
+                    <span id="resultsCount">0</span> properties found
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Haven Cards -->
+            <div class="lg:col-span-2">
+                <div class="space-y-6" id="havenResults">
+                    <!-- Haven cards will be populated here -->
+                </div>
+                
+                <!-- No Results -->
+                <div id="noResults" class="text-center py-16 hidden">
+                    <i class="fas fa-search text-gray-300 text-6xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-gray-600 mb-2">No Havens Found</h3>
+                    <p class="text-gray-500 mb-6">Try adjusting your search criteria or dates</p>
+                    <a href="index.html" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transition">
+                        Back to Search
+                    </a>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-4 border-b border-gray-200">
+                            <h3 class="font-semibold text-gray-800">Location</h3>
+                            <p class="text-sm text-gray-600" id="locationName">MPlace South Triangle</p>
+                            <p class="text-xs text-gray-500" id="locationAddress">Mother Ignacia Ave, Diliman, Quezon City</p>
+                        </div>
+                        <div class="map-container relative">
+                            <div id="mapView" class="w-full h-full min-h-[400px]"></div>
+                            <div id="mapLoading" class="absolute inset-0 bg-gray-100 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <i class="fas fa-spinner fa-spin text-4xl mb-2"></i>
+                                    <p>Loading Map...</p>
+                                    <p class="text-xs">MPlace South Triangle<br>Mother Ignacia Ave, Diliman<br>Quezon City</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database-Connected Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <h2 id="modalTitle" class="text-2xl font-bold text-amber-800">
+                    <i class="fas fa-calendar-check mr-3"></i>Book Your Stay
+                </h2>
+                <button onclick="window.bookingSystem?.closeBookingModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <form id="bookingForm" class="p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-amber-800 border-b border-amber-200 pb-2">
+                            <i class="fas fa-user mr-2"></i>Guest Information
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" name="guestFirstName" id="guestFirstName" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" name="guestLastName" id="guestLastName" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" name="guestEmail" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" name="guestPhone" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Number of Guests (Max 4 guests)</label>
+
+                            <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-200" data-booking-guest-type="adults">
+                                <div>
+                                    <div class="font-medium text-gray-900">Adults</div>
+                                    <div class="text-xs text-gray-500">Ages 18 or above</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="bookingAdultsMinus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                    <span id="bookingAdultsCount" class="font-semibold text-gray-900 min-w-[16px] text-center">1</span>
+                                    <button type="button" id="bookingAdultsPlus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M6 1v10M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center mb-4 pb-4 border-b border-gray-200" data-booking-guest-type="children">
+                                <div>
+                                    <div class="font-medium text-gray-900">Children</div>
+                                    <div class="text-xs text-gray-500">Ages 4 – 17 (FREE)</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="bookingChildrenMinus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                    <span id="bookingChildrenCount" class="font-semibold text-gray-900 min-w-[16px] text-center">0</span>
+                                    <button type="button" id="bookingChildrenPlus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M6 1v10M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between items-center" data-booking-guest-type="infants">
+                                <div>
+                                    <div class="font-medium text-gray-900">Infants</div>
+                                    <div class="text-xs text-gray-500">Ages 0 – 3 (FREE)</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="bookingInfantsMinus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                    <span id="bookingInfantsCount" class="font-semibold text-gray-900 min-w-[16px] text-center">0</span>
+                                    <button type="button" id="bookingInfantsPlus" class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:1.5">
+                                            <path d="M6 1v10M1 6h10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-xs text-gray-600 bg-blue-50 p-2 rounded">
+                                <i class="fas fa-info-circle text-blue-600 mr-1"></i>
+                                Children 10 years old and below are FREE. Max 4 guests (adults + children).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-amber-800 border-b border-amber-200 pb-2">
+                            <i class="fas fa-calendar mr-2"></i>Booking Details
+                        </h3>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Selected Haven</label>
+                            <div id="selectedHavenDisplay" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-gray-700 font-medium">
+                                Please select a haven from the gallery
+                            </div>
+                            <input type="hidden" name="haven" id="selectedHavenId" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Stay Type *</label>
+                            <select id="bookingStayType" name="stayType" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                                <option value="">Select stay type</option>
+                                <option value="10h">10 Hours - ₱1,599</option>
+                                <option value="21h">21 Hours - ₱1,799 (weekday) / ₱1,999 (Fri-Sat)</option>
+                                <option value="multiday">Multi-Day Stay</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Check-in Date *</label>
+                                <input type="date" id="checkInDate" name="checkInDate" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Check-out Date *</label>
+                                <input type="date" id="checkOutDate" name="checkOutDate" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Check-in Time *</label>
+                                <input type="time" id="checkInTime" name="checkInTime" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Check-out Time *</label>
+                                <input type="time" id="checkOutTime" name="checkOutTime" readonly
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-700 cursor-not-allowed">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-6 border-2 border-amber-300 shadow-lg">
+                    <h3 class="text-lg font-semibold text-amber-800 mb-4 border-b border-amber-300 pb-2">
+                        <i class="fas fa-calculator mr-2"></i>Pricing Summary
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Room Rate:</span>
+                            <span id="baseRate" class="font-bold text-gray-900">₱0</span>
+                        </div>
+
+                        <div class="flex justify-between items-center" id="extraGuestFeeRow" style="display: none;">
+                            <span class="text-gray-700">Extra Guest Fee:</span>
+                            <span id="extraGuestFee" class="font-bold text-gray-900">₱0</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Security Deposit:</span>
+                            <span id="securityDeposit" class="font-bold text-gray-900">₱1,000</span>
+                        </div>
+
+                        <div class="mt-2 text-xs text-gray-600 bg-yellow-50 border border-yellow-200 rounded p-2">
+                            <i class="fas fa-info-circle text-yellow-600 mr-1"></i>
+                            Note: Security deposit is refundable the next day upon checkout if no missing/broken items.
+                        </div>
+
+                        <div class="border-t-2 border-amber-300 my-3"></div>
+
+                        <div class="text-center text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">
+                            Payment
+                        </div>
+
+                        <div class="flex justify-between items-center bg-green-50 border-2 border-green-300 rounded-lg p-3">
+                            <span class="text-green-800 font-semibold">Downpayment (Pay Online):</span>
+                            <span id="downpayment" class="font-bold text-green-700 text-lg">₱500</span>
+                        </div>
+
+                        <div class="flex justify-between items-center bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <span class="text-blue-800 font-medium">Remaining Balance (Pay Upon Check-in):</span>
+                            <span id="remainingBalance" class="font-bold text-blue-700 text-lg">₱0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end space-x-4">
+                    <button type="button" onclick="window.bookingSystem?.closeBookingModal()"
+                            class="px-6 py-3 bg-gray-300 text-gray-700 rounded-xl hover:bg-gray-400 transition">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                            class="px-8 py-3 bg-gradient-to-r from-amber-500 to-yellow-500 text-white rounded-xl font-semibold hover:shadow-lg transition">
+                        <i class="fas fa-arrow-right mr-2"></i>Next
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="results.js"></script>
+    <script src="js/booking-system.js"></script>
+</body>
+</html>

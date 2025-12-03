@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "action": "test_action",
+        "details": "This is a test activity",
+        "created_at": "2025-09-17 03:01:59"
+    },
+    {
+        "id": 2,
+        "user_id": 1,
+        "action": "profile_update",
+        "details": "Profile updated via API test",
+        "created_at": "2025-09-17 03:06:07"
+    },
+    {
+        "id": 3,
+        "user_id": 1,
+        "action": "password_change",
+        "details": "Password changed via API test",
+        "created_at": "2025-09-17 03:06:07"
+    }
+]

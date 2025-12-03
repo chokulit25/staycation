@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Deliverables Fetch</title>
+</head>
+<body>
+    <h2>Testing Deliverables API Fetch</h2>
+    <p>Pending Deliverables Count: <strong id="count">Loading...</strong></p>
+    <button onclick="testFetch()">Test Fetch Again</button>
+
+    <h3>Console Output:</h3>
+    <pre id="output"></pre>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            output.textContent += message + '\n';
+            console.log(message);
+        }
+
+        async function testFetch() {
+            const countElement = document.getElementById('count');
+            countElement.textContent = 'Loading...';
+            document.getElementById('output').textContent = '';
+
+            try {
+                log('🚀 Starting fetch...');
+                log('URL: php/api/deliverables.php?action=today');
+
+                const response = await fetch('php/api/deliverables.php?action=today');
+                log('✅ Fetch completed');
+                log('Response status: ' + response.status);
+                log('Response ok: ' + response.ok);
+
+                const text = await response.text();
+                log('Raw response: ' + text.substring(0, 200));
+
+                const result = JSON.parse(text);
+                log('Parsed JSON: ' + JSON.stringify(result, null, 2));
+
+                if (result.success && result.data) {
+                    const count = result.data.length;
+                    log('✅ Found ' + count + ' bookings with deliverables');
+                    countElement.textContent = count;
+                    countElement.style.color = 'green';
+                } else {
+                    log('❌ No data in response');
+                    countElement.textContent = 'Error: No data';
+                    countElement.style.color = 'red';
+                }
+            } catch (error) {
+                log('❌ Error: ' + error.message);
+                countElement.textContent = 'Error: ' + error.message;
+                countElement.style.color = 'red';
+            }
+        }
+
+        // Auto-run on page load
+        window.addEventListener('DOMContentLoaded', testFetch);
+    </script>
+</body>
+</html>

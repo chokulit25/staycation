@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Booking Form - Add-ons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl font-bold mb-4">Test Add-ons Submission</h1>
+
+    <div class="space-y-4">
+        <div class="border p-4 rounded">
+            <h3 class="font-bold mb-2">Select Add-ons:</h3>
+            <div class="space-y-2">
+                <div class="flex items-center gap-4">
+                    <label class="flex-1">Pool Pass (₱150)</label>
+                    <button onclick="updateQty('poolPass', -1)" class="px-3 py-1 bg-red-500 text-white rounded">-</button>
+                    <span id="poolPass_qty" class="w-8 text-center">0</span>
+                    <button onclick="updateQty('poolPass', 1)" class="px-3 py-1 bg-green-500 text-white rounded">+</button>
+                </div>
+                <div class="flex items-center gap-4">
+                    <label class="flex-1">Towels (₱50)</label>
+                    <button onclick="updateQty('towels', -1)" class="px-3 py-1 bg-red-500 text-white rounded">-</button>
+                    <span id="towels_qty" class="w-8 text-center">0</span>
+                    <button onclick="updateQty('towels', 1)" class="px-3 py-1 bg-green-500 text-white rounded">+</button>
+                </div>
+                <div class="flex items-center gap-4">
+                    <label class="flex-1">Bath Robe (₱100)</label>
+                    <button onclick="updateQty('bathRobe', -1)" class="px-3 py-1 bg-red-500 text-white rounded">-</button>
+                    <span id="bathRobe_qty" class="w-8 text-center">0</span>
+                    <button onclick="updateQty('bathRobe', 1)" class="px-3 py-1 bg-green-500 text-white rounded">+</button>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="testSubmit()" class="bg-blue-500 text-white px-6 py-3 rounded font-bold">
+            Test Submit to API
+        </button>
+
+        <div id="result" class="border p-4 rounded bg-gray-100 hidden">
+            <h3 class="font-bold mb-2">Result:</h3>
+            <pre id="resultText" class="whitespace-pre-wrap"></pre>
+        </div>
+    </div>
+
+    <script>
+        let addons = {
+            poolPass: 0,
+            towels: 0,
+            bathRobe: 0
+        };
+
+        function updateQty(type, change) {
+            addons[type] = Math.max(0, addons[type] + change);
+            document.getElementById(type + '_qty').textContent = addons[type];
+        }
+
+        async function testSubmit() {
+            const selectedAddOns = [];
+            const prices = {poolPass: 150, towels: 50, bathRobe: 100};
+            const names = {poolPass: 'Pool Pass', towels: 'Towels', bathRobe: 'Bath Robe'};
+
+            Object.keys(addons).forEach(type => {
+                if (addons[type] > 0) {
+                    selectedAddOns.push({
+                        name: names[type],
+                        price: prices[type],
+                        quantity: addons[type]
+                    });
+                }
+            });
+
+            const formData = new FormData();
+            formData.append('haven', 1);
+            formData.append('guestName', 'Test Guest');
+            formData.append('guestEmail', 'test@test.com');
+            formData.append('guestPhone', '1234567890');
+            formData.append('checkInDate', '2025-10-10');
+            formData.append('check_in_time', '14:00');
+            formData.append('checkOutDate', '2025-10-10');
+            formData.append('check_out_time', '20:00');
+            formData.append('duration_type', '6h');
+            formData.append('guest_count', 1);
+            formData.append('specialRequests', 'Test booking');
+
+            if (selectedAddOns.length > 0) {
+                formData.append('add_ons', JSON.stringify(selectedAddOns));
+                console.log('Sending add-ons:', selectedAddOns);
+            }
+
+            try {
+                const response = await fetch('php/api/bookings.php?action=create', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                document.getElementById('result').classList.remove('hidden');
+                document.getElementById('resultText').textContent = JSON.stringify(result, null, 2);
+
+                if (result.success) {
+                    alert('Booking created! ID: ' + result.booking_id + '\n\nNow go to CSR Dashboard and view this booking!');
+                }
+            } catch (error) {
+                document.getElementById('result').classList.remove('hidden');
+                document.getElementById('resultText').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Assistance Entries API</title>
+</head>
+<body>
+    <h1>Test Assistance Entries API</h1>
+    <button onclick="testAPI()">Test Fetch Assistance Entries</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = 'Fetching...';
+
+            try {
+                const response = await fetch('../php/api/assistance_entries.php?action=list');
+                console.log('Response status:', response.status);
+
+                const text = await response.text();
+                console.log('Raw response:', text);
+
+                try {
+                    const result = JSON.parse(text);
+                    resultDiv.textContent = JSON.stringify(result, null, 2);
+                } catch (e) {
+                    resultDiv.textContent = 'Error parsing JSON:\n' + text;
+                }
+            } catch (error) {
+                resultDiv.textContent = 'Fetch error: ' + error.message;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

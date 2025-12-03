@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test CSR Dashboard Fix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-800 text-white p-8">
+    <h1 class="text-2xl mb-4">Test CSR Dashboard Fixes</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <button onclick="testBookingDetail()" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded">
+            Test Booking Detail API (BK0433)
+        </button>
+        <button onclick="testPaymentProofModal()" class="bg-green-500 hover:bg-green-600 px-4 py-2 rounded">
+            Test Payment Proof Modal
+        </button>
+        <button onclick="testCSSOverrides()" class="bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded">
+            Test CSS Issues
+        </button>
+        <button onclick="testViewButton()" class="bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded">
+            Test View Button (BK0433)
+        </button>
+    </div>
+
+    <div id="result" class="mt-4 p-4 bg-gray-700 rounded"></div>
+
+    <!-- Payment Modal (same structure as CSR dashboard) -->
+    <div id="paymentModal" class="fixed inset-0 modal-overlay hidden z-50 flex items-center justify-center">
+        <div class="modal-content rounded-2xl p-8 max-w-lg w-full m-4 bg-gray-800 border border-gray-600">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-white">Payment Proof</h2>
+                <button onclick="closeModal('paymentModal')" class="text-slate-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="text-center mb-6">
+                <div class="bg-slate-700 rounded-lg p-8 mb-4">
+                    <i class="fas fa-image text-6xl text-slate-500 mb-4"></i>
+                    <p class="text-slate-400">Screenshot placeholder</p>
+                    <p class="text-xs text-slate-500 mt-2" id="paymentFileName">loading...</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-4">
+                <button onclick="alert('Rejected')" class="bg-red-500 hover:bg-red-600 px-6 py-3 text-white rounded-xl">
+                    <i class="fas fa-times mr-2"></i>Reject
+                </button>
+                <button onclick="alert('Approved')" class="bg-green-500 hover:bg-green-600 px-6 py-3 text-white rounded-xl">
+                    <i class="fas fa-check mr-2"></i>Approve
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function testBookingDetail() {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p class="text-yellow-400">Testing booking detail API...</p>';
+
+        fetch('php/api/csr.php?action=booking_detail&booking_id=BK0433')
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(result => {
+                console.log('API Response:', result);
+                resultDiv.innerHTML = `
+                    <h3 class="text-green-400 font-bold mb-2">✅ API Test Results:</h3>
+                    <pre class="text-sm text-gray-300 bg-gray-900 p-2 rounded overflow-auto">${JSON.stringify(result, null, 2)}</pre>
+                `;
+
+                if (result.success && result.booking) {
+                    resultDiv.innerHTML += `
+                        <div class="mt-4 p-3 bg-green-900 border border-green-600 rounded">
+                            <p class="text-green-400">✅ Booking found: ${result.booking.booking_id}</p>
+                            <p class="text-green-400">✅ Guest: ${result.booking.guest_name}</p>
+                            <p class="text-green-400">✅ Payment proof: ${result.booking.payment_proof ? 'Available' : 'Not available'}</p>
+                        </div>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p class="text-red-400">❌ Error: ${error.message}</p>`;
+            });
+    }
+
+    function testPaymentProofModal() {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p class="text-yellow-400">Testing payment proof modal functionality...</p>';
+
+        fetch('php/api/csr.php?action=booking_detail&booking_id=BK0433')
+            .then(response => response.json())
+            .then(result => {
+                if (result.success && result.booking) {
+                    const booking = result.booking;
+
+                    // Test modal structure
+                    const modal = document.getElementById('paymentModal');
+                    const imageContainer = modal.querySelector('.bg-slate-700');
+                    const fileName = modal.querySelector('#paymentFileName');
+
+                    if (!modal) {
+                        resultDiv.innerHTML = '<p class="text-red-400">❌ Modal not found</p>';
+                        return;
+                    }
+
+                    if (!imageContainer) {
+                        resultDiv.innerHTML = '<p class="text-red-400">❌ Image container not found</p>';
+                        return;
+                    }
+
+                    resultDiv.innerHTML = `
+                        <div class="p-3 bg-green-900 border border-green-600 rounded mb-4">
+                            <p class="text-green-400">✅ Modal structure: OK</p>
+                            <p class="text-green-400">✅ Image container: Found</p>
+                            <p class="text-green-400">✅ File name element: ${fileName ? 'Found' : 'Not found'}</p>
+                        </div>
+                    `;
+
+                    // Test payment proof display
+                    if (booking.payment_proof && booking.payment_proof.trim() !== '') {
+                        imageContainer.innerHTML = `
+                            <img src="${booking.payment_proof}" alt="Payment Proof"
+                                 class="max-w-full h-auto rounded border shadow-lg"
+                                 style="max-height: 400px; object-fit: contain;"
+                                 onload="document.getElementById('result').innerHTML += '<p class=\\"text-green-400\\">✅ Payment proof image loaded successfully</p>'"
+                                 onerror="document.getElementById('result').innerHTML += '<p class=\\"text-red-400\\">❌ Failed to load payment proof image</p>'">
+                        `;
+                        if (fileName) {
+                            fileName.textContent = `Booking ${booking.booking_id} - Payment Proof`;
+                        }
+
+                        resultDiv.innerHTML += '<p class="text-green-400">✅ Payment proof loaded into modal</p>';
+
+                        // Show modal
+                        openModal('paymentModal');
+                        resultDiv.innerHTML += '<p class="text-green-400">✅ Modal opened successfully</p>';
+                    } else {
+                        resultDiv.innerHTML += '<p class="text-yellow-400">⚠️ No payment proof available for this booking</p>';
+                    }
+                } else {
+                    resultDiv.innerHTML = '<p class="text-red-400">❌ Failed to fetch booking details</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p class="text-red-400">❌ Error: ${error.message}</p>`;
+            });
+    }
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove('hidden');
+        }
+    }
+
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add('hidden');
+        }
+    }
+
+    function testCSSOverrides() {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p class="text-yellow-400">Testing CSS styling issues...</p>';
+
+        const modal = document.getElementById('paymentModal');
+        const imageContainer = modal.querySelector('.bg-slate-700');
+
+        if (imageContainer) {
+            const computedStyles = window.getComputedStyle(imageContainer);
+            const bgColor = computedStyles.backgroundColor;
+            const borderColor = computedStyles.borderColor;
+
+            resultDiv.innerHTML += `
+                <div class="mt-4 p-3 bg-blue-900 border border-blue-600 rounded">
+                    <h4 class="text-blue-400 font-bold">CSS Test Results:</h4>
+                    <p class="text-blue-300">Background Color: ${bgColor}</p>
+                    <p class="text-blue-300">Border Color: ${borderColor}</p>
+                    <p class="text-blue-300">Expected: Dark slate-700 background (rgb(51, 65, 85))</p>
+                </div>
+            `;
+
+            // Check if it's the correct dark color
+            if (bgColor.includes('51') && bgColor.includes('65') && bgColor.includes('85')) {
+                resultDiv.innerHTML += '<p class="text-green-400">✅ CSS styling is correct - dark background preserved</p>';
+            } else if (bgColor.includes('255') || bgColor.includes('95%')) {
+                resultDiv.innerHTML += '<p class="text-red-400">❌ CSS override detected - background is too light</p>';
+            } else {
+                resultDiv.innerHTML += '<p class="text-yellow-400">⚠️ Background color may need adjustment</p>';
+            }
+        } else {
+            resultDiv.innerHTML += '<p class="text-red-400">❌ Image container not found</p>';
+        }
+    }
+
+    function testViewButton() {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p class="text-yellow-400">Testing View button functionality...</p>';
+
+        fetch('php/api/csr.php?action=booking_detail&booking_id=BK0433')
+            .then(response => response.json())
+            .then(result => {
+                if (result.success && result.booking) {
+                    resultDiv.innerHTML = `
+                        <div class="p-3 bg-green-900 border border-green-600 rounded">
+                            <p class="text-green-400">✅ View button test successful!</p>
+                            <p class="text-green-400">✅ Booking ${result.booking.booking_id} data retrieved</p>
+                            <p class="text-green-400">✅ Guest: ${result.booking.guest_name}</p>
+                            <p class="text-green-400">✅ Status: ${result.booking.status}</p>
+                            <p class="text-green-400">✅ Total: ₱${result.booking.total_amount}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = '<p class="text-red-400">❌ Failed to fetch booking details for View button test</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p class="text-red-400">❌ Error: ${error.message}</p>`;
+            });
+    }
+    </script>
+</body>
+</html>

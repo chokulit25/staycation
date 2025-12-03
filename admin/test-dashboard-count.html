@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Dashboard Count</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .count { font-size: 48px; font-weight: bold; color: #B8860B; }
+        #console { background: #f0f0f0; padding: 10px; margin-top: 20px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h2>Test Deliverables Count</h2>
+    <p>Pending Deliverables: <span class="count" id="count">0</span></p>
+
+    <h3>Console:</h3>
+    <div id="console"></div>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+
+        function log(msg) {
+            console.log(msg);
+            consoleDiv.textContent += msg + '\n';
+        }
+
+        log('Script started');
+
+        async function updateCount() {
+            log('Fetching from API...');
+
+            try {
+                const response = await fetch('../php/api/deliverables.php?action=today');
+                log('Response received: ' + response.status);
+
+                const result = await response.json();
+                log('JSON parsed: ' + JSON.stringify(result, null, 2));
+
+                if (result.success && result.data) {
+                    const count = result.data.length;
+                    log('Count: ' + count);
+                    document.getElementById('count').textContent = count;
+                } else {
+                    log('No data in response');
+                }
+            } catch (error) {
+                log('ERROR: ' + error.message);
+            }
+        }
+
+        // Run on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            log('DOMContentLoaded');
+            updateCount();
+        });
+    </script>
+</body>
+</html>

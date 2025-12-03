@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Dashboard - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../shlogo.png">
+    <link rel="shortcut icon" href="../shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        /* White theme overrides */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        .dashboard-card, .stat-card, .stat-card-green, .stat-card-blue, .stat-card-red {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(184, 134, 11, 0.2) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .text-white {
+            color: #1e293b !important;
+        }
+
+        .text-slate-400, .text-slate-300 {
+            color: #64748b !important;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        .bg-slate-800\/50, .bg-slate-700\/50 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+        }
+
+        /* Form input styling */
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        input[type="file"],
+        select,
+        textarea,
+        .form-input,
+        .bg-slate-600:not(button),
+        .bg-slate-700:not(button) {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important; /* amber-600 */
+            color: #92400e !important; /* amber-800 */
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus,
+        .form-input:focus,
+        .bg-slate-600:focus:not(button),
+        .bg-slate-700:focus:not(button) {
+            border-color: #B8860B !important;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+        }
+
+        ::placeholder {
+            color: #d97706 !important; /* amber-600 */
+        }
+
+        .placeholder-slate-400::placeholder {
+            color: #d97706 !important; /* amber-600 */
+        }
+
+        /* Modal styling */
+        .modal-content,
+        .bg-slate-800 {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important;
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* Modal headers and sections */
+        .bg-slate-700,
+        .bg-slate-700\/50 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        /* Button color standardization */
+        .bg-gray-600,
+        .bg-gray-500,
+        button[onclick*="closeModal"],
+        button[onclick*="cancel"] {
+            background-color: #ef4444 !important; /* red-500 */
+            border-color: #ef4444 !important;
+        }
+
+        .bg-gray-600:hover,
+        .bg-gray-500:hover,
+        button[onclick*="closeModal"]:hover,
+        button[onclick*="cancel"]:hover {
+            background-color: #dc2626 !important; /* red-600 */
+        }
+
+        .bg-green-500,
+        .btn-success,
+        button[onclick*="save"],
+        button[onclick*="Save"],
+        button[type="submit"]:not([onclick*="closeModal"]) {
+            background-color: #22c55e !important; /* green-500 */
+            border-color: #22c55e !important;
+        }
+
+        .bg-green-500:hover,
+        .btn-success:hover,
+        button[onclick*="save"]:hover,
+        button[onclick*="Save"]:hover,
+        button[type="submit"]:hover:not([onclick*="closeModal"]) {
+            background-color: #16a34a !important; /* green-600 */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-slate-800/50 backdrop-blur-lg border-b border-slate-700/50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <img src="../shlogo.png" alt="Staycation Haven Logo" class="h-8 w-auto">
+                    <h1 class="text-xl font-bold text-white">Marketing Dashboard</h1>
+                    <span class="text-slate-400">|</span>
+                    <a href="owner-dashboard.html" class="text-amber-400 hover:text-amber-300 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('addCampaignModal')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-plus mr-2"></i>Add Campaign
+                    </button>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Marketing Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="stat-card p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Total Spend</p>
+                        <p class="text-2xl font-bold text-white" id="totalSpend">₱15,000</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-money-bill-wave text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card-green p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Total Revenue</p>
+                        <p class="text-2xl font-bold text-white" id="totalRevenue">₱52,500</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-chart-line text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card-blue p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Average ROAS</p>
+                        <p class="text-2xl font-bold text-white" id="averageRoas">3.5x</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-percentage text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card-red p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Active Campaigns</p>
+                        <p class="text-2xl font-bold text-white" id="activeCampaigns">4</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-full">
+                        <i class="fas fa-rocket text-red-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights Panel -->
+        <div class="dashboard-card rounded-xl p-6 mb-8">
+            <div class="flex items-center mb-6">
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-full mr-4">
+                    <i class="fas fa-robot text-white text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-white">AI Marketing Insights</h3>
+                    <p class="text-slate-400">Automated recommendations based on your campaign performance</p>
+                </div>
+            </div>
+
+            <div id="aiInsights" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- AI insights will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- ROAS Chart -->
+            <div class="dashboard-card rounded-xl p-6">
+                <h3 class="text-xl font-semibold text-white mb-4">
+                    <i class="fas fa-chart-bar text-amber-500 mr-2"></i>ROAS by Campaign
+                </h3>
+                <canvas id="roasChart" height="300"></canvas>
+            </div>
+
+            <!-- Spend vs Revenue -->
+            <div class="dashboard-card rounded-xl p-6">
+                <h3 class="text-xl font-semibold text-white mb-4">
+                    <i class="fas fa-chart-area text-amber-500 mr-2"></i>Spend vs Revenue
+                </h3>
+                <canvas id="spendRevenueChart" height="300"></canvas>
+            </div>
+        </div>
+
+        <!-- Campaign Management -->
+        <div class="dashboard-card rounded-xl p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-white">
+                    <i class="fas fa-list text-amber-500 mr-2"></i>Campaign Performance
+                </h3>
+                <div class="flex space-x-2">
+                    <select id="platformFilter" class="form-input px-4 py-2 rounded-lg">
+                        <option value="">All Platforms</option>
+                        <option value="Facebook Ads">Facebook Ads</option>
+                        <option value="Google Ads">Google Ads</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="TikTok">TikTok</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="admin-table rounded-lg overflow-hidden">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left">
+                            <th class="p-4 text-slate-300">Campaign</th>
+                            <th class="p-4 text-slate-300">Platform</th>
+                            <th class="p-4 text-slate-300">Spend</th>
+                            <th class="p-4 text-slate-300">Revenue</th>
+                            <th class="p-4 text-slate-300">ROAS</th>
+                            <th class="p-4 text-slate-300">Status</th>
+                            <th class="p-4 text-slate-300">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="campaignsTable">
+                        <!-- Campaigns will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Campaign Modal -->
+    <div id="addCampaignModal" class="fixed inset-0 modal-overlay hidden z-50 flex items-center justify-center">
+        <div class="modal-content rounded-2xl p-8 max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold text-white mb-6">Add New Campaign</h2>
+            
+            <form id="addCampaignForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Campaign Name</label>
+                        <input type="text" name="campaignName" required class="form-input w-full px-4 py-3 rounded-xl text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Platform</label>
+                        <select name="platform" required class="form-input w-full px-4 py-3 rounded-xl text-white">
+                            <option value="">Select Platform</option>
+                            <option value="Facebook Ads">Facebook Ads</option>
+                            <option value="Google Ads">Google Ads</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="TikTok">TikTok</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Spend Amount (₱)</label>
+                        <input type="number" name="spend" required class="form-input w-full px-4 py-3 rounded-xl text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Generated Revenue (₱)</label>
+                        <input type="number" name="revenue" required class="form-input w-full px-4 py-3 rounded-xl text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Campaign Date</label>
+                    <input type="date" name="date" required class="form-input w-full px-4 py-3 rounded-xl text-white">
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeModal('addCampaignModal')" 
+                            class="px-6 py-3 bg-gray-600 text-white rounded-xl hover:bg-gray-700 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary px-6 py-3 text-white rounded-xl">
+                        Add Campaign
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Campaign Detail Modal -->
+    <div id="campaignDetailModal" class="fixed inset-0 modal-overlay hidden z-50 flex items-center justify-center">
+        <div class="modal-content rounded-2xl p-8 max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Campaign Details</h2>
+                <button onclick="closeModal('campaignDetailModal')" class="text-slate-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="campaignDetails" class="space-y-6">
+                <!-- Campaign details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="js/auth.js"></script> -->
+    <script src="js/dashboard.js"></script>
+    <script src="js/marketing.js"></script>
+</body>
+</html>

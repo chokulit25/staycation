@@ -1,0 +1,558 @@
+/* Custom Animations */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slow-zoom {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-slow-zoom {
+    animation: slow-zoom 20s ease-in-out infinite;
+}
+
+.animation-delay-200 {
+    animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+    animation-delay: 400ms;
+}
+
+/* Golden Bronze Gradient Text - Matching Logo */
+.text-gradient-amber {
+    background: linear-gradient(135deg, #B8860B, #DAA520);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Legacy support */
+.text-gradient-gold {
+    background: linear-gradient(135deg, #B8860B, #DAA520);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #B8860B, #DAA520);
+    border-radius: 5px;
+}
+
+/* Glass Effect - Updated for Golden Bronze Palette */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(184, 134, 11, 0.2);
+}
+
+/* Custom Card Hover */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(184, 134, 11, 0.3);
+}
+
+/* Loading Animation - Updated for Golden Bronze Palette */
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #B8860B;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ================================
+   STAYCATION HAVEN UNIFORM PALETTE
+   ================================ */
+
+/* Global Background */
+body {
+    background: linear-gradient(135deg, #f5f3e7 0%, #e8dcc6 50%, #B8860B 100%) !important;
+    min-height: 100vh;
+}
+
+/* Hero Section Live Background */
+#search-section {
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Floating Particles */
+.floating-particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(184, 134, 11, 0.3) 0%, rgba(184, 134, 11, 0.1) 70%, transparent 100%);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+    z-index: 1; /* Keep particles behind all content */
+    pointer-events: none; /* Prevent particles from blocking clicks */
+}
+
+.particle-1 { width: 60px; height: 60px; top: 20%; left: 10%; animation-delay: 0s; }
+.particle-2 { width: 40px; height: 40px; top: 60%; left: 80%; animation-delay: -5s; }
+.particle-3 { width: 80px; height: 80px; top: 40%; left: 60%; animation-delay: -10s; }
+.particle-4 { width: 30px; height: 30px; top: 80%; left: 20%; animation-delay: -15s; }
+.particle-5 { width: 50px; height: 50px; top: 10%; left: 70%; animation-delay: -8s; }
+.particle-6 { width: 35px; height: 35px; top: 70%; left: 40%; animation-delay: -12s; }
+
+/* Wave Animation */
+.wave-animation {
+    animation: wave 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        opacity: 0.7;
+    }
+    25% { 
+        transform: translateY(-20px) translateX(10px) rotate(90deg);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-10px) translateX(-15px) rotate(180deg);
+        opacity: 0.8;
+    }
+    75% { 
+        transform: translateY(-30px) translateX(5px) rotate(270deg);
+        opacity: 1;
+    }
+}
+
+@keyframes wave {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Guest Dropdown - Force to Front */
+#guestDropdown {
+    z-index: 999999 !important;
+    position: fixed !important;
+    background: white !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    border: 2px solid #B8860B !important;
+}
+
+#guestDropdown.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* Content Overlay for Glassmorphism */
+.content-overlay {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(184, 134, 11, 0.1);
+}
+
+/* Brand Elements */
+.brand-icon {
+    color: #B8860B !important;
+}
+
+.brand-text {
+    background: linear-gradient(135deg, #B8860B, #DAA520) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Primary Buttons */
+.btn-primary, .btn-amber {
+    background: linear-gradient(135deg, #B8860B, #DAA520) !important;
+    border-color: #B8860B !important;
+    color: white !important;
+}
+
+.btn-primary:hover, .btn-amber:hover {
+    background: linear-gradient(135deg, #996F0C, #B8860B) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(184, 134, 11, 0.4);
+}
+
+/* Secondary Buttons */
+.btn-secondary {
+    background: #6b7280 !important;
+    border-color: #6b7280 !important;
+    color: white !important;
+}
+
+.btn-secondary:hover {
+    background: #4b5563 !important;
+    border-color: #4b5563 !important;
+}
+
+/* Form Focus States */
+input:focus, select:focus, textarea:focus {
+    border-color: #B8860B !important;
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+}
+
+/* Link Hover States */
+a:hover {
+    color: #B8860B !important;
+}
+
+/* Haven Cards */
+.haven-card {
+    background: white;
+    border: 1px solid #f3f4f6;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.haven-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(184, 134, 11, 0.15);
+    border-color: #e8dcc6;
+}
+
+/* Step Indicators */
+.step-active {
+    background: #B8860B !important;
+    color: white !important;
+}
+
+.step-inactive {
+    background: #d1d5db !important;
+    color: #6b7280 !important;
+}
+
+/* Rating Stars */
+.rating-stars, .text-amber-500 {
+    color: #B8860B !important;
+}
+
+/* Progress Bars */
+.progress-amber {
+    background: linear-gradient(90deg, #B8860B, #DAA520) !important;
+}
+
+/* Custom Scrollbar for Dropdowns */
+.dropdown-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db #f9fafb;
+}
+
+.dropdown-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-scroll::-webkit-scrollbar-track {
+    background: #f9fafb;
+    border-radius: 10px;
+}
+
+.dropdown-scroll::-webkit-scrollbar-thumb {
+    background: #B8860B;
+    border-radius: 10px;
+}
+
+.dropdown-scroll::-webkit-scrollbar-thumb:hover {
+    background: #996F0C;
+}
+
+/* ================================
+   RESPONSIVE DESIGN - STAY TYPE SECTION
+   ================================ */
+
+/* Mobile devices (phone view) - Media Query Only */
+@media (max-width: 768px) {
+    /* Stay type cards - 2 column layout on mobile */
+    .stay-type-wrapper {
+        width: calc(50% - 0.5rem) !important;
+        min-width: 140px !important;
+    }
+
+    .stay-type-option {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 120px !important;
+        padding: 0.5rem 0.3rem !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .stay-type-option input[type="radio"] {
+        margin-right: 0 !important;
+        margin-bottom: 0.3rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .stay-type-option > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.1rem !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Responsive text sizing using clamp for fluid typography */
+    .stay-type-option .text-sm {
+        font-size: clamp(0.65rem, 3vw, 0.75rem) !important;
+        line-height: 1.1 !important;
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 0.15rem !important;
+        font-weight: 600 !important;
+        padding: 0 0.2rem !important;
+    }
+
+    .stay-type-option .text-xs {
+        font-size: clamp(0.55rem, 2.5vw, 0.625rem) !important;
+        line-height: 1.1 !important;
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        margin-bottom: 0.05rem !important;
+        padding: 0 0.2rem !important;
+    }
+
+    .weekday-pricing,
+    .weekend-pricing {
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        font-size: clamp(0.5rem, 2.5vw, 0.625rem) !important;
+        line-height: 1.1 !important;
+        padding: 0 0.2rem !important;
+    }
+
+    .text-transparent {
+        display: none !important;
+    }
+
+    /* Buttons responsive sizing */
+    button[class*="time-select"] {
+        font-size: clamp(0.5rem, 2vw, 0.625rem) !important;
+        padding: 4px 6px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        margin-top: 6px !important;
+    }
+
+    /* Container adjustments */
+    .stay-type-container {
+        gap: 0.75rem !important;
+        padding: 0 !important;
+    }
+
+    .bg-gray-50.border-t.border-gray-200 {
+        padding: 1rem !important;
+    }
+}
+
+/* Ultra-small phones - single column */
+@media (max-width: 380px) {
+    .stay-type-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .stay-type-option {
+        min-height: 100px !important;
+        padding: 0.5rem 0.3rem !important;
+    }
+
+    .stay-type-option .text-sm {
+        font-size: clamp(0.7rem, 3.5vw, 0.8125rem) !important;
+    }
+
+    .stay-type-option .text-xs {
+        font-size: clamp(0.6rem, 3vw, 0.6875rem) !important;
+    }
+
+    .weekday-pricing,
+    .weekend-pricing {
+        font-size: clamp(0.55rem, 2.8vw, 0.65rem) !important;
+    }
+
+    button[class*="time-select"] {
+        font-size: clamp(0.55rem, 2.5vw, 0.65rem) !important;
+        padding: 4px 6px !important;
+    }
+}
+
+/* ================================
+   GENERAL RESPONSIVE IMPROVEMENTS
+   ================================ */
+
+/* Prevent horizontal scroll */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    nav .container {
+        padding: 1rem !important;
+    }
+
+    nav .text-2xl {
+        font-size: 1.25rem !important;
+    }
+
+    nav img {
+        height: 2rem !important;
+    }
+
+    nav .space-x-6 {
+        gap: 0.5rem !important;
+    }
+
+    nav a {
+        font-size: 0.875rem;
+    }
+
+    nav .btn-primary {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Hero Section */
+@media (max-width: 768px) {
+    #search-section h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+    }
+
+    #search-section p {
+        font-size: 1rem !important;
+        padding: 0.75rem 1rem !important;
+    }
+
+    .unified-search-component {
+        border-radius: 1.5rem !important;
+    }
+}
+
+/* Price Display */
+@media (max-width: 768px) {
+    #priceDisplay, #pricePlaceholder {
+        margin-top: 1rem;
+        padding: 1rem !important;
+    }
+
+    #priceDisplay .text-3xl {
+        font-size: 1.75rem !important;
+    }
+}
+
+/* Haven Gallery */
+@media (max-width: 768px) {
+    #haven-gallery {
+        gap: 1rem !important;
+    }
+}
+
+/* Features Section */
+@media (max-width: 768px) {
+    .grid.grid-cols-1.md\\:grid-cols-3 {
+        gap: 1.5rem !important;
+    }
+}
+
+/* Modals responsive */
+@media (max-width: 768px) {
+    #guestModal .bg-white,
+    #breakdownPopup .bg-white,
+    #bookingModal .bg-white {
+        margin: 1rem;
+        max-width: calc(100vw - 2rem);
+    }
+
+    #guestModal .p-6,
+    #breakdownPopup .p-6 {
+        padding: 1rem !important;
+    }
+
+    #bookingModal .p-6 {
+        padding: 1.5rem !important;
+    }
+
+    #guestModal h3,
+    #breakdownPopup h3,
+    #bookingModal h2 {
+        font-size: 1.125rem !important;
+    }
+
+    /* Prevent iOS zoom on input focus */
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Container adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}

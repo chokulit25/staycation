@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="shlogo.png">
+    <link rel="shortcut icon" href="shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-600 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        .from-amber-50 { --tw-gradient-from: #f5f3e7 !important; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-white min-h-screen">
+    <div class="container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <a href="index.html" class="inline-flex items-center">
+                    <img src="shlogo.png" alt="Staycation Haven Logo" class="h-12 w-auto mr-3">
+                    <span class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-yellow-600 bg-clip-text text-transparent">
+                        Staycation Haven
+                    </span>
+                </a>
+            </div>
+
+            <!-- Sign Up Card -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 login-card">
+                <h2 class="text-2xl font-bold mb-6 text-center">Create Account</h2>
+
+                <!-- Sign Up Form -->
+                <form id="signupForm">
+                    <!-- Success/Error Messages -->
+                    <div id="signupError" class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg hidden"></div>
+                    <div id="signupSuccess" class="mb-4 p-3 bg-green-100 border border-green-400 text-green-700 rounded-lg hidden"></div>
+
+                    <!-- Full Name -->
+                    <div class="mb-4">
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="fullName" name="full_name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-4">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                               placeholder="Enter your email">
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-4">
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" name="phone"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                               placeholder="Enter your phone number (optional)">
+                    </div>
+
+                    <!-- Role -->
+                    <div class="mb-4">
+                        <label for="role" class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                        <select id="role" name="role" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500">
+                            <option value="">Select Role</option>
+                            <option value="Owner">Owner</option>
+                            <option value="CSR">CSR</option>
+                            <option value="Cleaner">Cleaner</option>
+                            <option value="Guest Assistance">Guest Assistance</option>
+                            <option value="Partner">Partner</option>
+                        </select>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                                   placeholder="Create a password">
+                            <button type="button" onclick="togglePassword('password')" class="absolute right-3 top-3 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-eye" id="passwordToggle"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Password must be at least 8 characters long</p>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-6">
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                        <div class="relative">
+                            <input type="password" id="confirmPassword" name="confirm_password" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                                   placeholder="Confirm your password">
+                            <button type="button" onclick="togglePassword('confirmPassword')" class="absolute right-3 top-3 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-eye" id="confirmPasswordToggle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="mb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="termsAccepted" required class="mt-1 mr-2 text-amber-500 focus:ring-amber-500">
+                            <span class="text-sm text-gray-600">
+                                I agree to the <a href="#" class="text-amber-500 hover:underline">Terms of Service</a>
+                                and <a href="#" class="text-amber-500 hover:underline">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Sign Up Button -->
+                    <button type="submit" id="signupButton"
+                            class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 px-4 rounded-xl font-semibold transition duration-200">
+                        Create Account
+                    </button>
+                </form>
+
+                <!-- Sign In Link -->
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Already have an account?
+                        <a href="login.html" class="text-amber-500 font-semibold hover:underline">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staycation Haven - Your Perfect City Escape</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="shlogo.png">
+    <link rel="shortcut icon" href="shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Swiper CSS and JS for mobile carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css?v=20250101">
+    <style>
+        /* Logo-matching color overrides - Comprehensive */
+        .hover\:text-amber-500:hover, .hover\:text-yellow-500:hover { color: #B8860B !important; }
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .bg-amber-600:hover, .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-amber-500 { --tw-gradient-to: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        .shadow-amber { box-shadow: 0 20px 40px rgba(184, 134, 11, 0.3) !important; }
+
+        /* Swiper pagination bullet styles */
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.5) !important;
+            opacity: 1 !important;
+        }
+        .swiper-pagination-bullet-active {
+            background: #B8860B !important;
+        }
+
+        /* Loading placeholder animation */
+        .loading-placeholder {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Blur-up effect for lazy loading */
+        .lazy-placeholder {
+            filter: blur(20px);
+            transform: scale(1.1);
+            transition: all 0.5s ease;
+        }
+
+        .lazy-placeholder.loaded {
+            filter: blur(0);
+            transform: scale(1);
+        }
+
+        .lazy-image-blur {
+            filter: blur(10px);
+            opacity: 0.7;
+            transition: filter 0.4s ease, opacity 0.4s ease;
+        }
+
+        .lazy-image-blur.loaded {
+            filter: blur(0);
+            opacity: 1;
+        }
+
+        /* Swiper navigation arrows */
+        .swiper-button-prev,
+        .swiper-button-next {
+            width: 40px !important;
+            height: 40px !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            border-radius: 50% !important;
+            color: white !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+            background: rgba(0, 0, 0, 0.8) !important;
+            transform: scale(1.1);
+        }
+
+        .swiper-button-prev::after,
+        .swiper-button-next::after {
+            font-size: 16px !important;
+            font-weight: bold !important;
+        }
+
+        /* Show arrows always on mobile */
+        @media (max-width: 768px) {
+            .swiper-button-prev,
+            .swiper-button-next {
+                opacity: 1 !important;
+            }
+        }
+
+        /* Modal animations and styles */
+        #guestModal {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(4px);
+        }
+        
+        #guestModal.show {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        #guestModal .bg-white {
+            transform: scale(1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        #guestModal:not(.show) .bg-white {
+            transform: scale(0.95);
+        }
+        
+        /* Prevent body scroll when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+        
+        /* Modal scrollbar styling */
+        #guestModal .overflow-y-auto::-webkit-scrollbar {
+            width: 6px;
+        }
+        #guestModal .overflow-y-auto::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+        #guestModal .overflow-y-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        #guestModal .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes modalFadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+
+        /* Airbnb-style counter buttons */
+        .airbnb-counter-btn {
+            transition: all 0.15s ease;
+            color: #6b7280;
+        }
+        .airbnb-counter-btn:hover:not(:disabled) {
+            border-color: #374151 !important;
+            color: #374151;
+        }
+        .airbnb-counter-btn:disabled {
+            border-color: #e5e7eb !important;
+            color: #d1d5db;
+        }
+
+        /* Preset button styles */
+        .preset-btn {
+            transition: all 0.2s ease;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        .preset-btn:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+
+        /* Visual feedback for changes */
+        .guest-row-updated {
+            background-color: #fef3c7;
+            border-radius: 8px;
+            animation: highlightChange 0.6s ease-out;
+        }
+
+        @keyframes highlightChange {
+            0% { background-color: #fbbf24; }
+            100% { background-color: transparent; }
+        }
+
+        /* Price update animation */
+        .price-updating {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-3 md:px-6 py-3 md:py-4">
+            <div class="flex justify-between items-center">
+                <a href="#top" class="flex items-center">
+                    <img src="shlogo.png" alt="Staycation Haven Logo" class="h-8 md:h-10 w-auto mr-2 md:mr-3">
+                    <span class="text-lg md:text-2xl font-bold brand-text">
+                        Staycation Haven
+                    </span>
+                </a>
+                <div class="flex items-center space-x-3 md:space-x-6">
+                    <a href="#haven-gallery" class="text-gray-700 hover:text-amber-500 transition text-sm md:text-base">Havens</a>
+                    <a href="#contact" class="text-gray-700 hover:text-amber-500 transition text-sm md:text-base">Contacts</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden" id="search-section">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <!-- Base gradient -->
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-yellow-500/20"></div>
+            
+            <!-- Floating particles -->
+            <div class="absolute inset-0">
+                <div class="floating-particle particle-1"></div>
+                <div class="floating-particle particle-2"></div>
+                <div class="floating-particle particle-3"></div>
+                <div class="floating-particle particle-4"></div>
+                <div class="floating-particle particle-5"></div>
+                <div class="floating-particle particle-6"></div>
+            </div>
+            
+            <!-- Animated wave overlay -->
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-amber-100/30 to-transparent wave-animation"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-12 animate-fade-in-up">
+                <h1 class="text-5xl lg:text-6xl font-bold text-white drop-shadow-lg mb-6">
+                    Your Perfect <span class="text-gradient-amber drop-shadow-md">Staycation</span> Awaits
+                </h1>
+                <p class="text-2xl text-white font-bold drop-shadow-2xl max-w-2xl mx-auto bg-black/20 backdrop-blur-sm rounded-xl px-6 py-3">
+                    Discover luxury condominium units in the heart of Quezon City. Premium amenities, stunning views, and unforgettable experiences.
+                </p>
+            </div>
+
+            <!-- Search Component -->
+            <div class="max-w-6xl mx-auto">
+                <div class="unified-search-component bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(254,243,199,0.8) 100%);">
+                    <!-- Main Search Bar -->
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Check-in -->
+                        <div class="flex-1 px-6 py-4 border-b lg:border-b-0 lg:border-r border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors" onclick="document.getElementById('checkinDate').showPicker ? document.getElementById('checkinDate').showPicker() : document.getElementById('checkinDate').focus();">
+                            <label class="block text-xs font-semibold text-gray-900 mb-1 cursor-pointer">Check in <span class="text-amber-500">*</span></label>
+                            <input type="date" id="checkinDate" class="w-full text-sm text-gray-600 bg-transparent border-none outline-none cursor-pointer" placeholder="Add dates">
+                        </div>
+
+                        <!-- Check-out -->
+                        <div class="flex-1 px-6 py-4 border-b lg:border-b-0 lg:border-r border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors" onclick="if(validateSequentialStep('checkout')) { document.getElementById('checkoutDate').showPicker ? document.getElementById('checkoutDate').showPicker() : document.getElementById('checkoutDate').focus(); }">
+                            <label class="block text-xs font-semibold text-gray-900 mb-1 cursor-pointer">Check out <span class="text-amber-500">*</span></label>
+                            <input type="date" id="checkoutDate" class="w-full text-sm text-gray-600 bg-transparent border-none outline-none cursor-pointer" placeholder="Add dates">
+                        </div>
+
+                        <!-- Where -->
+                        <div class="flex-1 px-6 py-4 border-b lg:border-b-0 lg:border-r border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors" onclick="if(validateSequentialStep('where')) { document.getElementById('whereSelect').focus(); document.getElementById('whereSelect').click(); }">
+                            <label class="block text-xs font-semibold text-gray-900 mb-1 cursor-pointer">Where <span class="text-amber-500">*</span></label>
+                            <select id="whereSelect" class="w-full text-sm text-gray-600 bg-transparent border-none outline-none appearance-none cursor-pointer">
+                                <option value="">Loading havens...</option>
+                            </select>
+                        </div>
+
+                        <!-- Who -->
+                        <div class="flex-1 px-6 py-4 border-b lg:border-b-0 border-gray-200 relative">
+                            <div class="cursor-pointer hover:bg-gray-50 transition-colors px-2 py-1 rounded" onclick="if(validateSequentialStep('who')) { toggleGuestDropdown(); event.stopPropagation(); }">
+                                <label class="block text-xs font-semibold text-gray-900 mb-1 cursor-pointer">Who <span class="text-amber-500">*</span></label>
+                                <div class="flex items-center justify-between">
+                                    <span id="guestSummary" class="text-sm text-gray-600">1 guest</span>
+                                    <i class="fas fa-chevron-down text-xs text-gray-400 transform transition-transform duration-200" id="guestChevron"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stay Type Selection - Integrated inside the same component -->
+                    <div class="bg-gray-50 border-t border-gray-200 p-6">
+                        <label class="text-sm font-semibold text-gray-700 mb-4 block text-center">STAY TYPE <span class="text-amber-500">*</span></label>
+                        <div class="stay-type-container flex justify-center items-stretch gap-3 md:gap-4 lg:gap-6 flex-wrap max-w-5xl mx-auto">
+                            <div class="stay-type-wrapper flex-shrink-0">
+                                <label class="stay-type-option flex items-center bg-white border-2 border-gray-200 rounded-xl px-4 py-4 cursor-pointer shadow-sm w-[120px] sm:w-[140px] h-[80px] hover:border-amber-300 hover:bg-amber-50 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                    <input type="radio" name="stayType" value="6h" class="mr-3 text-amber-500 focus:ring-amber-500" onchange="handleStayTypeChange(this, '6h')">
+                                    <div class="text-center transition-all duration-300 flex-1">
+                                        <div class="text-sm font-semibold text-gray-800 mb-1">6 Hours</div>
+                                        <div class="text-xs text-gray-600">₱999</div>
+                                        <div class="text-xs text-transparent">‎</div>
+                                    </div>
+                                </label>
+                                <button onclick="openStayTypeModal('6h')" class="time-select-btn" data-duration="6h" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.5px;">
+                                    ⏰ Select Time
+                                </button>
+                            </div>
+                            <div class="stay-type-wrapper flex-shrink-0">
+                                <label class="stay-type-option flex items-center bg-white border-2 border-gray-200 rounded-xl px-4 py-4 cursor-pointer shadow-sm w-[120px] sm:w-[140px] h-[80px] hover:border-amber-300 hover:bg-amber-50 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                    <input type="radio" name="stayType" value="10h" class="mr-3 text-amber-500 focus:ring-amber-500" onchange="handleStayTypeChange(this, '10h')">
+                                    <div class="text-center transition-all duration-300 flex-1">
+                                        <div class="text-sm font-semibold text-gray-800 mb-1">10 Hours</div>
+                                        <div class="text-xs text-gray-600">₱1,599</div>
+                                        <div class="text-xs text-transparent">‎</div>
+                                    </div>
+                                </label>
+                                <button onclick="openStayTypeModal('10h')" class="time-select-btn" data-duration="10h" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.5px;">
+                                    ⏰ Select Time
+                                </button>
+                            </div>
+                            <div class="stay-type-wrapper flex-shrink-0">
+                                <label class="stay-type-option flex items-center bg-white border-2 border-gray-200 rounded-xl px-4 py-4 cursor-pointer shadow-sm w-[120px] sm:w-[140px] h-[80px] hover:border-amber-300 hover:bg-amber-50 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                    <input type="radio" name="stayType" value="21h" class="mr-3 text-amber-500 focus:ring-amber-500" onchange="handleStayTypeChange(this, '21h')">
+                                    <div class="text-center transition-all duration-300 flex-1">
+                                        <div class="text-sm font-semibold text-gray-800 mb-1">21 Hours</div>
+                                        <div class="text-xs text-gray-600 weekday-pricing">₱1,799 weekdays</div>
+                                        <div class="text-xs text-gray-500 weekend-pricing transition-all duration-300">₱1,999 Fri-Sat</div>
+                                    </div>
+                                </label>
+                                <button onclick="openStayTypeModal('21h')" class="time-select-btn" data-duration="21h" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.5px;">
+                                    🌙 Select Schedule
+                                </button>
+                            </div>
+                            <div class="stay-type-wrapper flex-shrink-0">
+                                <label class="stay-type-option flex items-center bg-white border-2 border-gray-200 rounded-xl px-4 py-4 cursor-pointer shadow-sm w-[120px] sm:w-[140px] h-[80px] hover:border-amber-300 hover:bg-amber-50 hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                    <input type="radio" name="stayType" value="multiday" class="mr-3 text-amber-500 focus:ring-amber-500" onchange="handleStayTypeChange(this, 'multiday')">
+                                    <div class="text-center transition-all duration-300 flex-1">
+                                        <div class="text-sm font-semibold text-gray-800 mb-1">Multi-Day</div>
+                                        <div class="text-xs text-gray-600">Custom rates</div>
+                                        <div class="text-xs text-transparent">‎</div>
+                                    </div>
+                                </label>
+                                <button onclick="openModalWithValidation('multiday')" style="margin-top: 8px; width: 100%; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.5px;">
+                                    📅 Select Options
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search/Enter Button Below Stay Type -->
+                        <div class="mt-6 flex justify-center">
+                            <button type="button" id="searchButton" onclick="searchHavens()"
+                                    class="bg-gradient-to-r from-gray-400 to-gray-500 text-white px-12 py-4 rounded-xl font-bold text-lg transition-all duration-300 cursor-not-allowed shadow-lg" disabled>
+                                ENTER
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Display -->
+                <div id="priceDisplay" class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 hidden transform transition-all duration-500 ease-in-out border border-amber-200 shadow-lg cursor-pointer hover:shadow-xl hover:scale-[1.02]" onclick="showBreakdownPopup()">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-gray-700">Downpayment:</span>
+                        <span id="displayPrice" class="text-3xl font-bold text-amber-600 transition-all duration-300">₱0</span>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        Click to see detailed breakdown
+                        <i class="fas fa-info-circle text-amber-500 ml-1"></i>
+                    </div>
+                </div>
+                
+                <!-- Placeholder when no selection -->
+                <div id="pricePlaceholder" class="bg-gray-50 rounded-xl p-4 text-center border-2 border-dashed border-gray-300">
+                    <div class="text-gray-400 mb-2">
+                        <i class="fas fa-calculator text-2xl mb-2"></i>
+                    </div>
+                    <div class="text-sm text-gray-600">
+                        Select your haven, dates, and stay type to see pricing
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Haven Gallery Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-amber-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    Our <span class="text-amber-500">9 Premium Havens</span>
+                </h2>
+                <p class="text-gray-600 text-lg">Discover your perfect staycation destination</p>
+            </div>
+
+            <div id="haven-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Havens will be loaded dynamically -->
+                <div class="haven-loading text-center py-12 col-span-full">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-amber-500"></div>
+                    <p class="mt-4 text-gray-600">Loading our premium havens...</p>
+                </div>
+                <!-- Dynamic havens will be loaded here -->
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600 mb-6">Ready to book your perfect staycation?</p>
+                <a href="#search-section" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-xl transition-all duration-300 transform hover:scale-105 inline-block">
+                    <i class="fas fa-search mr-2"></i>Find Your Haven
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">
+                Why Choose <span class="text-amber-500">Staycation Haven</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition group">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-wifi text-amber-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Premium Amenities</h3>
+                    <p class="text-gray-600">High-speed WiFi, Netflix, PS4, and Glow Beds in every unit</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition group">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <i class="fas fa-map-marker-alt text-amber-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Prime Location</h3>
+                    <p class="text-gray-600">Located in the heart of Quezon City with stunning city views</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition group">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                        <div class="flex gap-0.5">
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                            <i class="fas fa-star text-amber-500 text-sm"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Exceptional Service</h3>
+                    <p class="text-gray-600">24/7 support and concierge services for a perfect stay</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stay Type Modals -->
+    
+    
+    <!-- 6 Hours Modal -->
+    <div id="modal-6h" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 50; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div style="background: white; border-radius: 20px; padding: 32px; width: 100%; max-width: 420px; margin: 16px; transform: scale(0.95); transition: all 0.3s; box-shadow: 0 20px 60px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h3 style="font-size: 24px; font-weight: 700; color: #111827; margin: 0; background: linear-gradient(135deg, #F59E0B, #D97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">⏰ 6 Hours Stay</h3>
+                <button onclick="closeStayTypeModal()" style="color: #9CA3AF; font-size: 28px; background: #F3F4F6; border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='#E5E7EB'" onmouseout="this.style.background='#F3F4F6'">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <div style="text-align: center; margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #FEF3C7, #FED7AA); border-radius: 16px;">
+                    <div style="font-size: 36px; font-weight: 800; color: #D97706; margin-bottom: 8px;">₱999</div>
+                    <div style="font-size: 16px; color: #92400E; font-weight: 500;">Perfect for a quick getaway</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; font-size: 16px; font-weight: 600; color: #374151; margin-bottom: 12px;">Select Check-in Time</label>
+                <input type="time" id="time-6h" value="08:00" style="width: 100%; background: white; border: 2px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; font-size: 15px; transition: all 0.2s; outline: none;" onfocus="this.style.borderColor='#F59E0B'; this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)'" onblur="this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+            </div>
+            
+            <div style="display: flex; gap: 16px;">
+                <button onclick="closeStayTypeModal()" style="flex: 1; padding: 12px 20px; border: 2px solid #E5E7EB; color: #6B7280; border-radius: 12px; background: white; cursor: pointer; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.borderColor='#D1D5DB'; this.style.background='#F9FAFB'" onmouseout="this.style.borderColor='#E5E7EB'; this.style.background='white'">
+                    Cancel
+                </button>
+                <button onclick="confirmStayTypeSelection('6h')" style="flex: 1; padding: 12px 20px; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; box-shadow: 0 4px 12px rgba(245,158,11,0.3); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(245,158,11,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(245,158,11,0.3)'">
+                    Confirm Selection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10 Hours Modal -->
+    <div id="modal-10h" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 50; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div style="background: white; border-radius: 20px; padding: 32px; width: 100%; max-width: 420px; margin: 16px; transform: scale(0.95); transition: all 0.3s; box-shadow: 0 20px 60px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h3 style="font-size: 24px; font-weight: 700; color: #111827; margin: 0; background: linear-gradient(135deg, #F59E0B, #D97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">⏰ 10 Hours Stay</h3>
+                <button onclick="closeStayTypeModal()" style="color: #9CA3AF; font-size: 28px; background: #F3F4F6; border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='#E5E7EB'" onmouseout="this.style.background='#F3F4F6'">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <div style="text-align: center; margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #FEF3C7, #FED7AA); border-radius: 16px;">
+                    <div style="font-size: 36px; font-weight: 800; color: #D97706; margin-bottom: 8px;">₱1,599</div>
+                    <div style="font-size: 16px; color: #92400E; font-weight: 500;">Extended comfort experience</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 8px;">Select Check-in Time</label>
+                <input type="time" id="time-10h" value="08:00" style="width: 100%; background: white; border: 1px solid #D1D5DB; border-radius: 8px; padding: 8px 12px;">
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button onclick="closeStayTypeModal()" style="flex: 1; padding: 8px 16px; border: 1px solid #D1D5DB; color: #374151; border-radius: 8px; background: white; cursor: pointer;">
+                    Cancel
+                </button>
+                <button onclick="confirmStayTypeSelection('10h')" style="flex: 1; padding: 8px 16px; background: #D97706; color: white; border-radius: 8px; border: none; cursor: pointer;">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 21 Hours Modal -->
+    <div id="modal-21h" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 50; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div style="background: white; border-radius: 20px; padding: 32px; width: 100%; max-width: 450px; margin: 16px; transform: scale(0.95); transition: all 0.3s; box-shadow: 0 20px 60px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h3 style="font-size: 24px; font-weight: 700; color: #111827; margin: 0; background: linear-gradient(135deg, #F59E0B, #D97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🌙 21 Hours Stay</h3>
+                <button onclick="closeStayTypeModal()" style="color: #9CA3AF; font-size: 28px; background: #F3F4F6; border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='#E5E7EB'" onmouseout="this.style.background='#F3F4F6'">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <div style="text-align: center; margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, #FEF3C7, #FED7AA); border-radius: 16px;">
+                    <div style="font-size: 28px; font-weight: 800; color: #D97706; margin-bottom: 4px;">₱1,799 <span style="font-size: 16px; color: #92400E;">weekdays</span></div>
+                    <div style="font-size: 24px; font-weight: 800; color: #92400E; margin-bottom: 8px;">₱1,999 <span style="font-size: 16px; color: #92400E;">Fri-Sat</span></div>
+                    <div style="font-size: 16px; color: #92400E; font-weight: 500;">Full overnight experience</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; font-size: 16px; font-weight: 600; color: #374151; margin-bottom: 12px;">🕐 Standard Check-in/out Schedule</label>
+                <div id="schedule-display-21h" style="padding: 16px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 12px; margin-bottom: 12px;">
+                    <div style="text-align: center; color: #64748B; font-size: 14px;">Please select a haven to see schedule</div>
+                </div>
+                <select id="schedule-21h" style="width: 100%; background: white; border: 2px solid #E5E7EB; border-radius: 12px; padding: 12px 16px; font-size: 15px; transition: all 0.2s; outline: none;" onfocus="this.style.borderColor='#F59E0B'; this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)'" onblur="this.style.borderColor='#E5E7EB'; this.style.boxShadow='none'">
+                    <option value="">Select haven first to see schedule</option>
+                </select>
+                <div style="font-size: 12px; color: #6B7280; margin-top: 8px; text-align: center;">📍 Schedule varies by haven location</div>
+            </div>
+            
+            <div style="display: flex; gap: 16px;">
+                <button onclick="closeStayTypeModal()" style="flex: 1; padding: 12px 20px; border: 2px solid #E5E7EB; color: #6B7280; border-radius: 12px; background: white; cursor: pointer; font-weight: 600; transition: all 0.2s;" onmouseover="this.style.borderColor='#D1D5DB'; this.style.background='#F9FAFB'" onmouseout="this.style.borderColor='#E5E7EB'; this.style.background='white'">
+                    Cancel
+                </button>
+                <button onclick="confirmStayTypeSelection('21h')" style="flex: 1; padding: 12px 20px; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; box-shadow: 0 4px 12px rgba(245,158,11,0.3); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(245,158,11,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(245,158,11,0.3)'">
+                    Confirm Schedule
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multi-Day Modal -->
+    <div id="modal-multiday" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 50; display: none; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 16px; padding: 24px; width: 100%; max-width: 400px; margin: 16px; transform: scale(0.95); transition: all 0.3s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 style="font-size: 20px; font-weight: bold; color: #111827; margin: 0;">Multi-Day Stay</h3>
+                <button onclick="closeStayTypeModal()" style="color: #9CA3AF; font-size: 24px; background: none; border: none; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <div style="font-size: 24px; font-weight: bold; color: #D97706; margin-bottom: 8px;">Custom Rates</div>
+                    <div style="font-size: 14px; color: #4B5563;">Extended stays with special pricing</div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 8px;">Schedule Preference</label>
+                <select id="schedule-multiday" style="width: 100%; background: white; border: 1px solid #D1D5DB; border-radius: 8px; padding: 8px 12px;">
+                    <option value="standard">Standard Check-in/out</option>
+                    <option value="early-checkin">Early Check-in (11:00 AM)</option>
+                    <option value="late-checkout">Late Check-out (2:00 PM)</option>
+                    <option value="flexible">Flexible times (Call to arrange)</option>
+                    <option value="custom">Custom schedule</option>
+                </select>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button onclick="closeStayTypeModal()" style="flex: 1; padding: 8px 16px; border: 1px solid #D1D5DB; color: #374151; border-radius: 8px; background: white; cursor: pointer;">
+                    Cancel
+                </button>
+                <button onclick="confirmStayTypeSelection('multiday')" style="flex: 1; padding: 8px 16px; background: #D97706; color: white; border-radius: 8px; border: none; cursor: pointer;">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <i class="fas fa-home text-amber-500 text-2xl mr-2"></i>
+                    <span class="text-2xl font-bold">Staycation Haven</span>
+                </div>
+                <p class="text-gray-400 mb-6">Your perfect city escape awaits</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="https://www.facebook.com/staycationhavenph" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-amber-500 transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/staycationhavenph?igsh=aDQ5NzNhOGk3eG9x" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-amber-500 transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://tiktok.com/@staycationhavenph" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-amber-500 transition">
+                        <i class="fab fa-tiktok text-xl"></i>
+                    </a>
+                    <a href="https://maps.app.goo.gl/L8PTtQkfscEw9nZF9" target="_blank" class="text-gray-400 hover:text-amber-500 transition" title="Get Directions via Google Maps">
+                        <i class="fas fa-map-marker-alt text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">© 2025 Staycation Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Guest Selection Modal -->
+    <div id="guestModal" class="fixed inset-0 bg-black bg-opacity-50 z-[9999] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-900">Select Guests</h3>
+                <button onclick="closeGuestModal()" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Content -->
+            <div class="overflow-y-auto max-h-[60vh]">
+                <div class="p-6 space-y-8">
+                    <!-- Adults -->
+                    <div class="flex justify-between items-center" data-guest-type="adults">
+                        <div>
+                            <div class="font-medium text-gray-900 text-base">Adults</div>
+                            <div class="text-sm text-gray-500">Ages 18 or above</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="updateGuests('adults', -1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-200 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M1 6h10"></path>
+                                </svg>
+                            </button>
+                            <span id="adultsCount" class="font-normal text-gray-900 min-w-[16px] text-center">1</span>
+                            <button type="button" onclick="updateGuests('adults', 1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M6 1v10M1 6h10"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Children -->
+                    <div class="flex justify-between items-center" data-guest-type="children">
+                        <div>
+                            <div class="font-medium text-gray-900 text-base">Children</div>
+                            <div class="text-sm text-gray-500">Ages 4 – 17</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="updateGuests('children', -1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-200 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M1 6h10"></path>
+                                </svg>
+                            </button>
+                            <span id="childrenCount" class="font-normal text-gray-900 min-w-[16px] text-center">0</span>
+                            <button type="button" onclick="updateGuests('children', 1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M6 1v10M1 6h10"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Infants -->
+                    <div class="flex justify-between items-center pb-6 border-b border-gray-200" data-guest-type="infants">
+                        <div>
+                            <div class="font-medium text-gray-900 text-base">Infants</div>
+                            <div class="text-sm text-gray-500">Ages 0 – 3</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="updateGuests('infants', -1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-200 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M1 6h10"></path>
+                                </svg>
+                            </button>
+                            <span id="infantsCount" class="font-normal text-gray-900 min-w-[16px] text-center">0</span>
+                            <button type="button" onclick="updateGuests('infants', 1)" 
+                                    class="airbnb-counter-btn w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                    <path d="M6 1v10M1 6h10"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Extra Pax Fee Display -->
+                    <div id="extraPaxDisplay" class="flex justify-between items-center bg-amber-50 border border-amber-200 rounded-lg p-3 hidden">
+                        <div class="flex items-center">
+                            <i class="fas fa-users text-amber-600 text-lg mr-4"></i>
+                            <div>
+                                <div class="font-medium text-amber-900 text-base">Extra Guest Fee</div>
+                                <div class="text-sm text-amber-700" id="extraPaxDescription">Additional guests beyond 2 people</div>
+                            </div>
+                        </div>
+                        <div class="text-base font-bold text-amber-900" id="extraPaxAmount">₱0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-gray-200">
+                <button onclick="closeGuestModal()" 
+                        class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-white py-3 px-6 rounded-xl font-semibold hover:shadow-lg transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price Breakdown Popup -->
+    <div id="breakdownPopup" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold text-gray-900">Booking Summary</h3>
+                <button onclick="closeBreakdownPopup()" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            <div id="breakdownContent" class="space-y-3">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center text-xl font-bold bg-green-50 px-4 py-3 rounded-lg border-2 border-green-300">
+                    <span class="text-green-800">💳 Pay Online (Downpayment):</span>
+                    <span id="breakdownTotal" class="text-green-800">₱0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="search.js"></script>
+    <script src="admin-settings-bridge.js"></script>
+    <script src="js/booking-system.js"></script>
+    <script src="js/haven-gallery.js"></script>
+    <script>
+        // File upload handling
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file (PNG, JPG, etc.)');
+                event.target.value = '';
+                return;
+            }
+
+            // Validate file size (10MB max)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('File size must be less than 10MB');
+                event.target.value = '';
+                return;
+            }
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewImage').src = e.target.result;
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileUploadArea').classList.add('hidden');
+                document.getElementById('filePreview').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearFileUpload() {
+            document.getElementById('paymentProof').value = '';
+            document.getElementById('fileUploadArea').classList.remove('hidden');
+            document.getElementById('filePreview').classList.add('hidden');
+            document.getElementById('previewImage').src = '';
+            document.getElementById('fileName').textContent = '';
+        }
+
+        // Make clearFileUpload globally accessible
+        window.clearFileUpload = clearFileUpload;
+
+        // Price breakdown popup functions
+        function showBreakdownPopup() {
+            const calculation = calculateRate();
+            if (!calculation || calculation.total <= 0) return;
+            
+            const content = document.getElementById('breakdownContent');
+            const total = document.getElementById('breakdownTotal');
+            
+            // Convert breakdown string to HTML format
+            const breakdownLines = calculation.breakdown.split('\n').filter(line => line.trim());
+            let breakdownHtml = '';
+            
+            breakdownLines.forEach(line => {
+                if (line.includes('---')) {
+                    breakdownHtml += `<div class="font-semibold text-gray-800 text-center py-2 border-b border-gray-200">${line.replace(/---/g, '')}</div>`;
+                } else if (line.includes('Extra Pax Fee')) {
+                    const parts = line.split(':');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2 bg-amber-50 px-3 rounded-lg border-l-4 border-amber-400">
+                        <span class="text-amber-900 font-medium flex items-center">
+                            <i class="fas fa-users text-amber-600 mr-2"></i>
+                            ${parts[0]}
+                        </span>
+                        <span class="text-amber-900 font-bold">${parts[1] || ''}</span>
+                    </div>`;
+                } else if (line.includes('Pool Pass') || line.includes('Towels')) {
+                    const parts = line.split(':');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2">
+                        <span class="text-gray-700">${parts[0]}</span>
+                        <span class="text-gray-900">${parts[1] || ''}</span>
+                    </div>`;
+                } else if (line.includes('Security Deposit') || line.includes('Subtotal')) {
+                    const parts = line.split(':');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2">
+                        <span class="text-gray-700">${parts[0]}</span>
+                        <span class="text-gray-900">${parts[1] || ''}</span>
+                    </div>`;
+                } else if (line.includes('Downpayment') || line.includes('Remaining Balance')) {
+                    const parts = line.split(':');
+                    const isDownpayment = line.includes('Downpayment');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2 ${isDownpayment ? 'bg-green-50 px-3 rounded-lg' : 'bg-blue-50 px-3 rounded-lg'}">
+                        <span class="text-gray-800 font-medium">${parts[0]}</span>
+                        <span class="font-bold ${isDownpayment ? 'text-green-600' : 'text-blue-600'}">${parts[1] || ''}</span>
+                    </div>`;
+                } else if (line.includes('Stay') || line.includes('Hours')) {
+                    const parts = line.split(':');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2 bg-blue-50 px-3 rounded-lg">
+                        <span class="text-blue-900 font-medium">${parts[0]}</span>
+                        <span class="text-blue-900 font-bold">${parts[1] || ''}</span>
+                    </div>`;
+                } else if (line.includes('Note:')) {
+                    breakdownHtml += `<div class="text-xs text-gray-600 bg-yellow-50 p-3 rounded-lg mt-2">${line}</div>`;
+                } else if (line.includes('•')) {
+                    breakdownHtml += `<div class="text-sm text-gray-600 pl-4">${line}</div>`;
+                } else if (line.includes('Room Rate') && !line.includes('Total:')) {
+                    const parts = line.split(':');
+                    breakdownHtml += `<div class="flex justify-between items-center py-2">
+                        <span class="text-gray-700">${parts[0]}</span>
+                        <span class="text-gray-900">${parts[1] || ''}</span>
+                    </div>`;
+                }
+            });
+            
+            content.innerHTML = breakdownHtml;
+            total.textContent = `₱${calculation.downpayment.toLocaleString()}`;
+            
+            document.getElementById('breakdownPopup').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeBreakdownPopup() {
+            document.getElementById('breakdownPopup').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close popup when clicking outside
+        document.getElementById('breakdownPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBreakdownPopup();
+            }
+        });
+
+        // Dynamic Background Loading with Cache Busting
+        function loadDynamicBackground() {
+            const searchSection = document.getElementById('search-section');
+            if (searchSection) {
+                // Add cache buster to force reload of background image
+                const timestamp = new Date().getTime();
+                const backgroundUrl = `url('bg.jpg?v=${timestamp}')`;
+                searchSection.style.backgroundImage = backgroundUrl;
+                console.log('🖼️ Background loaded with cache buster:', backgroundUrl);
+            }
+        }
+
+        // Load background when page loads
+        document.addEventListener('DOMContentLoaded', loadDynamicBackground);
+
+        // Refresh background every 30 seconds to catch updates
+        setInterval(loadDynamicBackground, 30000);
+
+        // Make refresh function globally accessible
+        window.refreshBackground = loadDynamicBackground;
+    </script>
+
+    <!-- Floating Chat Widget -->
+    <div id="chatWidget" style="z-index: 99999;">
+        <!-- Chat Button -->
+        <div id="chatButton" onclick="toggleChatWidget()" class="fixed bottom-6 right-6 cursor-pointer" style="z-index: 99999;">
+            <div class="relative">
+                <div class="transition-all duration-300 rounded-full p-4 shadow-2xl hover:shadow-amber" style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.627 0 12-4.974 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/>
+                    </svg>
+                </div>
+                <!-- Badge -->
+                <div id="chatBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold">
+                    1
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Card Popup -->
+        <div id="chatCard" class="fixed bottom-24 right-6 hidden" style="width: 320px; z-index: 99999;">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+                <!-- Header -->
+                <div class="p-4 text-center relative" style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">
+                    <button onclick="toggleChatWidget()" class="absolute top-3 right-3 text-white hover:bg-white hover:bg-opacity-20 rounded-full p-1 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white rounded-full p-2 mb-3">
+                            <img src="shlogo.png" alt="Staycation Haven" class="w-12 h-12 rounded-full">
+                        </div>
+                        <h3 class="text-white font-bold text-lg">Staycation Haven</h3>
+                        <p class="text-white text-opacity-90 text-sm">Customer Service</p>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 text-center">
+                    <p class="text-gray-600 mb-4">Hi there! 👋<br>How can we help you today?</p>
+                    <a href="http://m.me/staycationhavenph" target="_blank"
+                       class="block w-full text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover:shadow-lg"
+                       style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">
+                        Start Chat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Chatbot button animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        #chatButton {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        #chatPopup.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        #chatMessages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #chatMessages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #chatMessages::-webkit-scrollbar-thumb {
+            background: #DAA520;
+            border-radius: 10px;
+        }
+
+        #chatMessages::-webkit-scrollbar-thumb:hover {
+            background: #B8860B;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            #chatButton {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            #chatButton .bg-gradient-to-r {
+                padding: 0.875rem;
+            }
+
+            #chatButton .text-2xl {
+                font-size: 1.25rem;
+            }
+
+            #chatPopup {
+                bottom: 6rem;
+                right: 1rem;
+                left: 1rem;
+            }
+
+            #chatPopup .bg-white {
+                width: 100% !important;
+                max-width: 100%;
+                height: 500px;
+            }
+
+            #chatPopup iframe {
+                width: 100% !important;
+                height: 450px !important;
+            }
+        }
+    </style>
+
+    <script>
+        function toggleChatWidget() {
+            const chatCard = document.getElementById('chatCard');
+            const badge = document.getElementById('chatBadge');
+
+            if (chatCard.classList.contains('hidden')) {
+                chatCard.classList.remove('hidden');
+                // Hide badge when opened
+                if (badge) {
+                    badge.style.display = 'none';
+                }
+            } else {
+                chatCard.classList.add('hidden');
+            }
+        }
+
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+            const chatCard = document.getElementById('chatCard');
+            const chatButton = document.getElementById('chatButton');
+
+            if (!chatCard.classList.contains('hidden') &&
+                !chatCard.contains(event.target) &&
+                !chatButton.contains(event.target)) {
+                chatCard.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

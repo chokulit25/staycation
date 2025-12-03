@@ -1,0 +1,80 @@
+===============================================
+SMTP EMAIL SETUP INSTRUCTIONS - Staycation Haven
+===============================================
+
+The email notification system has been successfully integrated into your booking system.
+
+FEATURES IMPLEMENTED:
+---------------------
+1. Guest receives email when booking is created (status: PENDING)
+2. Guest receives email when CSR approves booking (status: APPROVED)
+3. Guest receives email when CSR rejects booking (status: REJECTED)
+
+HOW TO CONFIGURE SMTP:
+----------------------
+
+Open this file: php/config/smtp_config.php
+
+Update lines 31-35 with your email provider settings:
+
+FOR GMAIL:
+----------
+1. Uncomment lines 31-35 (remove the // at the start of each line)
+2. Update with your Gmail details:
+   $this->smtp_host = 'smtp.gmail.com';
+   $this->smtp_port = 587;
+   $this->smtp_username = 'your-email@gmail.com';
+   $this->smtp_password = 'your-app-password'; // NOT your regular password!
+   $this->from_email = 'your-email@gmail.com';
+
+3. Create a Gmail App Password:
+   - Go to: https://myaccount.google.com/security
+   - Enable 2-Step Verification
+   - Go to "App passwords"
+   - Generate a password for "Mail"
+   - Use this 16-character password in the code
+
+FOR OUTLOOK/HOTMAIL:
+-------------------
+1. Uncomment lines 38-42
+2. Update with your Outlook details:
+   $this->smtp_host = 'smtp-mail.outlook.com';
+   $this->smtp_port = 587;
+   $this->smtp_username = 'your-email@outlook.com';
+   $this->smtp_password = 'your-password';
+   $this->from_email = 'your-email@outlook.com';
+
+FOR OTHER EMAIL PROVIDERS:
+-------------------------
+Contact your email provider for SMTP settings and update accordingly.
+
+IMPORTANT NOTES:
+----------------
+1. Email sending errors will NOT stop bookings from being created
+2. All email activities are logged in the PHP error log
+3. Currently configured for localhost (testing mode)
+4. Change the configuration before going live
+
+TESTING:
+--------
+1. Make a test booking
+2. Check if guest receives the confirmation email
+3. Approve/Reject the booking from CSR dashboard
+4. Check if guest receives the status update email
+
+TROUBLESHOOTING:
+----------------
+- If emails are not sending, check PHP error logs
+- Verify SMTP credentials are correct
+- Check your email provider's SMTP settings
+- Ensure your server allows outbound SMTP connections
+
+SECURITY:
+---------
+- NEVER commit smtp_config.php with real credentials to version control
+- Use environment variables for production
+- Keep App Passwords secure
+
+===============================================
+For support, contact your system administrator
+===============================================

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Haven Data</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f9fafb; }
+        pre { background: #2d2d2d; color: #d4d4d4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #333; color: white; }
+        .active { background: #d4edda; }
+    </style>
+</head>
+<body>
+    <h2>🔍 Debug: What Data is the Website Getting?</h2>
+    <p>This shows the EXACT data that index.html receives from the API</p>
+
+    <button onclick="fetchData()">Fetch Haven Data from API</button>
+    <button onclick="location.reload()">Refresh Page</button>
+
+    <div id="result"></div>
+
+    <script>
+    async function fetchData() {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = '<p>Loading...</p>';
+
+        try {
+            // This is the EXACT same API call that haven-gallery.js makes
+            const url = 'php/api/havens.php?action=list';
+            console.log('Fetching from:', url);
+
+            const response = await fetch(url);
+            const result = await response.json();
+
+            if (result.success && result.havens) {
+                let html = '<h3>✅ API Response Successful</h3>';
+                html += '<p>Total Havens: ' + result.havens.length + '</p>';
+
+                html += '<table>';
+                html += '<tr><th>ID</th><th>Name</th><th>promo_active</th><th>promo_active Type</th><th>Original Price</th><th>End Time</th><th>Status</th></tr>';
+
+                result.havens.forEach(haven => {
+                    const isActive = haven.promo_active;
+                    const rowClass = isActive ? 'active' : '';
+
+                    html += `<tr class="${rowClass}">`;
+                    html += `<td>${haven.id}</td>`;
+                    html += `<td><strong>${haven.name}</strong></td>`;
+                    html += `<td>${JSON.stringify(haven.promo_active)}</td>`;
+                    html += `<td>${typeof haven.promo_active}</td>`;
+                    html += `<td>₱${haven.promo_original_price ? parseFloat(haven.promo_original_price).toLocaleString() : 'N/A'}</td>`;
+                    html += `<td>${haven.promo_end_time || 'N/A'}</td>`;
+                    html += `<td>${isActive ? '<span class="success">PROMO ACTIVE</span>' : 'No promo'}</td>`;
+                    html += '</tr>';
+                });
+
+                html += '</table>';
+
+                // Show full JSON for first 3 havens
+                html += '<h3>Full JSON for First 3 Havens:</h3>';
+                html += '<pre>' + JSON.stringify(result.havens.slice(0, 3), null, 2) + '</pre>';
+
+                resultDiv.innerHTML = html;
+            } else {
+                resultDiv.innerHTML = '<p class="error">❌ API Error: ' + (result.message || 'Unknown error') + '</p>';
+            }
+        } catch (error) {
+            resultDiv.innerHTML = '<p class="error">❌ Error: ' + error.message + '</p>';
+        }
+    }
+
+    // Auto-fetch on load
+    fetchData();
+    </script>
+</body>
+</html>

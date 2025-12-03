@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug CSR Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Debug CSR Dashboard</h1>
+
+    <div class="debug-section">
+        <h3>1. Session Check</h3>
+        <button onclick="checkSession()">Check Session Data</button>
+        <div id="sessionResult"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>2. Manual Login</h3>
+        <button onclick="createSession()">Create CSR Session Manually</button>
+        <div id="loginResult"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>3. Activity Logger Test</h3>
+        <button onclick="testActivityLogger()">Test Activity Logger</button>
+        <div id="activityResult"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>4. Database Connection Test</h3>
+        <button onclick="testDatabase()">Test Database</button>
+        <div id="dbResult"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>5. Try CSR Dashboard Functions</h3>
+        <button onclick="testCSRFunctions()">Test CSR Functions</button>
+        <div id="csrResult"></div>
+    </div>
+
+    <script>
+        function checkSession() {
+            const result = document.getElementById('sessionResult');
+            const user = sessionStorage.getItem('staff_user');
+
+            if (user) {
+                const userData = JSON.parse(user);
+                result.innerHTML = `
+                    <div class="success">
+                        <h4>Session Found:</h4>
+                        <pre>${JSON.stringify(userData, null, 2)}</pre>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = '<div class="error">No session found!</div>';
+            }
+        }
+
+        function createSession() {
+            // Manually create a CSR session
+            const csrUser = {
+                id: 2,
+                username: 'csr',
+                role: 'csr',
+                full_name: 'CSR Team Lead',
+                name: 'CSR Team Lead',
+                loginTime: new Date().toISOString()
+            };
+
+            sessionStorage.setItem('staff_user', JSON.stringify(csrUser));
+
+            document.getElementById('loginResult').innerHTML = '<div class="success">CSR session created successfully!</div>';
+        }
+
+        async function testActivityLogger() {
+            const result = document.getElementById('activityResult');
+
+            try {
+                // Test logging an activity
+                const response = await fetch('php/api/activity_logger.php?action=log', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: 2,
+                        action_type: 'login',
+                        description: 'Debug test login',
+                        target_type: 'system',
+                        target_id: 'debug_test'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    result.innerHTML = '<div class="success">Activity logger working! Log created successfully.</div>';
+                } else {
+                    result.innerHTML = `<div class="error">Activity logger error: ${data.message}</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">Activity logger failed: ${error.message}</div>`;
+            }
+        }
+
+        async function testDatabase() {
+            const result = document.getElementById('dbResult');
+
+            try {
+                const response = await fetch('php/api/csr.php?action=stats');
+                const data = await response.json();
+
+                if (data.success) {
+                    result.innerHTML = `
+                        <div class="success">
+                            <h4>Database working!</h4>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `<div class="error">Database error: ${data.message}</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">Database connection failed: ${error.message}</div>`;
+            }
+        }
+
+        function testCSRFunctions() {
+            const result = document.getElementById('csrResult');
+
+            // Test if we can access CSR dashboard functions
+            try {
+                // Check if requireAuth is available
+                if (typeof requireAuth === 'function') {
+                    result.innerHTML = '<div class="info">requireAuth function available</div>';
+
+                    const user = requireAuth(['csr']);
+                    if (user) {
+                        result.innerHTML += `<div class="success">Authentication successful: ${user.full_name}</div>`;
+                    } else {
+                        result.innerHTML += '<div class="error">Authentication failed</div>';
+                    }
+                } else {
+                    result.innerHTML = '<div class="error">requireAuth function not available</div>';
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">Error testing CSR functions: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-run session check on page load
+        window.onload = function() {
+            checkSession();
+        };
+    </script>
+
+    <script src="admin/js/auth.js"></script>
+    <script src="admin/js/activity-logger.js"></script>
+</body>
+</html>

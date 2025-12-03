@@ -1,0 +1,35 @@
+[
+    {
+        "id": 1,
+        "email": "admin@staycationhaven.com",
+        "password": "$2y$10$JODvHPmc1.kejyNW9571ueIil7IRmE8W7Td\/IqJIVUav\/J4J3T9Pe",
+        "full_name": "Live Updated Owner",
+        "phone": "+63 999 123 4567",
+        "role": "owner",
+        "status": "active",
+        "created_at": "2025-09-17 03:01:59",
+        "updated_at": "2025-09-17 03:06:07"
+    },
+    {
+        "id": 2,
+        "email": "csr@staycationhaven.com",
+        "password": "$2y$10$EYYGtmT1N1ZXXHrBe.GHb.dzubJHRhlwp4Jp6s8cwKhGdWHO6v3Gm",
+        "full_name": "CSR Team Lead",
+        "phone": "+63 912 345 6790",
+        "role": "csr",
+        "status": "active",
+        "created_at": "2025-09-17 03:01:59",
+        "updated_at": "2025-09-17 03:01:59"
+    },
+    {
+        "id": 3,
+        "email": "guest@example.com",
+        "password": "$2y$10$24MeqvD3OnIOGzs.LXdaY.z3.\/xQbsgrPoIvuJPKyhEMrhfa2n\/UG",
+        "full_name": "Test Guest",
+        "phone": "+63 912 345 6791",
+        "role": "guest",
+        "status": "active",
+        "created_at": "2025-09-17 03:01:59",
+        "updated_at": "2025-09-17 03:01:59"
+    }
+]

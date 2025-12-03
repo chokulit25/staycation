@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Haven Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-6">
+        <h1 class="text-2xl font-bold mb-4">Haven Gallery Debug</h1>
+
+        <!-- Debug Info -->
+        <div id="debug-info" class="bg-white p-4 rounded-lg shadow mb-6">
+            <h2 class="text-lg font-semibold mb-2">Debug Information</h2>
+            <div id="debug-output">Loading...</div>
+        </div>
+
+        <!-- Test Form -->
+        <div class="bg-white p-4 rounded-lg shadow mb-6">
+            <h2 class="text-lg font-semibold mb-2">Test Form</h2>
+            <select id="whereSelect" class="w-full p-2 border rounded">
+                <option value="">Select Haven</option>
+                <option value="Haven 1">Haven 1</option>
+                <option value="Haven 2">Haven 2</option>
+                <option value="Haven 3">Haven 3</option>
+            </select>
+        </div>
+
+        <!-- Haven Gallery Container -->
+        <div id="haven-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="text-center py-12 col-span-full">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-amber-500"></div>
+                <p class="mt-4 text-gray-600">Loading havens...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Debug function
+        async function debugHavenGallery() {
+            const debugOutput = document.getElementById('debug-output');
+
+            try {
+                debugOutput.innerHTML = 'Testing API connection...';
+
+                const response = await fetch('php/api/havens.php?action=list');
+                debugOutput.innerHTML += `<br>Response status: ${response.status}`;
+                debugOutput.innerHTML += `<br>Response headers: ${response.headers.get('content-type')}`;
+
+                const text = await response.text();
+                debugOutput.innerHTML += `<br>Raw response length: ${text.length}`;
+                debugOutput.innerHTML += `<br>Raw response preview: ${text.substring(0, 200)}...`;
+
+                try {
+                    const data = JSON.parse(text);
+                    debugOutput.innerHTML += `<br>✅ JSON Parse Success`;
+                    debugOutput.innerHTML += `<br>Success: ${data.success}`;
+                    if (data.havens) {
+                        debugOutput.innerHTML += `<br>Havens count: ${data.havens.length}`;
+                    }
+                    if (data.message) {
+                        debugOutput.innerHTML += `<br>Message: ${data.message}`;
+                    }
+                } catch (e) {
+                    debugOutput.innerHTML += `<br>❌ JSON Parse Error: ${e.message}`;
+                }
+
+            } catch (error) {
+                debugOutput.innerHTML = `❌ Fetch Error: ${error.message}`;
+            }
+        }
+
+        // Test haven selection
+        function testHavenSelection() {
+            const whereSelect = document.getElementById('whereSelect');
+            whereSelect.value = 'Haven 2';
+            whereSelect.style.backgroundColor = '#fef3c7';
+            setTimeout(() => {
+                whereSelect.style.backgroundColor = '';
+            }, 1000);
+            console.log('✅ Haven selection test completed');
+        }
+
+        // Run debug on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            debugHavenGallery();
+
+            // Add test button
+            const button = document.createElement('button');
+            button.textContent = 'Test Haven Selection';
+            button.className = 'bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600';
+            button.onclick = testHavenSelection;
+            document.getElementById('debug-info').appendChild(button);
+        });
+    </script>
+
+    <!-- Load the haven gallery script -->
+    <script src="js/haven-gallery.js"></script>
+</body>
+</html>

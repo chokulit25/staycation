@@ -1,0 +1,45 @@
+=====================================================
+RESTART MYSQL TO APPLY PACKET SIZE CHANGES
+=====================================================
+
+The MySQL configuration has been updated to allow larger image uploads.
+
+OPTION 1: Using XAMPP Control Panel (Recommended)
+--------------------------------------------------
+1. Open XAMPP Control Panel (C:\xampppp\xampp-control.exe)
+2. Click "Stop" button next to MySQL
+3. Wait for it to stop completely
+4. Click "Start" button next to MySQL
+5. MySQL should restart with the new settings
+
+OPTION 2: Using Windows Services
+---------------------------------
+1. Press Win + R
+2. Type: services.msc
+3. Press Enter
+4. Find "MySQL" service in the list
+5. Right-click → Restart
+
+OPTION 3: Using Command Prompt (Run as Administrator)
+------------------------------------------------------
+1. Right-click Command Prompt → Run as Administrator
+2. Run: net stop mysql
+3. Run: net start mysql
+
+=====================================================
+WHAT WAS CHANGED:
+=====================================================
+File: C:\xampppp\mysql\bin\my.ini
+Changed: max_allowed_packet from 1M to 64M
+
+This allows uploading multiple large images at once to the photo tour.
+
+=====================================================
+VERIFICATION:
+=====================================================
+After restarting MySQL, the photo tour upload should work
+for uploading multiple images without the "packet bigger than
+max_allowed_packet" error.
+
+You can now upload many images to each category in the
+Photo Tour Management section.

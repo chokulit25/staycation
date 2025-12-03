@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Havens - Staycation Haven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .haven-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            border: 1px solid #f3f4f6;
+        }
+        
+        .haven-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+            border-color: #fde68a;
+        }
+        
+        .rating-stars {
+            color: #f59e0b;
+        }
+        
+        /* Matching gradient background */
+        body {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+            min-height: 100vh;
+        }
+        
+        .content-overlay {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-home text-amber-500 text-2xl mr-2"></i>
+                    <span class="text-2xl font-bold text-gray-800">
+                        Staycation Haven
+                    </span>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-amber-500 transition">Back to Search</a>
+                    <a href="#" class="text-gray-700 hover:text-amber-500 transition">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Summary -->
+    <section class="py-6 bg-gradient-to-r from-amber-50 to-yellow-50">
+        <div class="container mx-auto px-6">
+            <div class="content-overlay p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                            <span class="bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent">
+                                Perfect Havens
+                            </span> 
+                            in Quezon City
+                        </h1>
+                        <div class="text-sm text-gray-600" id="searchSummary">
+                            <!-- Search parameters will be populated here -->
+                        </div>
+                    </div>
+                    <div class="text-lg font-semibold text-amber-600">
+                        <span id="resultsCount">0</span> amazing stays found
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        <div class="content-overlay p-8 shadow-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="havensGrid">
+                <!-- Haven cards will be populated here -->
+            </div>
+            
+            <!-- No Results -->
+            <div id="noResults" class="text-center py-16 hidden">
+                <i class="fas fa-search text-amber-200 text-6xl mb-6"></i>
+                <h3 class="text-2xl font-bold text-gray-700 mb-3">No Perfect Havens Found</h3>
+                <p class="text-gray-600 mb-8 text-lg">Try adjusting your search criteria or dates to discover your ideal staycation</p>
+                <a href="index.html" class="bg-gradient-to-r from-amber-500 to-yellow-500 text-white px-8 py-4 rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300 font-semibold">
+                    <i class="fas fa-search mr-2"></i>Back to Search
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="havens.js"></script>
+</body>
+</html>

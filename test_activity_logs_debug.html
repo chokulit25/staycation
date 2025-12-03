@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity Logs Debug Test</title>
+</head>
+<body>
+    <h1>Activity Logs Debug Test</h1>
+    <button onclick="testActivityLogsAPI()">Test Activity Logs API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testActivityLogsAPI() {
+            console.log('Testing Activity Logs API...');
+            const resultDiv = document.getElementById('result');
+
+            try {
+                // Test basic API call without any filters
+                const url = 'php/api/recent_activities.php?action=recent&limit=10';
+                console.log('Testing URL:', url);
+
+                const response = await fetch(url);
+                console.log('Response status:', response.status);
+                console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+
+                const text = await response.text();
+                console.log('Raw response:', text);
+
+                resultDiv.innerHTML = `
+                    <h3>API Test Results:</h3>
+                    <p><strong>Status:</strong> ${response.status}</p>
+                    <p><strong>Content-Type:</strong> ${response.headers.get('content-type')}</p>
+                    <h4>Raw Response:</h4>
+                    <pre style="background: #f5f5f5; padding: 10px; overflow: auto; max-height: 400px;">${text}</pre>
+                `;
+
+                // Try to parse as JSON
+                try {
+                    const json = JSON.parse(text);
+                    console.log('Parsed JSON:', json);
+
+                    if (json.success) {
+                        resultDiv.innerHTML += `
+                            <h4>Parsed Data:</h4>
+                            <p><strong>Success:</strong> ${json.success}</p>
+                            <p><strong>Data Count:</strong> ${json.data ? json.data.length : 0}</p>
+                            ${json.data && json.data.length > 0 ? `
+                                <h5>Sample Record:</h5>
+                                <pre style="background: #e8f5e8; padding: 10px;">${JSON.stringify(json.data[0], null, 2)}</pre>
+                            ` : '<p>No data records found</p>'}
+                        `;
+                    } else {
+                        resultDiv.innerHTML += `<p><strong>Error:</strong> ${json.message || 'Unknown error'}</p>`;
+                    }
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    resultDiv.innerHTML += `<p><strong>JSON Parse Error:</strong> ${e.message}</p>`;
+                }
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resultDiv.innerHTML = `<p><strong>Fetch Error:</strong> ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

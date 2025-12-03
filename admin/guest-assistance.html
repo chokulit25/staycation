@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Assistance Dashboard - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../shlogo.png">
+    <link rel="shortcut icon" href="../shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        /* White theme overrides */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        .bg-slate-800\/50 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(184, 134, 11, 0.2) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .text-white {
+            color: #1e293b !important;
+        }
+
+        .text-slate-400, .text-slate-300 {
+            color: #64748b !important;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        .bg-slate-700\/50 {
+            background-color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        /* Input field styling */
+        input[type="time"], input[type="text"], input[type="number"], input[type="file"], select, textarea {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important; /* amber-600 */
+            color: #92400e !important; /* amber-800 */
+        }
+
+        input[type="time"]:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            border-color: #B8860B !important;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1) !important;
+        }
+
+        ::placeholder {
+            color: #d97706 !important; /* amber-600 */
+        }
+
+        /* Button styling */
+        .bg-gray-500 {
+            background-color: #ef4444 !important; /* red-500 */
+        }
+
+        .bg-gray-500:hover {
+            background-color: #dc2626 !important; /* red-600 */
+        }
+
+        /* Button styling for Choose Photo */
+        button.bg-slate-600 {
+            background-color: #d97706 !important; /* amber-600 */
+            border-color: #d97706 !important;
+        }
+
+        button.bg-slate-600:hover {
+            background-color: #B8860B !important; /* darker amber */
+        }
+
+        /* Input field styling for notes and other inputs */
+        .bg-slate-600:not(button) {
+            background-color: #ffffff !important;
+            border: 2px solid #d97706 !important;
+            color: #92400e !important;
+        }
+
+        /* Maximum z-index for dropdown */
+        #profileDropdownMenu {
+            z-index: 2147483647 !important;
+            position: fixed !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-slate-800/50 backdrop-blur-lg border-b border-slate-700/50 sticky top-0 z-50" style="position: relative !important; overflow: visible !important;">
+        <div class="container mx-auto px-4 md:px-6 py-3 md:py-4" style="position: relative !important; overflow: visible !important;">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <img src="../shlogo.png" alt="Staycation Haven Logo" class="h-6 md:h-8 w-auto">
+                    <h1 class="text-base md:text-xl font-bold text-white">Guest Assistance</h1>
+                    <span class="text-slate-400 hidden md:inline">|</span>
+                    <span class="text-amber-400 text-sm md:text-base hidden md:inline" id="userRoleTitle">Loading...</span>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <!-- Mobile Time - Compact -->
+                    <div class="md:hidden text-white text-xs flex items-center">
+                        <i class="fas fa-clock mr-1 text-amber-400"></i>
+                        <span id="currentTimeMobile">--:--</span>
+                    </div>
+                    <!-- Desktop Time - Full -->
+                    <div class="text-right text-xs hidden md:block">
+                        <div class="text-slate-400 text-xs">Current Time</div>
+                        <div class="text-white text-xs md:text-sm" id="currentTime">Loading...</div>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="relative" id="profileDropdown" style="z-index: 10000 !important; position: relative !important;">
+                        <button onclick="toggleProfileDropdown()" class="flex items-center space-x-1 md:space-x-2 bg-amber-500 hover:bg-amber-600 text-white px-2 md:px-4 py-2 rounded-lg transition text-xs md:text-sm">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="profileName" class="hidden sm:inline">Loading...</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <!-- Dashboard Header -->
+        <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 mb-8 border border-slate-700/50 shadow-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-center flex-1" style="color: #B8860B;">DASHBOARD</h2>
+                <button onclick="updateDashboardCounts()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh Counts
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-lg p-6 border-2 cursor-pointer hover:bg-opacity-20 transition" style="background-color: rgba(184, 134, 11, 0.1); border-color: #B8860B;" onclick="openTotalHoursModal()">
+                    <div class="text-center">
+                        <div class="text-sm mb-2" style="color: #92400e;">My Total Hours</div>
+                        <div class="font-bold text-5xl" style="color: #B8860B;" id="dashboardTotalHours">0</div>
+                        <div class="text-xs mt-3" style="color: #B8860B;"><i class="fas fa-hand-pointer mr-1"></i>Click to view details</div>
+                    </div>
+                </div>
+                <div class="rounded-lg p-6 border-2 cursor-pointer hover:bg-opacity-20 transition" style="background-color: rgba(184, 134, 11, 0.1); border-color: #B8860B;" onclick="openDeliverablesModal()">
+                    <div class="text-center">
+                        <div class="text-sm mb-2" style="color: #92400e;">Pending Deliverables</div>
+                        <div class="font-bold text-5xl" style="color: #B8860B;" id="dashboardPendingTasks">0</div>
+                        <div class="text-xs mt-3" style="color: #B8860B;"><i class="fas fa-hand-pointer mr-1"></i>Click to view details</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guest Assistance Section -->
+        <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 mb-8 border border-slate-700/50">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white">Guest Assistance Log</h3>
+                <button onclick="addAssistanceEntry()" class="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg hover:shadow-lg transition">
+                    <i class="fas fa-plus mr-2"></i>New Entry
+                </button>
+            </div>
+
+            <!-- Assistance Entries -->
+            <div id="assistanceEntries" class="space-y-4">
+                <!-- Entries will be added dynamically -->
+            </div>
+
+            <!-- Add New Assistance Form -->
+            <div id="assistanceForm" class="hidden bg-slate-700/50 rounded-lg p-4 mt-4">
+                <h4 class="text-white font-semibold mb-4">Add Guest Assistance Entry</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Start Time *</label>
+                        <input type="time" id="assistanceStartTime" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none" onchange="calculateWorkDuration()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">End Time *</label>
+                        <input type="time" id="assistanceEndTime" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none" onchange="calculateWorkDuration()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Total Hours</label>
+                        <input type="text" id="assistanceTotalHours" readonly class="w-full px-3 py-2 bg-slate-500 border border-slate-500 rounded-lg text-amber-400 font-semibold cursor-not-allowed" placeholder="Auto-calculated">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-slate-300 text-sm mb-2">Guest Events *</label>
+                    <input type="text" id="guestEvents" placeholder="Describe guest assistance provided" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-slate-300 text-sm mb-2">Notes</label>
+                    <textarea id="assistanceNotes" placeholder="Additional notes..." class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none" rows="3"></textarea>
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="saveAssistanceEntry()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-save mr-2"></i>Save
+                    </button>
+                    <button onclick="cancelAssistanceEntry()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Collection Section -->
+        <div class="bg-slate-800/50 backdrop-blur-lg rounded-xl p-6 border border-slate-700/50">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-white">Payment Collection</h3>
+                <button onclick="addPaymentEntry()" class="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-lg hover:shadow-lg transition">
+                    <i class="fas fa-money-bill mr-2"></i>New Payment
+                </button>
+            </div>
+
+            <!-- Payment Entries -->
+            <div id="paymentEntries" class="space-y-4">
+                <!-- Entries will be added dynamically -->
+            </div>
+
+            <!-- Add New Payment Form -->
+            <div id="paymentForm" class="hidden bg-slate-700/50 rounded-lg p-4 mt-4">
+                <h4 class="text-white font-semibold mb-4">Add Payment Collection Entry</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Guest Name *</label>
+                        <input type="text" id="paymentGuestName" placeholder="Enter guest name" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Amount *</label>
+                        <input type="number" id="paymentAmount" placeholder="0.00" step="0.01" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Time *</label>
+                        <input type="time" id="paymentTime" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm mb-2">Mode of Payment *</label>
+                        <select id="paymentMode" class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none">
+                            <option value="Cash">Cash</option>
+                            <option value="GCash">GCash</option>
+                            <option value="PayMaya">PayMaya</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-slate-300 text-sm mb-2">Upload Photo (Receipt/Proof)</label>
+                    <div class="flex items-center space-x-4">
+                        <input type="file" id="paymentPhoto" accept="image/*" class="hidden">
+                        <button onclick="document.getElementById('paymentPhoto').click()" class="bg-slate-600 hover:bg-slate-500 text-white px-4 py-2 rounded-lg transition border border-slate-500">
+                            <i class="fas fa-camera mr-2"></i>Choose Photo
+                        </button>
+                        <span id="photoName" class="text-slate-400 text-sm">No photo selected</span>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-slate-300 text-sm mb-2">Notes (if has change or special instructions)</label>
+                    <textarea id="paymentNotes" placeholder="Notes about payment, change given, etc..." class="w-full px-3 py-2 bg-slate-600 border border-slate-500 rounded-lg text-white focus:border-amber-500 focus:outline-none" rows="3"></textarea>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button onclick="savePaymentEntry()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-save mr-2"></i>Save Payment
+                    </button>
+                    <button onclick="cancelPaymentEntry()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Hours Modal -->
+    <div id="totalHoursModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4" onclick="closeTotalHoursModal(event)">
+        <div class="bg-white rounded-xl max-w-5xl w-full max-h-[90vh] overflow-auto" onclick="event.stopPropagation()">
+            <div class="sticky top-0 bg-gradient-to-r from-amber-500 to-amber-600 p-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-white">
+                    <i class="fas fa-clock mr-2"></i>MY WORK ENTRIES
+                </h3>
+                <button onclick="closeTotalHoursModal()" class="text-white hover:text-gray-200 transition">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-gray-100 px-6 pt-4">
+                <div class="flex space-x-2">
+                    <button id="pendingHoursTab" onclick="switchHoursTab('pending')" class="px-6 py-3 rounded-t-lg font-semibold transition bg-white text-amber-600 border-b-2 border-amber-600">
+                        <i class="fas fa-clock mr-2"></i>Today
+                    </button>
+                    <button id="completedHoursTab" onclick="switchHoursTab('completed')" class="px-6 py-3 rounded-t-lg font-semibold transition bg-gray-200 text-gray-600">
+                        <i class="fas fa-check-circle mr-2"></i>All Entries
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <!-- Today's Entries Grid -->
+                <div id="pendingHoursGrid" class="space-y-4">
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-clock text-5xl mb-4"></i>
+                        <p>Loading work entries...</p>
+                    </div>
+                </div>
+
+                <!-- All Entries Grid with Date Filter -->
+                <div id="completedHoursGrid" class="hidden">
+                    <!-- Date Filter -->
+                    <div class="mb-4 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between bg-gray-50 p-4 rounded-lg border-2 border-amber-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-calendar-alt text-amber-600"></i>
+                            <label class="font-semibold text-gray-700">Filter by Date:</label>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <input type="date" id="completedHoursDateFilter"
+                                   class="px-3 py-2 border-2 border-amber-400 rounded-lg focus:border-amber-600 focus:outline-none text-gray-700">
+                            <button onclick="filterCompletedHoursByDate()"
+                                    class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition">
+                                <i class="fas fa-filter mr-1"></i>Filter
+                            </button>
+                            <button onclick="clearCompletedHoursDateFilter()"
+                                    class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition">
+                                <i class="fas fa-times mr-1"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Results Grid -->
+                    <div id="completedHoursResultsGrid" class="space-y-4">
+                        <div class="text-center py-12 text-gray-400">
+                            <i class="fas fa-check-circle text-5xl mb-4"></i>
+                            <p>No completed work entries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deliverables Modal -->
+    <div id="deliverablesModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4" onclick="closeDeliverablesModal(event)">
+        <div class="bg-white rounded-xl max-w-5xl w-full max-h-[90vh] overflow-auto" onclick="event.stopPropagation()">
+            <div class="sticky top-0 bg-gradient-to-r from-amber-500 to-amber-600 p-6 border-b flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-white">
+                    <i class="fas fa-tasks mr-2"></i>DELIVERABLES
+                </h3>
+                <button onclick="closeDeliverablesModal()" class="text-white hover:text-gray-200 transition">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-gray-100 px-6 pt-4">
+                <div class="flex space-x-2">
+                    <button id="pendingTab" onclick="switchDeliverableTab('pending')" class="px-6 py-3 rounded-t-lg font-semibold transition bg-white text-amber-600 border-b-2 border-amber-600">
+                        <i class="fas fa-clock mr-2"></i>Pending
+                    </button>
+                    <button id="completedTab" onclick="switchDeliverableTab('completed')" class="px-6 py-3 rounded-t-lg font-semibold transition bg-gray-200 text-gray-600">
+                        <i class="fas fa-check-circle mr-2"></i>Completed
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <!-- Pending Grid -->
+                <div id="pendingGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center py-12 col-span-3 text-gray-400">
+                        <i class="fas fa-box-open text-5xl mb-4"></i>
+                        <p>Loading deliverables...</p>
+                    </div>
+                </div>
+
+                <!-- Completed Grid with Date Filter -->
+                <div id="completedGrid" class="hidden">
+                    <!-- Date Filter -->
+                    <div class="mb-4 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between bg-gray-50 p-4 rounded-lg border-2 border-amber-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-calendar-alt text-amber-600"></i>
+                            <label class="font-semibold text-gray-700">Filter by Date:</label>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <input type="date" id="completedDateFilter"
+                                   class="px-3 py-2 border-2 border-amber-400 rounded-lg focus:border-amber-600 focus:outline-none text-gray-700"
+                                   onchange="filterCompletedByDate()">
+                            <button onclick="clearCompletedDateFilter()"
+                                    class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition">
+                                <i class="fas fa-times mr-1"></i>Clear
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Results Grid -->
+                    <div id="completedResultsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center py-12 col-span-3 text-gray-400">
+                            <i class="fas fa-check-circle text-5xl mb-4"></i>
+                            <p>No completed deliverables</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/activity-logger.js"></script>
+    <script src="js/guest-assistance.js"></script>
+
+    <script>
+    let allWorkEntries = [];
+
+    async function openTotalHoursModal() {
+        console.log('🔵 openTotalHoursModal called');
+        const modal = document.getElementById('totalHoursModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        // Switch to Today tab by default
+        switchHoursTab('pending');
+
+        // Wait a bit for currentUserData to be available
+        console.log('🔵 Checking for currentUserData...');
+        console.log('🔵 window.currentUserData:', window.currentUserData);
+        console.log('🔵 global currentUserData:', typeof currentUserData !== 'undefined' ? currentUserData : 'undefined');
+
+        console.log('🔵 About to call loadWorkEntries');
+        await loadWorkEntries();
+        console.log('🔵 loadWorkEntries completed');
+    }
+
+    async function loadWorkEntries() {
+        console.log('🟢 loadWorkEntries called');
+        // Get currentUserData from the global variable set by guest-assistance.js
+        const userData = window.currentUserData || (typeof currentUserData !== 'undefined' ? currentUserData : null);
+        console.log('🟢 currentUserData:', userData);
+        if (!userData) {
+            console.log('🔴 No current user data!');
+            return;
+        }
+
+        const userId = userData.id;
+        const today = new Date().toISOString().split('T')[0];
+        console.log('🟢 userId:', userId, 'today:', today);
+
+        try {
+            // Load today's entries
+            const todayUrl = `../php/api/assistance_entries.php?action=list&user_id=${userId}&date=${today}`;
+            console.log('🟢 Fetching today entries from:', todayUrl);
+            const todayResponse = await fetch(todayUrl);
+            const todayResult = await todayResponse.json();
+
+            // Load all entries
+            const allUrl = `../php/api/assistance_entries.php?action=list&user_id=${userId}`;
+            console.log('🟢 Fetching all entries from:', allUrl);
+            const allResponse = await fetch(allUrl);
+            const allResult = await allResponse.json();
+
+            console.log('📊 Today entries result:', todayResult);
+            console.log('📊 All entries result:', allResult);
+
+            const todayEntries = todayResult.success ? (todayResult.data || []) : [];
+            allWorkEntries = allResult.success ? (allResult.data || []) : [];
+
+            console.log('Today entries count:', todayEntries.length);
+            console.log('All entries count:', allWorkEntries.length);
+            console.log('All entries data:', allWorkEntries);
+
+            // Display today's entries
+            const pendingGrid = document.getElementById('pendingHoursGrid');
+            if (todayEntries.length === 0) {
+                pendingGrid.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-clock text-5xl mb-4"></i>
+                        <p>No work entries for today</p>
+                    </div>
+                `;
+            } else {
+                pendingGrid.innerHTML = renderWorkEntries(todayEntries);
+            }
+
+            // Clear the date filter input and display all entries in completed tab
+            const dateFilterInput = document.getElementById('completedHoursDateFilter');
+            if (dateFilterInput) {
+                dateFilterInput.value = '';
+            }
+            displayAllWorkEntries(allWorkEntries);
+
+        } catch (error) {
+            console.error('Error loading work entries:', error);
+        }
+    }
+
+    function renderWorkEntries(entries) {
+        let content = '';
+        entries.forEach(entry => {
+            content += `
+                <div class="bg-gray-50 rounded-lg p-4 border-2" style="border-color: #B8860B;">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <div class="text-sm text-gray-500">Start Time</div>
+                            <div class="font-semibold" style="color: #B8860B;">${entry.start_time || 'N/A'}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">End Time</div>
+                            <div class="font-semibold" style="color: #B8860B;">${entry.end_time || 'N/A'}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">Work Hours</div>
+                            <div class="font-semibold text-xl" style="color: #B8860B;">${entry.total_hours || '0'} hrs</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">Guest Assistance</div>
+                            <div class="text-gray-700">${entry.guest_events || 'No description'}</div>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <i class="fas fa-calendar mr-1"></i>${entry.entry_date || 'N/A'}
+                    </div>
+                </div>
+            `;
+        });
+        return content;
+    }
+
+    function displayAllWorkEntries(entries, filterDate = null) {
+        console.log('🟡 displayAllWorkEntries called with:', entries.length, 'entries, filterDate:', filterDate);
+        const completedGrid = document.getElementById('completedHoursResultsGrid');
+
+        let entriesToShow = entries;
+
+        // Apply date filter only if specified
+        if (filterDate) {
+            entriesToShow = entries.filter(entry => entry.entry_date === filterDate);
+            console.log('🟡 After filtering by date', filterDate, ':', entriesToShow.length, 'entries');
+        }
+        // Otherwise show ALL entries without filtering
+
+        console.log('🟡 Entries to show:', entriesToShow.length);
+
+        if (entriesToShow.length === 0) {
+            completedGrid.innerHTML = `
+                <div class="text-center py-12 text-gray-400">
+                    <i class="fas fa-check-circle text-5xl mb-4"></i>
+                    <p>No work entries found</p>
+                </div>
+            `;
+        } else {
+            const renderedHTML = renderWorkEntries(entriesToShow);
+            console.log('🟡 Rendered HTML length:', renderedHTML.length);
+            completedGrid.innerHTML = renderedHTML;
+        }
+    }
+
+    function switchHoursTab(tab) {
+        console.log('🔷 switchHoursTab called with tab:', tab);
+        const pendingTab = document.getElementById('pendingHoursTab');
+        const completedTab = document.getElementById('completedHoursTab');
+        const pendingGrid = document.getElementById('pendingHoursGrid');
+        const completedGrid = document.getElementById('completedHoursGrid');
+
+        if (tab === 'pending') {
+            pendingTab.classList.add('bg-white', 'text-amber-600', 'border-b-2', 'border-amber-600');
+            pendingTab.classList.remove('bg-gray-200', 'text-gray-600');
+            completedTab.classList.add('bg-gray-200', 'text-gray-600');
+            completedTab.classList.remove('bg-white', 'text-amber-600', 'border-b-2', 'border-amber-600');
+            pendingGrid.classList.remove('hidden');
+            completedGrid.classList.add('hidden');
+        } else {
+            console.log('🔷 Switching to All Entries tab');
+            completedTab.classList.add('bg-white', 'text-amber-600', 'border-b-2', 'border-amber-600');
+            completedTab.classList.remove('bg-gray-200', 'text-gray-600');
+            pendingTab.classList.add('bg-gray-200', 'text-gray-600');
+            pendingTab.classList.remove('bg-white', 'text-amber-600', 'border-b-2', 'border-amber-600');
+            completedGrid.classList.remove('hidden');
+            pendingGrid.classList.add('hidden');
+
+            // Clear date filter and show ALL entries when switching to All Entries tab
+            console.log('🔷 Clearing date filter...');
+            const dateInput = document.getElementById('completedHoursDateFilter');
+            console.log('🔷 Date input value before clear:', dateInput.value);
+            dateInput.value = '';
+            console.log('🔷 Date input value after clear:', dateInput.value);
+            console.log('🔷 Calling displayAllWorkEntries with', allWorkEntries.length, 'entries');
+            displayAllWorkEntries(allWorkEntries);
+            console.log('🔷 displayAllWorkEntries completed');
+        }
+    }
+
+    function filterCompletedHoursByDate() {
+        console.log('🟠 filterCompletedHoursByDate called');
+        const dateFilter = document.getElementById('completedHoursDateFilter');
+        const selectedDate = dateFilter.value;
+        console.log('🟠 Selected date:', selectedDate);
+
+        if (selectedDate) {
+            console.log('🟠 Filtering by date:', selectedDate);
+            displayAllWorkEntries(allWorkEntries, selectedDate);
+        } else {
+            console.log('🟠 No date selected, showing all entries');
+            displayAllWorkEntries(allWorkEntries);
+        }
+    }
+
+    function clearCompletedHoursDateFilter() {
+        document.getElementById('completedHoursDateFilter').value = '';
+        // Clear filter shows ALL entries
+        displayAllWorkEntries(allWorkEntries);
+    }
+
+    function closeTotalHoursModal(event) {
+        if (event && event.target !== event.currentTarget) return;
+        const modal = document.getElementById('totalHoursModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+    </script>
+</body>
+</html>

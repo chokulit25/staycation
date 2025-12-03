@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="shlogo.png">
+    <link rel="shortcut icon" href="shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Logo-matching color overrides - Comprehensive */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+        
+        body {
+            background: linear-gradient(135deg, #f5f3e7 0%, #e8dcc6 50%, #B8860B 100%);
+            min-height: 100vh;
+        }
+        
+        .content-overlay {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-3 md:px-6 py-3 md:py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="shlogo.png" alt="Staycation Haven Logo" class="h-8 md:h-10 w-auto mr-2 md:mr-3">
+                    <span class="text-lg md:text-2xl font-bold bg-gradient-to-r from-amber-500 to-yellow-600 bg-clip-text text-transparent">
+                        Staycation Haven
+                    </span>
+                </div>
+                <div class="flex items-center space-x-3 md:space-x-6">
+                    <a href="#" onclick="goBackToResults()" class="text-xs md:text-base text-gray-700 hover:text-amber-500 transition">Back</a>
+                    <a href="index.html" class="text-xs md:text-base text-gray-700 hover:text-amber-500 transition">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Content -->
+    <div class="container mx-auto px-3 md:px-6 py-4 md:py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-4 md:mb-8">
+                <h1 class="text-xl md:text-3xl font-bold text-gray-800 mb-1 md:mb-2">Complete Your Booking</h1>
+                <p class="text-sm md:text-base text-gray-600">You're just a few steps away from your perfect staycation</p>
+            </div>
+
+            <!-- Selected Haven Display -->
+            <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 mb-4 md:mb-8" id="selectedHavenCard">
+                <!-- Haven details will be loaded here -->
+            </div>
+
+            <!-- Booking Form -->
+            <div class="bg-white rounded-xl shadow-lg p-4 md:p-8">
+                <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6">Booking Details</h2>
+                
+                <form id="bookingForm" class="space-y-6">
+                    <!-- Guest Information -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-lg font-medium text-gray-800 mb-4">Guest Information</h3>
+                        <div id="guestInformationContainer">
+                            <!-- Dynamic guest forms will be generated here -->
+                        </div>
+                    </div>
+
+                    <!-- Add-ons -->
+                    <div class="border-b border-gray-200 pb-4 md:pb-6">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 mb-3 md:mb-4">Add-ons</h3>
+                        <div class="space-y-3 md:space-y-4">
+                            <!-- Pool Pass -->
+                            <div class="p-3 md:p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1 w-full sm:w-auto">
+                                        <i class="fas fa-swimmer text-blue-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div class="flex-1">
+                                            <div class="font-medium text-blue-900 text-sm md:text-base">Pool Pass</div>
+                                            <div class="text-xs md:text-sm text-blue-700">Swimming pool access - ₱150 each</div>
+                                            <div class="text-xs text-blue-600 mt-1">
+                                                <i class="fas fa-info-circle mr-1"></i>
+                                                <strong>Note:</strong> Price may vary during holidays (₱300 each)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('poolPass', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-blue-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-blue-200 flex items-center justify-center hover:border-blue-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="poolPassCount" class="font-normal text-blue-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('poolPass', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-blue-300 flex items-center justify-center hover:border-blue-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-blue-900 min-w-[50px] md:min-w-[60px] text-right">
+                                            ₱<span id="poolPassTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Towels -->
+                            <div class="p-3 md:p-4 bg-green-50 rounded-lg border border-green-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1 w-full sm:w-auto">
+                                        <i class="fas fa-bath text-green-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div class="flex-1">
+                                            <div class="font-medium text-green-900 text-sm md:text-base">Towels</div>
+                                            <div class="text-xs md:text-sm text-green-700">Fresh towel set - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('towels', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-green-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-green-200 flex items-center justify-center hover:border-green-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="towelsCount" class="font-normal text-green-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('towels', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-green-300 flex items-center justify-center hover:border-green-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-green-900 min-w-[50px] md:min-w-[60px] text-right">
+                                            ₱<span id="towelsTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bath Robe -->
+                            <div class="p-3 md:p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1 w-full sm:w-auto">
+                                        <i class="fas fa-user-tie text-indigo-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div class="flex-1">
+                                            <div class="font-medium text-indigo-900 text-sm md:text-base">Bath Robe</div>
+                                            <div class="text-xs md:text-sm text-indigo-700">Luxury bath robe - ₱100 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('bathRobe', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-indigo-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-indigo-200 flex items-center justify-center hover:border-indigo-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="bathRobeCount" class="font-normal text-indigo-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('bathRobe', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-indigo-300 flex items-center justify-center hover:border-indigo-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-indigo-900 min-w-[50px] md:min-w-[60px] text-right">
+                                            ₱<span id="bathRobeTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extra Comforter -->
+                            <div class="p-3 md:p-4 bg-pink-50 rounded-lg border border-pink-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1">
+                                        <i class="fas fa-bed text-pink-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div>
+                                            <div class="font-medium text-pink-900 text-sm md:text-base">Extra Comforter</div>
+                                            <div class="text-xs md:text-sm text-pink-700">Additional comforter - ₱100 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('extraComforter', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-pink-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-pink-200 flex items-center justify-center hover:border-pink-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="extraComforterCount" class="font-normal text-pink-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('extraComforter', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-pink-300 flex items-center justify-center hover:border-pink-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-pink-900 min-w-[60px] text-right">
+                                            ₱<span id="extraComforterTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Guest Kit -->
+                            <div class="p-3 md:p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1">
+                                        <i class="fas fa-gift text-yellow-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div>
+                                            <div class="font-medium text-yellow-900 text-sm md:text-base">Guest Kit</div>
+                                            <div class="text-xs md:text-sm text-yellow-700">Amenity kit for guests - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('guestKit', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-yellow-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-yellow-200 flex items-center justify-center hover:border-yellow-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="guestKitCount" class="font-normal text-yellow-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('guestKit', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-yellow-300 flex items-center justify-center hover:border-yellow-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-yellow-900 min-w-[60px] text-right">
+                                            ₱<span id="guestKitTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extra Slippers -->
+                            <div class="p-3 md:p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                    <div class="flex items-start flex-1">
+                                        <i class="fas fa-shoe-prints text-gray-600 text-base md:text-xl mr-2 md:mr-3 mt-1"></i>
+                                        <div>
+                                            <div class="font-medium text-gray-900 text-sm md:text-base">Extra Slippers</div>
+                                            <div class="text-xs md:text-sm text-gray-700">Comfortable slippers - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 md:gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                        <button type="button" onclick="updateAddon('extraSlippers', -1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-gray-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-200 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="extraSlippersCount" class="font-normal text-gray-900 min-w-[16px] text-center text-sm md:text-base">0</span>
+                                        <button type="button" onclick="updateAddon('extraSlippers', 1)"
+                                                class="addon-counter-btn w-7 h-7 md:w-8 md:h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="text-sm md:text-base font-bold text-gray-900 min-w-[60px] text-right">
+                                            ₱<span id="extraSlippersTotal">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                            <p class="text-sm text-amber-800">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                <strong>Note:</strong> Add-ons will be added to your total bill and reflected in the price breakdown below.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Stay Details Summary -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 mb-3 md:mb-4">Stay Summary</h3>
+                        <div id="staySummary" class="bg-gray-50 rounded-lg p-3 md:p-4">
+                            <!-- Stay details will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Price Breakdown -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-base md:text-lg font-medium text-gray-800 mb-3 md:mb-4">Price Breakdown</h3>
+                        <div id="priceBreakdown" class="bg-amber-50 rounded-lg p-3 md:p-4">
+                            <!-- Price details will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="border-b border-gray-200 pb-6">
+                        <h3 class="text-lg font-medium text-gray-800 mb-4">Payment Method</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center">
+                                <input type="radio" name="payment" value="gcash" id="gcashOption" class="mr-3 text-amber-500 focus:ring-amber-500" checked>
+                                <i class="fab fa-google-pay text-blue-600 text-xl mr-2"></i>
+                                <span>GCash</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="payment" value="bank" id="bankOption" class="mr-3 text-amber-500 focus:ring-amber-500">
+                                <i class="fas fa-university text-blue-800 mr-2"></i>
+                                <span>Bank Transfer</span>
+                            </label>
+                        </div>
+                        
+                        <!-- GCash QR Code Section -->
+                        <div id="gcashQRSection" class="mt-6 p-6 bg-blue-50 rounded-xl border border-blue-200">
+                            <div class="text-center">
+                                <h4 class="text-lg font-semibold text-blue-900 mb-2">
+                                    <i class="fab fa-google-pay text-blue-600 mr-2"></i>
+                                    Pay via GCash
+                                </h4>
+                                <p class="text-blue-700 mb-4">Scan the QR code below to pay your downpayment</p>
+                                
+                                <!-- QR Code Display -->
+                                <div class="bg-white p-4 rounded-lg shadow-sm inline-block mb-4">
+                                    <div id="qrCodeDisplay" class="text-center">
+                                        <img id="gcashQRCode" src="" alt="GCash QR Code"
+                                             class="w-48 h-48 mx-auto object-contain bg-white rounded"
+                                             style="display: none;"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                        <div class="w-48 h-48 mx-auto bg-gray-100 rounded flex items-center justify-center text-gray-500">
+                                            <div class="text-center">
+                                                <i class="fas fa-qrcode text-4xl mb-2"></i>
+                                                <p class="text-sm">QR Code will be<br>loaded here</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-sm text-blue-600 mb-4">
+                                    <p class="font-medium">Instructions:</p>
+                                    <ol class="text-left list-decimal list-inside space-y-1 mt-2">
+                                        <li>Open your GCash app</li>
+                                        <li>Tap "Send Money" or "Pay QR"</li>
+                                        <li>Scan the QR code above</li>
+                                        <li>Enter amount: ₱500</li>
+                                        <li>Complete the payment</li>
+                                        <li>Upload screenshot below</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bank Transfer Section -->
+                        <div id="bankTransferSection" class="mt-6 p-6 bg-gray-50 rounded-xl border border-gray-200 hidden">
+                            <div class="text-center">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-2">
+                                    <i class="fas fa-university text-blue-800 mr-2"></i>
+                                    Bank Transfer Details
+                                </h4>
+                                <p class="text-gray-700 mb-4">Transfer your downpayment to the account below</p>
+                                
+                                <div class="bg-white p-4 rounded-lg shadow-sm">
+                                    <div class="text-left space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="font-medium">Bank Name:</span>
+                                            <span>BPI</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="font-medium">Account Name:</span>
+                                            <span>Staycation Haven</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="font-medium">Account Number:</span>
+                                            <span class="font-mono">1234-5678-90</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="font-medium">Amount:</span>
+                                            <span class="text-green-600 font-bold">₱500.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-sm text-gray-600 mt-4">
+                                    After transferring, upload your proof of payment below
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Proof Upload -->
+                        <div id="paymentProofSection" class="mt-6 p-6 bg-green-50 rounded-xl border border-green-200">
+                            <h4 class="text-lg font-semibold text-green-900 mb-4">
+                                <i class="fas fa-receipt text-green-600 mr-2"></i>
+                                Upload Proof of Payment
+                            </h4>
+                            <div class="space-y-4">
+                                <div class="border-2 border-dashed border-green-300 rounded-lg p-6 text-center hover:border-green-400 transition">
+                                    <input type="file" id="paymentProof" name="paymentProof" accept="image/*" class="hidden" onchange="handlePaymentProofUpload(this)">
+                                    <label for="paymentProof" class="cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-green-500 mb-2"></i>
+                                        <p class="text-green-700 mb-1">Click to upload payment screenshot</p>
+                                        <p class="text-green-600 text-sm">PNG, JPG, JPEG up to 5MB</p>
+                                    </label>
+                                </div>
+                                
+                                <!-- Preview uploaded image -->
+                                <div id="paymentProofPreview" class="hidden">
+                                    <div class="bg-white rounded-lg p-4 border border-green-200">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-sm font-medium text-green-900">Payment Proof:</span>
+                                            <button type="button" onclick="removePaymentProof()" class="text-red-500 hover:text-red-700">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                        <img id="paymentProofImage" src="" alt="Payment Proof" class="max-w-full h-auto rounded border">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <p class="text-sm text-yellow-800">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    <strong>Important:</strong> Your booking will be pending until the CSR verifies your payment. 
+                                    Please ensure the screenshot clearly shows the transaction amount and details.
+                                </p>
+                            </div>
+                            
+                            <div class="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+                                <p class="text-sm text-red-800">
+                                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                                    <strong>Note:</strong> Down payments are non-refundable if you cancel your bookings.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="pb-6">
+                        <label class="flex items-start">
+                            <input type="checkbox" required class="mt-1 mr-3 text-amber-500 focus:ring-amber-500">
+                            <span class="text-sm text-gray-600">
+                                I agree to the <a href="javascript:void(0)" onclick="openTermsModal('terms')" class="text-amber-600 hover:text-amber-700 underline cursor-pointer">Terms and Conditions</a>
+                                and <a href="javascript:void(0)" onclick="openTermsModal('cancellation')" class="text-amber-600 hover:text-amber-700 underline cursor-pointer">Cancellation Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" onclick="history.back()" 
+                                class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-4 px-8 rounded-xl font-semibold transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button type="submit" 
+                                class="flex-1 bg-gradient-to-r from-amber-500 to-yellow-500 text-white py-4 px-8 rounded-xl font-semibold hover:shadow-lg transition">
+                            <i class="fas fa-credit-card mr-2"></i>Confirm Booking
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="termsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 flex-shrink-0">
+                <h2 id="modalTitle" class="text-2xl font-bold text-gray-800">Terms and Conditions</h2>
+                <button onclick="closeTermsModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div id="modalContent" class="p-6 overflow-y-auto flex-1 text-gray-700">
+                <!-- Content will be dynamically loaded -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex justify-between gap-4 p-6 border-t border-gray-200 flex-shrink-0 bg-gray-50">
+                <button onclick="closeTermsModal()"
+                        class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-times mr-2"></i>Close
+                </button>
+                <button onclick="closeTermsModal()"
+                        class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-lg font-semibold transition shadow-lg">
+                    <i class="fas fa-check mr-2"></i>I Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div id="bookingSuccessModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-4 md:p-6 border-b border-gray-200 flex-shrink-0 bg-gradient-to-r from-green-50 to-emerald-50">
+                <h2 class="text-lg md:text-2xl font-bold text-green-800 flex items-center">
+                    <i class="fas fa-check-circle text-green-600 mr-2 md:mr-3"></i>
+                    Booking Submitted Successfully!
+                </h2>
+            </div>
+
+            <!-- Modal Content -->
+            <div id="bookingSuccessContent" class="p-4 md:p-6 overflow-y-auto flex-1 text-gray-700">
+                <!-- Content will be dynamically loaded -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex flex-col sm:flex-row gap-3 md:gap-4 p-4 md:p-6 border-t border-gray-200 flex-shrink-0 bg-gray-50">
+                <button onclick="editBooking()"
+                        class="flex-1 bg-amber-500 hover:bg-amber-600 text-white px-4 md:px-6 py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-edit mr-2"></i>Edit Booking
+                </button>
+                <button onclick="continueToHome()"
+                        class="flex-1 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-4 md:px-8 py-3 rounded-lg font-semibold transition shadow-lg">
+                    <i class="fas fa-arrow-right mr-2"></i>Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="booking.js?v=2025100802"></script>
+    <script>
+        // Store policies globally
+        let policiesData = {
+            terms_and_conditions: '',
+            cancellation_policy: ''
+        };
+
+        // Load policies from database on page load
+        async function loadPoliciesFromDatabase() {
+            try {
+                const response = await fetch('php/api/settings.php?action=policies');
+                const result = await response.json();
+
+                if (result.success && result.policies) {
+                    policiesData.terms_and_conditions = result.policies.terms_and_conditions || '';
+                    policiesData.cancellation_policy = result.policies.cancellation_policy || '';
+                    console.log('✅ Policies loaded from database');
+                } else {
+                    console.warn('⚠️ Failed to load policies from database, using defaults');
+                }
+            } catch (error) {
+                console.error('❌ Error loading policies:', error);
+            }
+        }
+
+        // Terms and Conditions Modal Functions
+        async function openTermsModal(type) {
+            const modal = document.getElementById('termsModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            // Show loading state
+            content.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-4xl text-amber-500"></i><p class="mt-4">Loading...</p></div>';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // Load fresh data from database
+            await loadPoliciesFromDatabase();
+
+            if (type === 'terms') {
+                title.textContent = 'Terms and Conditions';
+                content.innerHTML = getTermsAndConditionsContent();
+            } else if (type === 'cancellation') {
+                title.textContent = 'Cancellation Policy';
+                content.innerHTML = getCancellationPolicyContent();
+            }
+        }
+
+        function closeTermsModal() {
+            const modal = document.getElementById('termsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = ''; // Restore body scroll
+        }
+
+        function getTermsAndConditionsContent() {
+            // If policies loaded from database, use them
+            if (policiesData.terms_and_conditions) {
+                return `
+                    <div class="space-y-4">
+                        <div class="prose max-w-none">
+                            ${policiesData.terms_and_conditions.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Fallback to default content
+            return `
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-amber-600 mb-4">Welcome to Staycation Haven</h3>
+                    <p class="mb-4">By booking with Staycation Haven, you agree to comply with and be bound by the following terms and conditions:</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">1. Booking and Confirmation</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>All bookings are subject to availability and confirmation</li>
+                                <li>A valid government-issued ID is required for check-in</li>
+                                <li>Booking confirmation will be sent via email within 24 hours</li>
+                                <li>Down payment is required to secure your reservation</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">2. Payment Terms</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Down payment: 50% of total booking amount</li>
+                                <li>Remaining balance due upon check-in</li>
+                                <li>Security deposit may be required for certain bookings</li>
+                                <li>All payments are in Philippine Peso (PHP)</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">3. Check-in and Check-out</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Check-in times vary by booking duration (6H, 10H, 21H)</li>
+                                <li>Early check-in and late check-out subject to availability</li>
+                                <li>Valid ID required for all guests during check-in</li>
+                                <li>Maximum occupancy must be strictly observed</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">4. Property Rules</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>No smoking inside the units</li>
+                                <li>No pets allowed unless pre-approved</li>
+                                <li>Quiet hours: 10:00 PM - 6:00 AM</li>
+                                <li>Guests are responsible for any damages to the property</li>
+                                <li>Pool and amenity usage subject to operating hours</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">5. Liability</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Staycation Haven is not liable for personal belongings</li>
+                                <li>Guests participate in activities at their own risk</li>
+                                <li>Report any incidents immediately to management</li>
+                                <li>Security deposit may be used to cover damages or violations</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">6. Privacy Policy</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Personal information is collected for booking purposes only</li>
+                                <li>Data is secured and not shared with third parties</li>
+                                <li>Contact information may be used for service updates</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-400 mt-6">
+                        <p class="text-sm"><strong>Note:</strong> These terms are subject to change. The latest version will always be available on our website.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCancellationPolicyContent() {
+            // If policies loaded from database, use them
+            if (policiesData.cancellation_policy) {
+                return `
+                    <div class="space-y-4">
+                        <div class="prose max-w-none">
+                            ${policiesData.cancellation_policy.replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Fallback to default content
+            return `
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-amber-600 mb-4">Cancellation Policy</h3>
+                    <p class="mb-4">We understand that plans can change. Please review our cancellation policy below:</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Cancellation Timeline</h4>
+                            <div class="bg-red-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-red-700 mb-2">24+ Hours Before Check-in</h5>
+                                <ul class="list-disc list-inside space-y-1 ml-4 text-red-600">
+                                    <li>Full refund of down payment</li>
+                                    <li>No cancellation fees</li>
+                                    <li>Refund processed within 3-5 business days</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-yellow-700 mb-2">12-24 Hours Before Check-in</h5>
+                                <ul class="list-disc list-inside space-y-1 ml-4 text-yellow-600">
+                                    <li>50% refund of down payment</li>
+                                    <li>50% cancellation fee applies</li>
+                                    <li>Refund processed within 5-7 business days</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-red-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-red-700 mb-2">Less than 12 Hours / No-Show</h5>
+                                <ul class="list-disc list-inside space-y-1 ml-4 text-red-600">
+                                    <li>No refund available</li>
+                                    <li>Full down payment forfeited</li>
+                                    <li>Remaining balance still due if checked in</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">How to Cancel</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Contact us immediately via phone or email</li>
+                                <li>Provide your booking reference number</li>
+                                <li>Cancellation must be confirmed in writing</li>
+                                <li>Phone: <span class="font-mono bg-gray-100 px-2 py-1 rounded">+63 XXX XXX XXXX</span></li>
+                                <li>Email: <span class="font-mono bg-gray-100 px-2 py-1 rounded">bookings@staycationhaven.com</span></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Weather & Emergency Cancellations</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Typhoon signals 2 and above: Full refund available</li>
+                                <li>Local government lockdowns: Full refund or rebooking</li>
+                                <li>Medical emergencies: Case-by-case evaluation with documentation</li>
+                                <li>Family emergencies: Partial refund may be considered</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Modification Policy</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Date changes: Subject to availability, no extra charge if 48+ hours notice</li>
+                                <li>Guest count changes: Additional charges may apply</li>
+                                <li>Duration changes: Price difference applies</li>
+                                <li>Upgrade requests: Subject to availability and price difference</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Refund Processing</h4>
+                            <ul class="list-disc list-inside space-y-1 ml-4">
+                                <li>Refunds processed to original payment method</li>
+                                <li>GCash refunds: 1-3 business days</li>
+                                <li>Bank transfers: 3-7 business days</li>
+                                <li>Cash payments: Refund via GCash or bank transfer</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400 mt-6">
+                        <p class="text-sm"><strong>Important:</strong> Cancellation requests must be made directly to Staycation Haven. Third-party cancellations may not be processed.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load policies from database when page loads
+            loadPoliciesFromDatabase();
+
+            const modal = document.getElementById('termsModal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeTermsModal();
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeTermsModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

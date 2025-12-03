@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Logs Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-danger { background-color: #dc3545; color: white; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .result { margin: 20px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>Activity Logs Management</h1>
+
+    <div>
+        <button class="button btn-primary" onclick="viewLogs()">View Current Logs</button>
+        <button class="button btn-danger" onclick="clearAllLogs()">Clear All Logs</button>
+        <button class="button btn-success" onclick="createSampleLogs()">Create Sample Logs</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        async function viewLogs() {
+            try {
+                const response = await fetch('php/api/activity_logger.php?action=logs&limit=20');
+                const result = await response.json();
+
+                let html = '<div class="result info">';
+                html += `<h3>Found ${result.logs ? result.logs.length : 0} activity logs</h3>`;
+
+                if (result.success && result.logs) {
+                    html += '<table border="1" style="width: 100%; border-collapse: collapse;">';
+                    html += '<tr><th>Time</th><th>User</th><th>Action</th><th>Description</th></tr>';
+
+                    result.logs.forEach(log => {
+                        const date = new Date(log.created_at);
+                        const timeStr = !isNaN(date.getTime()) ? date.toLocaleString() : log.created_at;
+
+                        html += `<tr>
+                            <td>${timeStr}</td>
+                            <td>${log.user_name || 'Unknown'}</td>
+                            <td>${log.action_type}</td>
+                            <td>${log.description || log.action_description}</td>
+                        </tr>`;
+                    });
+
+                    html += '</table>';
+                } else {
+                    html += '<p>No logs found or error loading logs</p>';
+                }
+
+                html += '</div>';
+                document.getElementById('result').innerHTML = html;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<div class="result error">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function clearAllLogs() {
+            if (!confirm('Are you sure you want to delete ALL activity logs? This cannot be undone!')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('php/api/activity_logger.php?action=clear', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('result').innerHTML = '<div class="result success">✅ All activity logs cleared successfully!</div>';
+                } else {
+                    document.getElementById('result').innerHTML = `<div class="result error">❌ Error: ${result.message}</div>`;
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<div class="result error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function createSampleLogs() {
+            // Clear session storage first to prevent duplicate prevention
+            sessionStorage.removeItem('lastLoginLog');
+
+            const sampleLogs = [
+                {
+                    user_id: 1,
+                    action_type: 'login',
+                    description: 'System Administrator logged in'
+                },
+                {
+                    user_id: 2,
+                    action_type: 'booking_update',
+                    description: 'CSR Team Lead approved booking B001',
+                    target_type: 'booking',
+                    target_id: 'B001'
+                },
+                {
+                    user_id: 2,
+                    action_type: 'payment_verification',
+                    description: 'CSR Team Lead verified payment PAY001',
+                    target_type: 'payment',
+                    target_id: 'PAY001'
+                }
+            ];
+
+            let successCount = 0;
+
+            for (const log of sampleLogs) {
+                try {
+                    const response = await fetch('php/api/activity_logger.php?action=log', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(log)
+                    });
+
+                    const result = await response.json();
+                    if (result.success) successCount++;
+                } catch (error) {
+                    console.error('Error creating sample log:', error);
+                }
+            }
+
+            document.getElementById('result').innerHTML = `<div class="result success">✅ Created ${successCount} sample activity logs</div>`;
+        }
+    </script>
+</body>
+</html>

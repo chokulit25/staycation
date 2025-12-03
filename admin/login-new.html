@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staycation Haven - Staff Portal (NEW)</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../shlogo.png">
+    <link rel="shortcut icon" href="../shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+
+
+        /* Dropdown option visibility fixes */
+        select option {
+            background-color: #ffffff !important; /* white */
+            color: #92400e !important; /* amber-800 */
+            padding: 8px 12px !important;
+        }
+
+        select option:hover,
+        select option:focus {
+            background-color: #fbbf24 !important; /* amber-400 */
+            color: #78350f !important; /* amber-900 */
+        }
+
+        select option[value=""] {
+            color: #d97706 !important; /* amber-600 for placeholder */
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-amber-100 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-white/95 rounded-full mb-4 p-3 shadow-lg border-4 border-white/20">
+                <img src="../shlogo.png" alt="Staycation Haven Logo" class="w-16 h-16 object-contain">
+            </div>
+            <h1 class="text-3xl font-bold text-amber-800 mb-2">Staff Portal - NEW WORKING VERSION</h1>
+            <p class="text-amber-600">Staycation Haven Management System</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="bg-white/90 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-amber-200">
+            <form id="loginForm" class="space-y-6">
+                <!-- Error Message -->
+                <div id="errorMessage" class="hidden bg-red-500/20 border border-red-500/30 text-red-600 px-4 py-3 rounded-lg text-sm">
+                    Invalid credentials. Please try again.
+                </div>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden bg-green-500/20 border border-green-500/30 text-green-600 px-4 py-3 rounded-lg text-sm">
+                    Login successful! Redirecting...
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-amber-800 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>Email
+                    </label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-4 py-3 bg-white border border-amber-300 rounded-xl text-amber-900 placeholder-amber-400 focus:border-amber-500 focus:outline-none transition"
+                           placeholder="Enter your email">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-amber-800 mb-2">
+                        <i class="fas fa-lock mr-2"></i>Password
+                    </label>
+                    <input type="password" id="password" name="password" required
+                           class="w-full px-4 py-3 bg-white border border-amber-300 rounded-xl text-amber-900 placeholder-amber-400 focus:border-amber-500 focus:outline-none transition"
+                           placeholder="Enter your password">
+                </div>
+
+                <button type="submit" id="loginButton"
+                        class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 text-white py-3 rounded-xl font-semibold hover:shadow-xl transform hover:scale-105 transition">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <a href="../index.html" class="text-amber-600 hover:text-amber-800 text-sm transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Main Website
+                </a>
+            </div>
+        </div>
+
+        <!-- Demo Credentials -->
+        <div class="mt-6 bg-white/80 rounded-xl p-4 text-xs text-amber-700 border border-amber-200">
+            <h4 class="font-semibold text-amber-800 mb-2">Demo Credentials:</h4>
+            <div class="space-y-1">
+                <div><strong>Owner:</strong> admin@staycationhaven.com / admin123</div>
+                <div><strong>CSR:</strong> csr@staycationhaven.com / admin123</div>
+                <div><strong>Cleaner:</strong> cleaner@staycationhaven.com / admin123</div>
+                <div><strong>Guest Assistance:</strong> support@staycationhaven.com / admin123</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // NEW WORKING LOGIN SCRIPT - NO CACHE ISSUES
+        console.log('🔥🔥🔥 NEW LOGIN PAGE LOADED 🔥🔥🔥');
+
+        // Demo credentials
+        const DEMO_CREDENTIALS = {
+            'admin@staycationhaven.com': { password: 'admin123', role: 'owner', name: 'Admin User' },
+            'csr@staycationhaven.com': { password: 'admin123', role: 'csr', name: 'CSR Staff' },
+            'cleaner@staycationhaven.com': { password: 'admin123', role: 'cleaner', name: 'Cleaner Staff' },
+            'support@staycationhaven.com': { password: 'admin123', role: 'guest_assistance', name: 'Guest Assistance Staff' }
+        };
+
+        // Wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('NEW LOGIN: DOM loaded, initializing login');
+
+            const loginForm = document.getElementById('loginForm');
+            if (!loginForm) {
+                console.error('Login form not found');
+                return;
+            }
+
+            // Add form submit handler
+            loginForm.addEventListener('submit', handleLogin);
+        });
+
+        function handleLogin(event) {
+            event.preventDefault();
+            console.log('NEW LOGIN: Form submitted');
+
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+
+            console.log('NEW LOGIN: Email:', email);
+
+            // Hide any existing messages
+            hideAllMessages();
+
+            // Validate input
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Check demo credentials
+            if (DEMO_CREDENTIALS[email] && DEMO_CREDENTIALS[email].password === password) {
+                console.log('NEW LOGIN: Demo login successful');
+
+                // Show success message
+                showSuccess('Login successful! Redirecting...');
+
+                // Store user data in both storages
+                const userData = {
+                    id: 1,
+                    email: email,
+                    name: DEMO_CREDENTIALS[email].name,
+                    role: DEMO_CREDENTIALS[email].role,
+                    loginTime: new Date().toISOString()
+                };
+
+                localStorage.setItem('staycation_user', JSON.stringify(userData));
+                sessionStorage.setItem('staff_user', JSON.stringify(userData));
+
+                // Redirect after short delay
+                setTimeout(() => {
+                    redirectToRoleDashboard(DEMO_CREDENTIALS[email].role);
+                }, 1500);
+
+            } else {
+                console.log('NEW LOGIN: Invalid credentials');
+                showError('Invalid email or password. Please use the demo credentials shown below.');
+            }
+        }
+
+        function redirectToRoleDashboard(role) {
+            console.log('NEW LOGIN: Redirecting to dashboard for role:', role);
+
+            switch (role) {
+                case 'owner':
+                    window.location.href = 'owner-dashboard.html';
+                    break;
+                case 'csr':
+                    window.location.href = 'csr-dashboard.html';
+                    break;
+                case 'cleaner':
+                    window.location.href = 'cleaner-dashboard.html';
+                    break;
+                case 'guest_assistance':
+                    window.location.href = 'guest-assistance.html';
+                    break;
+                default:
+                    window.location.href = '../index.html';
+                    break;
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove('hidden');
+            }
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            if (successDiv) {
+                successDiv.textContent = message;
+                successDiv.classList.remove('hidden');
+            }
+        }
+
+        function hideAllMessages() {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+
+            if (errorDiv) errorDiv.classList.add('hidden');
+            if (successDiv) successDiv.classList.add('hidden');
+        }
+
+        console.log('NEW LOGIN: Script fully loaded');
+    </script>
+</body>
+</html>

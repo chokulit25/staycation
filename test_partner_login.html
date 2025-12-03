@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Partner Login</title>
+</head>
+<body>
+    <h1>Testing Partner Login Logic</h1>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+
+        // Test the role conversion logic
+        const role = "Partner"; // This is what comes from database
+
+        output.innerHTML += `<p>Original role: ${role}</p>`;
+
+        const roleLower = (role || '').toLowerCase().replace(/\s+/g, '_');
+
+        output.innerHTML += `<p>Converted role: ${roleLower}</p>`;
+
+        // Test switch
+        let redirectUrl = '';
+        switch(roleLower) {
+            case 'owner':
+                redirectUrl = 'owner-dashboard.html';
+                break;
+            case 'csr':
+                redirectUrl = 'csr-dashboard.html';
+                break;
+            case 'cleaner':
+                redirectUrl = 'cleaner-dashboard.html';
+                break;
+            case 'guest_assistance':
+                redirectUrl = 'guest-assistance.html';
+                break;
+            case 'partner':
+                redirectUrl = 'partner-dashboard.html';
+                break;
+            default:
+                redirectUrl = '../index.html';
+                break;
+        }
+
+        output.innerHTML += `<p>Redirect URL: ${redirectUrl}</p>`;
+
+        if (redirectUrl === 'partner-dashboard.html') {
+            output.innerHTML += `<p style="color:green;">✓ CORRECT! Should redirect to partner dashboard</p>`;
+        } else {
+            output.innerHTML += `<p style="color:red;">✗ ERROR! Wrong redirect</p>`;
+        }
+    </script>
+</body>
+</html>

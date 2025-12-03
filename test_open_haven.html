@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Open Haven 9</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a2e; color: #fff; }
+        button { background: #0f0; color: #000; padding: 15px 30px; font-size: 18px; border: none; cursor: pointer; font-weight: bold; margin: 10px; }
+        button:hover { background: #0d0; }
+        pre { background: #000; color: #0f0; padding: 20px; overflow: auto; max-height: 400px; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test Haven 9 Access</h1>
+    <button onclick="getHavenDetails()">📋 Get Haven 9 Details</button>
+    <button onclick="checkDatabase()">🗄️ Check Database Directly</button>
+
+    <h2>Result:</h2>
+    <pre id="result">Click a button to test...</pre>
+
+    <script>
+    async function getHavenDetails() {
+        const result = document.getElementById('result');
+        result.textContent = 'Loading...';
+
+        try {
+            const response = await fetch('../php/api/havens.php?action=details&id=9');
+            const data = await response.json();
+
+            result.textContent = '=== API RESPONSE ===\n\n';
+            result.textContent += JSON.stringify(data, null, 2);
+
+            if (data.success && data.haven.images) {
+                result.textContent += '\n\n=== IMAGE INFO ===\n';
+                result.textContent += 'Image count: ' + data.haven.images.length + '\n';
+                if (data.haven.images.length > 0) {
+                    result.textContent += 'Image IDs: ' + data.haven.images.map(img => img.id).join(', ') + '\n';
+                    result.textContent += 'First image data length: ' + data.haven.images[0].data.length + ' chars\n';
+                }
+            }
+        } catch (error) {
+            result.textContent = 'Error: ' + error.message;
+        }
+    }
+
+    async function checkDatabase() {
+        const result = document.getElementById('result');
+        result.textContent = 'Checking database...';
+
+        try {
+            // Create a test script to query database directly
+            const response = await fetch('check_haven_images.php');
+            const text = await response.text();
+            result.textContent = text;
+        } catch (error) {
+            result.textContent = 'Error: ' + error.message;
+        }
+    }
+    </script>
+</body>
+</html>

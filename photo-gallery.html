@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Tour - Staycation Haven</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .photo-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        .photo-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .photo-grid {
+                column-count: 3;
+            }
+        }
+        @media (min-width: 1024px) {
+            .photo-grid {
+                column-count: 4;
+            }
+        }
+
+        /* Category grid - fills available space without scrollbar */
+        .category-scroll {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+        .category-tile {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header with Back Button -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <button onclick="goBack()" class="flex items-center gap-2 text-gray-700 hover:text-gray-900 transition">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                    <span class="text-lg font-semibold">Back</span>
+                </button>
+                <h1 class="text-xl font-bold text-gray-800" id="pageTitle">Photo Tour</h1>
+                <div class="w-20"></div> <!-- Spacer for centering -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="text-center py-12">
+        <i class="fas fa-spinner fa-spin text-4xl text-amber-500"></i>
+        <p class="text-gray-600 mt-4">Loading photos...</p>
+    </div>
+
+    <!-- Photo Grid Section -->
+    <div id="photoSection" class="container mx-auto px-6 py-8 hidden">
+        <!-- Photo Category Thumbnails (Horizontal Scroll) -->
+        <div id="categoryGrid" class="category-scroll mb-8">
+            <!-- Categories will be inserted here -->
+        </div>
+
+        <!-- Category Photos View (initially hidden) -->
+        <div id="categoryView" class="hidden">
+            <button onclick="showAllCategories()" class="flex items-center gap-2 text-gray-700 hover:text-gray-900 mb-6">
+                <i class="fas fa-arrow-left"></i>
+                <span class="font-semibold">Back to categories</span>
+            </button>
+            <h2 id="categoryViewTitle" class="text-3xl font-bold text-gray-800 mb-6"></h2>
+            <div id="categoryPhotosGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Category photos will be inserted here -->
+            </div>
+        </div>
+
+        <!-- No Photos Message -->
+        <div id="noPhotos" class="text-center py-12 hidden">
+            <i class="fas fa-images text-6xl text-gray-300 mb-4"></i>
+            <p class="text-gray-600 text-lg">No photos available for this haven</p>
+        </div>
+    </div>
+
+    <!-- Full Screen Photo Viewer Modal -->
+    <div id="photoModal" class="fixed inset-0 bg-black z-50 hidden flex items-center justify-center">
+        <button onclick="closePhotoModal()" class="absolute top-4 left-4 text-white hover:text-gray-300 z-10 flex items-center gap-2 text-lg">
+            <i class="fas fa-times text-2xl"></i>
+            <span class="font-semibold">Close</span>
+        </button>
+        <div class="absolute top-4 right-4 text-white text-lg font-semibold" id="photoCounter">
+            1 / 10
+        </div>
+        <button onclick="previousPhoto()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 text-4xl bg-black/50 rounded-full w-12 h-12 flex items-center justify-center">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextPhoto()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 text-4xl bg-black/50 rounded-full w-12 h-12 flex items-center justify-center">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <img id="modalImage" src="" alt="" class="max-w-[90%] max-h-[90vh] object-contain">
+    </div>
+
+    <script>
+        let havenData = null;
+        let havenId = null;
+        let allPhotos = [];
+        let currentPhotoIndex = 0;
+        let currentCategoryPhotos = [];
+
+        // Get haven ID from URL
+        function getHavenId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('haven');
+        }
+
+        // Go back to results page
+        function goBack() {
+            if (havenId) {
+                window.location.href = `results.html?haven=${havenId}`;
+            } else {
+                window.history.back();
+            }
+        }
+
+        // Load photos from database
+        async function loadPhotos() {
+            havenId = getHavenId();
+            if (!havenId) {
+                document.getElementById('loading').innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-exclamation-triangle text-6xl text-yellow-500 mb-4"></i>
+                        <p class="text-gray-600 text-lg">No haven selected</p>
+                        <button onclick="window.location.href='results.html'" class="mt-4 px-6 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600">
+                            Go to Results
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                // Fetch haven data
+                const response = await fetch('php/api/havens.php?action=get_all');
+                const data = await response.json();
+
+                if (data.success && data.havens) {
+                    const haven = data.havens.find(h => h.id == havenId);
+                    if (haven) {
+                        havenData = haven;
+                        document.title = `${haven.name} - Photo Tour`;
+                        document.getElementById('pageTitle').textContent = `${haven.name} - Photo Tour`;
+                    }
+                }
+
+                // Fetch photo tour images for this haven
+                const imgResponse = await fetch(`php/api/havens.php?action=get_photo_tour&haven_id=${havenId}`);
+                const imgData = await imgResponse.json();
+
+                console.log('Photo tour response:', imgData);
+
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('photoSection').classList.remove('hidden');
+
+                if (imgData.success && imgData.images && imgData.images.length > 0) {
+                    displayPhotosByCategory(imgData.images);
+                } else {
+                    document.getElementById('noPhotos').classList.remove('hidden');
+                }
+
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                document.getElementById('loading').innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-exclamation-circle text-6xl text-red-500 mb-4"></i>
+                        <p class="text-gray-600 text-lg mb-2">Error loading photos</p>
+                        <p class="text-gray-500 text-sm">${error.message}</p>
+                        <button onclick="location.reload()" class="mt-4 px-6 py-2 bg-amber-500 text-white rounded-lg hover:bg-amber-600">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Display photos by category
+        function displayPhotosByCategory(images) {
+            allPhotos = images;
+            const categoryGrid = document.getElementById('categoryGrid');
+
+            // Group images by category
+            const categories = {};
+            images.forEach(img => {
+                const category = img.category || 'Additional Photos';
+                if (!categories[category]) {
+                    categories[category] = [];
+                }
+                categories[category].push(img);
+            });
+
+            console.log('Categories found:', Object.keys(categories));
+
+            // Category icons mapping
+            const categoryIcons = {
+                'Living Area': 'fa-couch',
+                'Kitchenette': 'fa-utensils',
+                'Dining Area': 'fa-glass-cheers',
+                'Full Bathroom': 'fa-bath',
+                'Garage': 'fa-warehouse',
+                'Exterior': 'fa-building',
+                'Pool': 'fa-swimming-pool',
+                'Bedroom': 'fa-bed',
+                'Additional Photos': 'fa-images'
+            };
+
+            // Create category thumbnails (show first image of each category)
+            categoryGrid.innerHTML = Object.keys(categories).map(category => {
+                const firstImg = categories[category][0];
+                const icon = categoryIcons[category] || 'fa-images';
+                const count = categories[category].length;
+
+                // Debug: Log image data
+                console.log('Category:', category, 'Image data:', firstImg.data ? firstImg.data.substring(0, 100) : 'NO DATA');
+
+                return `
+                    <div class="category-tile relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition group"
+                         onclick='showCategoryPhotos(${JSON.stringify(category)})'>
+                        <div class="aspect-[4/3] relative">
+                            <img src="${firstImg.data}"
+                                 alt="${category}"
+                                 class="w-full h-full object-cover"
+                                 onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #f0f0f0, #e0e0e0)'; this.style.display='block';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="mt-2">
+                            <p class="text-gray-900 text-sm font-semibold">${category}</p>
+                            <p class="text-gray-600 text-xs">${count} photo${count > 1 ? 's' : ''}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Store categories for later use
+            window.photoCategories = categories;
+        }
+
+        // Show photos for a specific category
+        function showCategoryPhotos(category) {
+            const photos = window.photoCategories[category] || [];
+            currentCategoryPhotos = photos;
+
+            // Hide category grid, show category view
+            document.getElementById('categoryGrid').classList.add('hidden');
+            document.getElementById('categoryView').classList.remove('hidden');
+
+            // Update title
+            const categoryIcons = {
+                'Living Area': 'fa-couch',
+                'Kitchenette': 'fa-utensils',
+                'Dining Area': 'fa-glass-cheers',
+                'Full Bathroom': 'fa-bath',
+                'Garage': 'fa-warehouse',
+                'Exterior': 'fa-building',
+                'Pool': 'fa-swimming-pool',
+                'Bedroom': 'fa-bed',
+                'Additional Photos': 'fa-images'
+            };
+            const icon = categoryIcons[category] || 'fa-images';
+            document.getElementById('categoryViewTitle').innerHTML = `
+                <i class="fas ${icon} text-amber-500 mr-3"></i>${category}
+            `;
+
+            // Display photos in grid
+            const grid = document.getElementById('categoryPhotosGrid');
+            grid.innerHTML = photos.map((img, index) => `
+                <div class="relative aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-95 transition"
+                     onclick="openPhotoModal(${index})">
+                    <img src="${img.data}" alt="${img.name || 'Photo ' + (index + 1)}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+        }
+
+        // Show all categories (back button)
+        function showAllCategories() {
+            document.getElementById('categoryGrid').classList.remove('hidden');
+            document.getElementById('categoryView').classList.add('hidden');
+        }
+
+        // Open photo modal
+        function openPhotoModal(index) {
+            currentPhotoIndex = index;
+            updatePhotoModal();
+            document.getElementById('photoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close photo modal
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Update photo modal
+        function updatePhotoModal() {
+            const photo = currentCategoryPhotos[currentPhotoIndex];
+            document.getElementById('modalImage').src = photo.data;
+            document.getElementById('photoCounter').textContent = `${currentPhotoIndex + 1} / ${currentCategoryPhotos.length}`;
+        }
+
+        // Previous photo
+        function previousPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + currentCategoryPhotos.length) % currentCategoryPhotos.length;
+            updatePhotoModal();
+        }
+
+        // Next photo
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % currentCategoryPhotos.length;
+            updatePhotoModal();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('photoModal').classList.contains('hidden')) return;
+
+            if (e.key === 'ArrowLeft') previousPhoto();
+            else if (e.key === 'ArrowRight') nextPhoto();
+            else if (e.key === 'Escape') closePhotoModal();
+        });
+
+        // Scroll to specific photo
+        function scrollToPhoto(photoId) {
+            const element = document.getElementById(photoId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', loadPhotos);
+    </script>
+</body>
+</html>

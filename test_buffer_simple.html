@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Buffer Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        h1 { color: #B8860B; }
+        .test-section { margin: 30px 0; padding: 20px; border: 2px solid #ddd; border-radius: 8px; }
+        .result { padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; border: 2px solid #28a745; }
+        .fail { background-color: #f8d7da; border: 2px solid #dc3545; }
+        .info { background-color: #d1ecf1; border: 2px solid #17a2b8; }
+        button { padding: 10px 20px; background: #B8860B; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #8B6508; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .time-input { padding: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Booking Buffer & Time Restriction Test</h1>
+    <p>This test demonstrates the 3-hour cleaning buffer and 11 PM cutoff rules.</p>
+
+    <div class="test-section">
+        <h2>📋 Test Scenario</h2>
+        <p><strong>Existing Booking:</strong></p>
+        <ul>
+            <li>Haven: Haven 9 - Tower A</li>
+            <li>Check-out: <strong>Today at 8:00 PM</strong></li>
+            <li>3-hour buffer ends: <strong>Today at 11:00 PM</strong></li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 1: 3-Hour Buffer Validation</h2>
+        <p>Try to book Haven 9 at different times after the 8 PM checkout:</p>
+
+        <table>
+            <tr>
+                <th>Test Case</th>
+                <th>Check-in Time</th>
+                <th>Expected Result</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>1. Within buffer (10:30 PM)</td>
+                <td>22:30</td>
+                <td>❌ REJECTED - Within 3-hour buffer</td>
+                <td><button onclick="testTime('22:30:00', 1)">Test</button></td>
+            </tr>
+            <tr>
+                <td>2. At buffer end (11:00 PM)</td>
+                <td>23:00</td>
+                <td>❌ REJECTED - At 11 PM cutoff</td>
+                <td><button onclick="testTime('23:00:00', 2)">Test</button></td>
+            </tr>
+            <tr>
+                <td>3. After 11 PM (11:30 PM)</td>
+                <td>23:30</td>
+                <td>❌ REJECTED - After 11 PM cutoff</td>
+                <td><button onclick="testTime('23:30:00', 3)">Test</button></td>
+            </tr>
+            <tr>
+                <td>4. Midnight</td>
+                <td>00:00</td>
+                <td>❌ REJECTED - Midnight booking</td>
+                <td><button onclick="testTime('00:00:00', 4)">Test</button></td>
+            </tr>
+        </table>
+
+        <div id="result1" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: 11 PM Cutoff (Clean Day)</h2>
+        <p>Test bookings on a day with no existing reservations:</p>
+
+        <table>
+            <tr>
+                <th>Test Case</th>
+                <th>Check-in Time</th>
+                <th>Expected Result</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>1. Before cutoff (10:00 PM)</td>
+                <td>22:00</td>
+                <td>✅ ACCEPTED</td>
+                <td><button onclick="testTimeClean('22:00:00', 1)">Test</button></td>
+            </tr>
+            <tr>
+                <td>2. Just before cutoff (10:59 PM)</td>
+                <td>22:59</td>
+                <td>✅ ACCEPTED</td>
+                <td><button onclick="testTimeClean('22:59:00', 2)">Test</button></td>
+            </tr>
+            <tr>
+                <td>3. At cutoff (11:00 PM)</td>
+                <td>23:00</td>
+                <td>❌ REJECTED</td>
+                <td><button onclick="testTimeClean('23:00:00', 3)">Test</button></td>
+            </tr>
+            <tr>
+                <td>4. After cutoff (11:30 PM)</td>
+                <td>23:30</td>
+                <td>❌ REJECTED</td>
+                <td><button onclick="testTimeClean('23:30:00', 4)">Test</button></td>
+            </tr>
+        </table>
+
+        <div id="result2" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section info">
+        <h2>📊 Summary</h2>
+        <ul>
+            <li><strong>3-Hour Buffer:</strong> After any checkout, a 3-hour cleaning period is required before the next booking</li>
+            <li><strong>11 PM Cutoff:</strong> No new bookings are accepted at or after 11:00 PM (23:00)</li>
+            <li><strong>Example:</strong> If checkout is 8:00 PM, the earliest next booking would be 11:00 PM, but this is rejected due to the 11 PM rule</li>
+            <li><strong>Result:</strong> After an 8 PM checkout, no same-day bookings are possible</li>
+        </ul>
+    </div>
+
+    <script>
+        async function testTime(time, testNum) {
+            const today = new Date().toISOString().split('T')[0];
+            const resultDiv = document.getElementById('result1');
+
+            resultDiv.innerHTML = `<p>🔄 Testing check-in at ${time}...</p>`;
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result info';
+
+            try {
+                const response = await fetch(`php/api/havens.php?action=check_availability&checkin=${today}&checkout=${today}&checkin_time=${time}`);
+                const result = await response.json();
+
+                console.log('API Response:', result);
+
+                if (result.success) {
+                    const haven9 = result.havens.find(h => h.id == 9);
+
+                    if (haven9) {
+                        const isAvailable = haven9.isAvailable;
+                        const reason = haven9.blockedReason || 'Available';
+
+                        resultDiv.innerHTML = `
+                            <h3>Test ${testNum} Result:</h3>
+                            <p><strong>Check-in Time:</strong> ${time}</p>
+                            <p><strong>Haven Status:</strong> ${isAvailable ? '✅ AVAILABLE' : '❌ UNAVAILABLE'}</p>
+                            <p><strong>Reason:</strong> ${reason}</p>
+                            <p><strong>Result:</strong> ${!isAvailable ? '✅ Test PASSED - Correctly rejected' : '❌ Test FAILED - Should be rejected'}</p>
+                        `;
+                        resultDiv.className = !isAvailable ? 'result success' : 'result fail';
+                    }
+                } else {
+                    resultDiv.innerHTML = `<p>❌ API Error: ${result.message}</p>`;
+                    resultDiv.className = 'result fail';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p>❌ Error: ${error.message}</p>`;
+                resultDiv.className = 'result fail';
+            }
+        }
+
+        async function testTimeClean(time, testNum) {
+            // Use a future date with no bookings
+            const futureDate = new Date();
+            futureDate.setDate(futureDate.getDate() + 30);
+            const testDate = futureDate.toISOString().split('T')[0];
+
+            const resultDiv = document.getElementById('result2');
+
+            resultDiv.innerHTML = `<p>🔄 Testing check-in at ${time} on ${testDate}...</p>`;
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result info';
+
+            try {
+                const response = await fetch(`php/api/havens.php?action=check_availability&checkin=${testDate}&checkout=${testDate}&checkin_time=${time}`);
+                const result = await response.json();
+
+                console.log('API Response:', result);
+
+                if (result.success) {
+                    const haven9 = result.havens.find(h => h.id == 9);
+
+                    if (haven9) {
+                        const isAvailable = haven9.isAvailable;
+                        const reason = haven9.blockedReason || 'Available';
+
+                        // Expected: times before 23:00 should be available, 23:00+ should be rejected
+                        const hour = parseInt(time.split(':')[0]);
+                        const shouldBeAvailable = hour < 23;
+                        const passed = (isAvailable === shouldBeAvailable);
+
+                        resultDiv.innerHTML = `
+                            <h3>Test ${testNum} Result:</h3>
+                            <p><strong>Check-in Time:</strong> ${time}</p>
+                            <p><strong>Haven Status:</strong> ${isAvailable ? '✅ AVAILABLE' : '❌ UNAVAILABLE'}</p>
+                            <p><strong>Reason:</strong> ${reason}</p>
+                            <p><strong>Expected:</strong> ${shouldBeAvailable ? 'Available' : 'Unavailable'}</p>
+                            <p><strong>Result:</strong> ${passed ? '✅ Test PASSED' : '❌ Test FAILED'}</p>
+                        `;
+                        resultDiv.className = passed ? 'result success' : 'result fail';
+                    }
+                } else {
+                    resultDiv.innerHTML = `<p>❌ API Error: ${result.message}</p>`;
+                    resultDiv.className = 'result fail';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p>❌ Error: ${error.message}</p>`;
+                resultDiv.className = 'result fail';
+            }
+        }
+
+        // Show instructions
+        console.log('📋 Booking Buffer Test Ready');
+        console.log('Click the "Test" buttons to see the 3-hour buffer and 11 PM cutoff in action');
+    </script>
+</body>
+</html>

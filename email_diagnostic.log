@@ -1,0 +1,1651 @@
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:22:32
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => 
+    [guest_email] => 
+    [guest_name] => 
+    [haven_name] => BK3430
+    [check_in_date] => 
+    [check_in_time] => 
+    [check_out_date] => 
+    [check_out_time] => 
+    [total_amount] => 
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:23:36
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK5861
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-10-28
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-10-28
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:24:00
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => 
+    [guest_email] => 
+    [guest_name] => 
+    [haven_name] => BK5861
+    [check_in_date] => 
+    [check_in_time] => 
+    [check_out_date] => 
+    [check_out_time] => 
+    [total_amount] => 
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:27:06
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK5861
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-10-28
+    [check_in_time] => 09:00:00
+    [check_out_date] => 2025-10-28
+    [check_out_time] => 03:00:00
+    [total_amount] => 999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:27:45
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK5861
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-10-28
+    [check_in_time] => 09:00:00
+    [check_out_date] => 2025-10-28
+    [check_out_time] => 03:00:00
+    [total_amount] => 999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:32:11
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK9753
+    [guest_email] => roxetteashley@gmail.com
+    [guest_name] => ashley labsan
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-10-28
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-10-28
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-10-28 05:33:09
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK9753
+    [guest_email] => roxetteashley@gmail.com
+    [guest_name] => ashley labsan
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-10-28
+    [check_in_time] => 09:00:00
+    [check_out_date] => 2025-10-28
+    [check_out_time] => 03:00:00
+    [total_amount] => 999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-05 03:59:30
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK6091
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-05
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-11-05
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-05 04:00:58
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2353
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-05
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-11-05
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-05 04:03:04
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK4001
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-05
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-11-05
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-05 04:07:52
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK4001
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-05
+    [check_in_time] => 09:00:00
+    [check_out_date] => 2025-11-05
+    [check_out_time] => 03:00:00
+    [total_amount] => 999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-07 04:08:37
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK9207
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-07
+    [check_in_time] => 9:00 AM
+    [check_out_date] => 2025-11-07
+    [check_out_time] => 3:00 PM
+    [duration_type] => 6h
+    [guest_count] => 1
+    [total_amount] => 999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-07 04:09:30
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK9207
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-07
+    [check_in_time] => 09:00:00
+    [check_out_date] => 2025-11-07
+    [check_out_time] => 03:00:00
+    [total_amount] => 999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 07:38:29
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK5872
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 07:42:44
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK1424
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 07:49:23
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK0206
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 07:53:08
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK6814
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:07:37
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK4059
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:23:30
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3904
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:36:53
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:37:25
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:37:31
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:37:41
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:38:40
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 08:43:54
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3435
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 09:19:19
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK6379
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bryan babar
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 09:20:00
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK6379
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bryan babar
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 09:20:03
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK6379
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bryan babar
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 09:20:07
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK6379
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bryan babar
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-26 09:22:59
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK6379
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bryan babar
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-26
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-27
+    [check_out_time] => 12:00:00
+    [total_amount] => 1599.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:18:11
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK6880
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => multiday
+    [guest_count] => 1
+    [total_amount] => 0
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:18:16
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => multiday
+    [guest_count] => 1
+    [total_amount] => 0
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:41
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:44
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:47
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:51
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:55
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:20:58
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3104
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:14
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK7395
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:20
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK4936
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:26
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK6661
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:33
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK5077
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:40
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3436
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:48
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2962
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:52
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK0196
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:58:57
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK0620
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:59:02
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2824
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:59:07
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2929
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:59:13
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK7814
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 04:59:18
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK1015
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry ken
+    [haven_name] => Haven 2
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 6
+    [total_amount] => 3199
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:28:15
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2597
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry andrew
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 1
+    [total_amount] => 1999
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:31:40
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK2597
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry andrew
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00:00
+    [total_amount] => 1999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:34:43
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK9250
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => gojo saturo
+    [haven_name] => Haven 8
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => multiday
+    [guest_count] => 1
+    [total_amount] => 0
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:35:30
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK2597
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry andrew
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00:00
+    [total_amount] => 1999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:35:35
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK2597
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry andrew
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-29
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-30
+    [check_out_time] => 12:00:00
+    [total_amount] => 1999.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:36:05
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK9250
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => gojo saturo
+    [haven_name] => Haven 8
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:38:54
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK8877
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => gojo saturo
+    [haven_name] => Haven 7
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 1
+    [total_amount] => 1799
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:40:00
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK8877
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => gojo saturo
+    [haven_name] => Haven 7
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:41:09
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK6880
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:41:12
+Type: CSR_APPROVE_REJECT
+Status: rejected
+Data: Array
+(
+    [booking_id] => BK6880
+    [guest_email] => detragothin@gmail.com
+    [guest_name] => fdefwe  ewfa
+    [haven_name] => Haven 1
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00:00
+    [total_amount] => 0.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:05
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00
+    [duration_type] => 21h
+    [guest_count] => 1
+    [total_amount] => 1799
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:28
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:31
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:34
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:38
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:41
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:44
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:47
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:51
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:55
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:45:58
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3543
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => kera ten
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-11-30
+    [check_in_time] => 14:00:00
+    [check_out_date] => 2025-12-01
+    [check_out_time] => 12:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 06:51:53
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK2418
+    [guest_email] => brybabar2003@gmail.com
+    [guest_name] => bry andrew
+    [haven_name] => Haven 3
+    [check_in_date] => 2025-12-18
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-12-19
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 07:46:15
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK9330
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 09:00:17
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK7833
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-11-27 09:02:50
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK4683
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-11-27
+    [check_in_time] => 14:00
+    [check_out_date] => 2025-11-28
+    [check_out_time] => 12:00
+    [duration_type] => 10h
+    [guest_count] => 1
+    [total_amount] => 1599
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-12-03 03:44:31
+Type: BOOKING_PENDING
+Status: pending
+Data: Array
+(
+    [booking_id] => BK3117
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-12-03
+    [check_in_time] => 08:00
+    [check_out_date] => 2025-12-04
+    [check_out_time] => 05:00
+    [duration_type] => 21h
+    [guest_count] => 1
+    [total_amount] => 1799
+    [downpayment] => 500
+)
+
+=== END LOG ===
+
+
+=== EMAIL DIAGNOSTIC LOG ===
+Timestamp: 2025-12-03 03:46:01
+Type: CSR_APPROVE_REJECT
+Status: approved
+Data: Array
+(
+    [booking_id] => BK3117
+    [guest_email] => roca.erwin.07312002@gmail.com
+    [guest_name] => erwin roca
+    [haven_name] => Haven 9
+    [check_in_date] => 2025-12-03
+    [check_in_time] => 08:00:00
+    [check_out_date] => 2025-12-04
+    [check_out_time] => 05:00:00
+    [total_amount] => 1799.00
+)
+
+=== END LOG ===

@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Dashboard - Staycation Haven</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../shlogo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../shlogo.png">
+    <link rel="shortcut icon" href="../shlogo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../shlogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        /* Logo-matching color overrides */
+        .text-amber-500, .text-yellow-500 { color: #B8860B !important; }
+        .text-amber-400, .text-yellow-400 { color: #DAA520 !important; }
+        .text-amber-300 { color: #F4E4BC !important; }
+        .bg-amber-500, .bg-yellow-500 { background-color: #B8860B !important; }
+        .bg-amber-400, .bg-yellow-400 { background-color: #DAA520 !important; }
+        .hover\:bg-amber-600:hover { background-color: #996F0C !important; }
+        .border-amber-500, .border-yellow-500 { border-color: #B8860B !important; }
+        .border-amber-400, .border-yellow-400 { border-color: #DAA520 !important; }
+        .from-amber-500 { --tw-gradient-from: #B8860B !important; }
+        .to-yellow-500 { --tw-gradient-to: #DAA520 !important; }
+        .focus\:border-amber-500:focus { border-color: #B8860B !important; }
+        .focus\:ring-amber-500:focus { --tw-ring-color: #B8860B !important; }
+
+        /* White theme like other staff dashboards */
+        body {
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(184, 134, 11, 0.2) !important;
+        }
+
+        .text-white {
+            color: #1e293b !important;
+        }
+
+        .text-slate-400, .text-slate-300 {
+            color: #64748b !important;
+        }
+
+        .dashboard-card {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+        }
+
+        .bg-slate-800, .bg-slate-700 {
+            background-color: #ffffff !important;
+        }
+
+        .bg-slate-700\/50, .bg-slate-700\/30 {
+            background-color: #f8f9fa !important;
+        }
+
+        .border-slate-700, .border-slate-600 {
+            border-color: #e2e8f0 !important;
+        }
+
+        .text-slate-800 {
+            color: #1e293b !important;
+        }
+
+        /* Profile dropdown */
+        #profileDropdownMenu {
+            position: fixed !important;
+            z-index: 2147483647 !important;
+            top: 64px !important;
+            right: 16px !important;
+            width: 320px !important;
+            background: white !important;
+            border-radius: 12px !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        #profileDropdownMenu.hidden {
+            display: none !important;
+        }
+
+        #profileDropdownMenu:not(.hidden) {
+            display: block !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-slate-800/50 backdrop-blur-lg border-b border-slate-700/50 sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-6 py-3 md:py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <img src="../shlogo.png" alt="Staycation Haven Logo" class="h-6 md:h-8 w-auto">
+                    <h1 class="text-base md:text-xl font-bold text-white">Partner Dashboard</h1>
+                    <span class="text-slate-400 hidden md:inline">|</span>
+                    <span class="text-amber-400 text-sm md:text-base hidden md:inline" id="userRoleTitle">Loading...</span>
+                </div>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <!-- Mobile Time - Compact -->
+                    <div class="md:hidden text-white text-xs flex items-center">
+                        <i class="fas fa-clock mr-1 text-amber-400"></i>
+                        <span id="currentTimeMobile">--:--</span>
+                    </div>
+                    <!-- Desktop Time - Full -->
+                    <div class="text-right text-xs hidden md:block">
+                        <div class="text-slate-400 text-xs">Current Time</div>
+                        <div class="text-white text-xs md:text-sm" id="currentTime">Loading...</div>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="relative" id="profileDropdown">
+                        <button onclick="toggleProfileDropdown()" class="flex items-center space-x-1 md:space-x-2 bg-amber-500 hover:bg-amber-600 text-white px-2 md:px-4 py-2 rounded-lg transition text-xs md:text-sm">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="profileName" class="hidden sm:inline">Loading...</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="profileDropdownMenu" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-lg border border-slate-200 py-4">
+                            <!-- User Avatar and Info -->
+                            <div class="text-center px-4 pb-4 border-b border-slate-200">
+                                <div class="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-user text-white text-2xl"></i>
+                                </div>
+                                <p class="text-lg font-semibold text-slate-800" id="dropdownUserName">Loading...</p>
+                                <p class="text-sm text-slate-500" id="dropdownUserEmail">Loading...</p>
+                                <span class="inline-block mt-2 px-3 py-1 bg-slate-200 text-slate-600 text-xs rounded-full">Partner</span>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="py-2">
+                                <button onclick="manageAccount()" class="w-full text-left px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 flex items-center">
+                                    <i class="fas fa-user-cog text-slate-400 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Manage your Account</p>
+                                        <p class="text-xs text-slate-400">Account settings and preferences</p>
+                                    </div>
+                                </button>
+                                <button onclick="logout()" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 flex items-center">
+                                    <i class="fas fa-sign-out-alt mr-3"></i>
+                                    <div>
+                                        <p class="font-medium">Sign out</p>
+                                        <p class="text-xs text-red-400">Sign out of your account</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-3 md:px-6 py-4 md:py-8">
+
+    <!-- Profit Tracker Section -->
+    <div class="dashboard-card rounded-xl p-4 md:p-6 mb-6 md:mb-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 md:mb-6 gap-3">
+            <h3 class="text-lg md:text-xl font-semibold text-white">
+                <i class="fas fa-chart-line text-green-500 mr-2"></i>Profit Tracker
+            </h3>
+            <button onclick="refreshProfitData()" class="bg-green-500 hover:bg-green-600 text-white px-3 md:px-4 py-2 rounded-lg transition text-sm md:text-base w-full sm:w-auto">
+                <i class="fas fa-sync-alt mr-2"></i>Refresh
+            </button>
+        </div>
+
+        <!-- Profit Overview Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6">
+            <!-- Today's Profit -->
+            <div onclick="openProfitModal('today')" class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-4 text-white cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-200">
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="text-xs md:text-sm font-medium opacity-90">Today's Profit</h4>
+                    <i class="fas fa-calendar-day text-lg md:text-xl opacity-75"></i>
+                </div>
+                <p class="text-xl md:text-2xl font-bold" id="todayProfit">₱0.00</p>
+                <p class="text-[10px] md:text-xs opacity-75 mt-1">From all your havens</p>
+                <p class="text-[10px] md:text-xs opacity-90 mt-2 flex items-center">
+                    <i class="fas fa-hand-pointer mr-1"></i>Click for details
+                </p>
+            </div>
+
+            <!-- This Month's Profit -->
+            <div onclick="openProfitModal('month')" class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 text-white cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-200">
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="text-xs md:text-sm font-medium opacity-90">This Month</h4>
+                    <i class="fas fa-calendar-alt text-lg md:text-xl opacity-75"></i>
+                </div>
+                <p class="text-xl md:text-2xl font-bold" id="monthProfit">₱0.00</p>
+                <p class="text-[10px] md:text-xs opacity-75 mt-1">Current month total</p>
+                <p class="text-[10px] md:text-xs opacity-90 mt-2 flex items-center">
+                    <i class="fas fa-hand-pointer mr-1"></i>Click for details
+                </p>
+            </div>
+
+            <!-- Total Profit -->
+            <div onclick="openProfitModal('total')" class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-4 text-white cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-200">
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="text-xs md:text-sm font-medium opacity-90">Total Profit</h4>
+                    <i class="fas fa-coins text-lg md:text-xl opacity-75"></i>
+                </div>
+                <p class="text-xl md:text-2xl font-bold" id="totalProfit">₱0.00</p>
+                <p class="text-[10px] md:text-xs opacity-75 mt-1">All time earnings</p>
+                <p class="text-[10px] md:text-xs opacity-90 mt-2 flex items-center">
+                    <i class="fas fa-hand-pointer mr-1"></i>Click for details
+                </p>
+            </div>
+
+            <!-- Haven Count -->
+            <div onclick="openProfitModal('havens')" class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-lg p-4 text-white cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-200">
+                <div class="flex items-center justify-between mb-2">
+                    <h4 class="text-xs md:text-sm font-medium opacity-90">My Havens</h4>
+                    <i class="fas fa-building text-lg md:text-xl opacity-75"></i>
+                </div>
+                <p class="text-xl md:text-2xl font-bold" id="havenCount">0</p>
+                <p class="text-[10px] md:text-xs opacity-75 mt-1">Units owned</p>
+                <p class="text-[10px] md:text-xs opacity-90 mt-2 flex items-center">
+                    <i class="fas fa-hand-pointer mr-1"></i>Click for details
+                </p>
+            </div>
+        </div>
+
+        <!-- Profit Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
+            <!-- Monthly Trend Chart -->
+            <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+                <h4 class="text-sm md:text-base font-semibold text-white mb-3 md:mb-4">
+                    <i class="fas fa-chart-bar text-blue-400 mr-2"></i>Monthly Trend (Last 6 Months)
+                </h4>
+                <div class="h-48 md:h-64">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Profit Breakdown -->
+            <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+                <h4 class="text-sm md:text-base font-semibold text-white mb-3 md:mb-4">
+                    <i class="fas fa-pie-chart text-green-400 mr-2"></i>Revenue Breakdown (This Month)
+                </h4>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-slate-800/50 rounded">
+                        <span class="text-xs md:text-sm text-slate-300">Downpayments</span>
+                        <span class="text-sm md:text-base font-semibold text-green-400" id="monthDownpayments">₱0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-slate-800/50 rounded">
+                        <span class="text-xs md:text-sm text-slate-300">Collections</span>
+                        <span class="text-sm md:text-base font-semibold text-blue-400" id="monthCollections">₱0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded border border-green-500/30">
+                        <span class="text-sm md:text-base font-semibold text-white">Total</span>
+                        <span class="text-base md:text-lg font-bold text-white" id="monthTotal">₱0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profit Per Haven Table -->
+        <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+            <h4 class="text-sm md:text-base font-semibold text-white mb-3 md:mb-4">
+                <i class="fas fa-table text-amber-400 mr-2"></i>Profit Per Haven (This Month)
+            </h4>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-slate-600">
+                            <th class="pb-2 md:pb-3 text-xs md:text-sm font-semibold text-slate-300">Haven Name</th>
+                            <th class="pb-2 md:pb-3 text-xs md:text-sm font-semibold text-slate-300 text-right">Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profitPerHavenTable">
+                        <tr>
+                            <td colspan="2" class="py-4 md:py-8 text-center text-slate-400 text-xs md:text-sm">
+                                <i class="fas fa-spinner fa-spin text-2xl md:text-3xl mb-2"></i>
+                                <p>Loading profit data...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Haven Management Section -->
+    <div class="dashboard-card rounded-xl p-6 mb-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold text-white">
+                <i class="fas fa-building text-amber-500 mr-2"></i>Haven Management
+            </h3>
+            <button onclick="refreshHavens()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition">
+                <i class="fas fa-sync-alt mr-2"></i>Refresh
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="havensGrid">
+            <!-- Havens will be loaded here -->
+            <div class="text-center py-8 col-span-full">
+                <i class="fas fa-spinner fa-spin text-4xl text-amber-500 mb-4"></i>
+                <p class="text-slate-400">Loading havens...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Haven Detail Modal -->
+    <div id="havenDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+            <div class="bg-slate-800 rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-4xl my-4 max-h-[95vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-3 sm:p-4 md:p-6 border-b border-slate-700">
+                <h2 class="text-base sm:text-lg md:text-2xl font-bold text-white">
+                    <i class="fas fa-building text-amber-500 mr-1 sm:mr-2 md:mr-3"></i>
+                    <span id="havenModalTitle">Haven Details</span>
+                </h2>
+                <button onclick="closeHavenModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fas fa-times text-lg sm:text-xl md:text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="p-3 sm:p-4 md:p-6">
+                <!-- Haven Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 lg:gap-6 mb-3 md:mb-4 lg:mb-6">
+                    <div>
+                        <label class="block text-slate-300 mb-1 md:mb-2 text-xs md:text-sm">Haven Name</label>
+                        <input type="text" id="havenName" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2 md:px-3 py-1.5 md:py-2 text-white text-sm md:text-base focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1 md:mb-2 text-xs md:text-sm">Tower</label>
+                        <input type="text" id="havenTower" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2 md:px-3 py-1.5 md:py-2 text-white text-sm md:text-base focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1 md:mb-2 text-xs md:text-sm">Floor</label>
+                        <input type="number" id="havenFloor" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2 md:px-3 py-1.5 md:py-2 text-white text-sm md:text-base focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 mb-1 md:mb-2 text-xs md:text-sm">View Type</label>
+                        <input type="text" id="havenViewType" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-2 md:px-3 py-1.5 md:py-2 text-white text-sm md:text-base focus:border-amber-500 focus:outline-none" placeholder="e.g., Garden View, City View, Premium View">
+                    </div>
+                </div>
+
+                <!-- Pricing Management -->
+                <div class="mb-4 md:mb-6">
+                    <h3 class="text-base md:text-lg font-semibold text-white mb-3 md:mb-4">
+                        <i class="fas fa-tag text-green-500 mr-2"></i>Pricing Management
+                    </h3>
+
+                    <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                            <!-- Weekday Rates -->
+                            <div class="space-y-3 md:space-y-4">
+                                <h4 class="text-amber-400 font-semibold text-sm md:text-base">
+                                    <i class="fas fa-sun mr-1"></i>Weekday Rates
+                                </h4>
+
+                                <div>
+                                    <label class="block text-slate-300 mb-2 text-xs md:text-sm">6-Hour Rate</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-slate-400 text-sm">₱</span>
+                                        <input type="number" id="havenWeekday6h" class="w-full bg-slate-700 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white text-sm md:text-base focus:border-green-500 focus:outline-none" step="0.01" min="0">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-slate-300 mb-2 text-xs md:text-sm">10-Hour Rate</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-slate-400 text-sm">₱</span>
+                                        <input type="number" id="havenWeekday10h" class="w-full bg-slate-700 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white text-sm md:text-base focus:border-green-500 focus:outline-none" step="0.01" min="0">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-slate-300 mb-2 text-xs md:text-sm">21-Hour Rate</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-slate-400 text-sm">₱</span>
+                                        <input type="number" id="havenWeekday21h" class="w-full bg-slate-700 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white text-sm md:text-base focus:border-green-500 focus:outline-none" step="0.01" min="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weekend Rates -->
+                            <div class="space-y-3 md:space-y-4">
+                                <h4 class="text-purple-400 font-semibold text-sm md:text-base">
+                                    <i class="fas fa-calendar-weekend mr-1"></i>Weekend Rates
+                                </h4>
+
+                                <div>
+                                    <label class="block text-slate-300 mb-2 text-xs md:text-sm">21-Hour Weekend Rate</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-slate-400 text-sm">₱</span>
+                                        <input type="number" id="havenWeekend21h" class="w-full bg-slate-700 border border-slate-600 rounded-lg pl-8 pr-3 py-2 text-white text-sm md:text-base focus:border-purple-500 focus:outline-none" step="0.01" min="0">
+                                    </div>
+                                </div>
+
+                                <!-- Pricing Info -->
+                                <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-600/30">
+                                    <h5 class="text-slate-300 font-medium mb-2">
+                                        <i class="fas fa-info-circle text-blue-400 mr-1"></i>Pricing Notes
+                                    </h5>
+                                    <div class="text-slate-400 text-sm space-y-1">
+                                        <div>• 6h & 10h rates: Weekdays only</div>
+                                        <div>• 21h rate: Available weekdays</div>
+                                        <div>• Weekend rate: Fri-Sun 21h bookings</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Check-in Time Management -->
+                <div class="mb-4 md:mb-6">
+                    <h3 class="text-base md:text-lg font-semibold text-white mb-3 md:mb-4">
+                        <i class="fas fa-clock text-blue-500 mr-2"></i>Check-in Time Settings
+                    </h3>
+
+                    <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                            <div>
+                                <label class="block text-slate-300 mb-2">6-Hour Check-in Time</label>
+                                <input type="time" id="havenCheckin6h" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 focus:outline-none" value="09:00">
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-2">10-Hour Check-in Time</label>
+                                <input type="time" id="havenCheckin10h" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 focus:outline-none" value="09:00">
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 mb-2">21-Hour Check-in Time</label>
+                                <input type="time" id="havenCheckin21h" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 focus:outline-none" value="14:00">
+                            </div>
+                        </div>
+                        <div class="mt-3 text-slate-400 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i>Set default check-in times for each booking duration
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability & Date Blocking -->
+                <div class="mb-4 md:mb-6">
+                    <h3 class="text-base md:text-lg font-semibold text-white mb-3 md:mb-4">
+                        <i class="fas fa-calendar-times text-red-500 mr-2"></i>Availability Management
+                    </h3>
+
+                    <div class="bg-slate-700/30 border border-slate-600/50 rounded-lg p-3 md:p-4">
+                        <!-- Add Blocked Date Range -->
+                        <div class="mb-3 md:mb-4">
+                            <h4 class="text-white font-medium mb-2 md:mb-3 text-sm md:text-base">Block Dates</h4>
+                            <div class="grid grid-cols-1 gap-3 md:gap-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-slate-300 mb-2">From Date</label>
+                                        <input type="date" id="blockDateFrom" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-slate-300 mb-2">To Date</label>
+                                        <input type="date" id="blockDateTo" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-300 mb-2">Reason (Optional)</label>
+                                    <input type="text" id="blockReason" placeholder="e.g., Maintenance, Renovation, etc." class="w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-red-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <button onclick="addBlockedDateRange()" class="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                                        <i class="fas fa-ban mr-2"></i>Block Dates
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-slate-400 text-sm">
+                                <i class="fas fa-info-circle mr-1"></i>Blocked dates will not be available for booking
+                            </div>
+                        </div>
+
+                        <!-- Blocked Dates List -->
+                        <div class="mt-4">
+                            <h4 class="text-white font-medium mb-3">Blocked Date Ranges</h4>
+                            <div id="blockedDatesList" class="space-y-2">
+                                <div class="text-slate-400 text-sm italic">No blocked dates yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Management -->
+                <div class="mb-4 md:mb-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3 md:mb-4">
+                        <h3 class="text-base md:text-lg font-semibold text-white">
+                            <i class="fas fa-images text-amber-500 mr-2"></i>Haven Images
+                        </h3>
+                        <button onclick="addHavenImage()" class="bg-green-500 hover:bg-green-600 text-white px-3 md:px-4 py-2 rounded-lg transition text-sm md:text-base w-full sm:w-auto">
+                            <i class="fas fa-plus mr-2"></i>Add Image
+                        </button>
+                    </div>
+
+                    <input type="file" id="havenImageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4" id="havenImagesGrid">
+                        <!-- Images will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Photo Tour Management -->
+                <div class="mb-4 md:mb-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3 md:mb-4">
+                        <h3 class="text-base md:text-lg font-semibold text-white">
+                            <i class="fas fa-camera text-purple-500 mr-2"></i>Photo Tour Management
+                        </h3>
+                    </div>
+
+                    <div class="bg-slate-700/50 rounded-lg p-3 mb-3">
+                        <p class="text-slate-300 text-xs md:text-sm">
+                            <i class="fas fa-info-circle text-blue-400 mr-1"></i>
+                            Upload photos for each category to create a comprehensive photo tour. Images will be displayed in the photo gallery page.
+                        </p>
+                    </div>
+
+                    <!-- Hidden file inputs for each category -->
+                    <input type="file" id="photoTourLivingArea" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Living Area')">
+                    <input type="file" id="photoTourKitchenette" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Kitchenette')">
+                    <input type="file" id="photoTourDiningArea" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Dining Area')">
+                    <input type="file" id="photoTourBathroom" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Full Bathroom')">
+                    <input type="file" id="photoTourGarage" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Garage')">
+                    <input type="file" id="photoTourExterior" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Exterior')">
+                    <input type="file" id="photoTourPool" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Pool')">
+                    <input type="file" id="photoTourBedroom" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Bedroom')">
+                    <input type="file" id="photoTourAdditional" accept="image/*" multiple style="display: none;" onchange="handlePhotoTourUpload(event, 'Additional Photos')">
+
+                    <!-- Photo Tour Categories -->
+                    <div class="space-y-4">
+                        <!-- Living Area -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-couch text-purple-400 mr-2"></i>Living Area
+                                </h4>
+                                <button onclick="addPhotoTourImage('Living Area')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Living_Area">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Kitchenette -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-utensils text-purple-400 mr-2"></i>Kitchenette
+                                </h4>
+                                <button onclick="addPhotoTourImage('Kitchenette')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Kitchenette">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Dining Area -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-glass-cheers text-purple-400 mr-2"></i>Dining Area
+                                </h4>
+                                <button onclick="addPhotoTourImage('Dining Area')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Dining_Area">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Full Bathroom -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-bath text-purple-400 mr-2"></i>Full Bathroom
+                                </h4>
+                                <button onclick="addPhotoTourImage('Full Bathroom')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Full_Bathroom">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Garage -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-warehouse text-purple-400 mr-2"></i>Garage
+                                </h4>
+                                <button onclick="addPhotoTourImage('Garage')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Garage">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Exterior -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-building text-purple-400 mr-2"></i>Exterior
+                                </h4>
+                                <button onclick="addPhotoTourImage('Exterior')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Exterior">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Pool -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-swimming-pool text-purple-400 mr-2"></i>Pool
+                                </h4>
+                                <button onclick="addPhotoTourImage('Pool')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Pool">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Bedroom -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-bed text-purple-400 mr-2"></i>Bedroom
+                                </h4>
+                                <button onclick="addPhotoTourImage('Bedroom')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Bedroom">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Photos -->
+                        <div class="bg-slate-700/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-white font-medium flex items-center">
+                                    <i class="fas fa-images text-purple-400 mr-2"></i>Additional Photos
+                                </h4>
+                                <button onclick="addPhotoTourImage('Additional Photos')" class="bg-purple-500 hover:bg-purple-600 text-white px-3 py-1 rounded text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i>Upload
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2" id="photoTourGrid_Additional_Photos">
+                                <div class="text-center py-4 text-slate-500 text-xs col-span-full">No photos yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YouTube Video Link -->
+                <div class="mb-4 md:mb-6">
+                    <h3 class="text-base md:text-lg font-semibold text-white mb-3 md:mb-4">
+                        <i class="fab fa-youtube text-red-500 mr-2"></i>YouTube Video
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-slate-300 mb-2 text-xs md:text-sm">YouTube Video URL (optional)</label>
+                            <input type="text" id="havenVideoUrl"
+                                   placeholder="https://www.youtube.com/watch?v=..."
+                                   class="w-full px-3 md:px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white text-sm md:text-base focus:outline-none focus:border-amber-500">
+                            <p class="text-slate-400 text-xs mt-1">Paste a YouTube video link to showcase this haven</p>
+                        </div>
+                        <div id="videoPreview" class="hidden">
+                            <p class="text-slate-300 text-xs md:text-sm mb-2">Video Preview:</p>
+                            <div class="relative aspect-video bg-slate-700 rounded-lg overflow-hidden w-full">
+                                <iframe id="videoIframe" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row justify-end gap-2 sm:gap-0 sm:space-x-4">
+                    <button onclick="closeHavenModal()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base">
+                        Cancel
+                    </button>
+                    <button onclick="saveHavenChanges()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base">
+                        <i class="fas fa-save mr-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Editor Modal -->
+    <div id="imageEditorModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+            <div class="bg-slate-800 rounded-xl border border-slate-600 shadow-2xl max-w-xl w-full my-4">
+                <div class="flex justify-between items-center p-3 sm:p-4 md:p-6 border-b border-slate-600">
+                    <h3 class="text-base sm:text-lg md:text-xl font-semibold text-white">
+                        <i class="fas fa-edit text-amber-500 mr-2"></i>Edit Image
+                    </h3>
+                    <button onclick="closeImageEditor()" class="text-slate-400 hover:text-white transition">
+                        <i class="fas fa-times text-lg sm:text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="p-3 sm:p-4 md:p-6 max-h-[80vh] overflow-y-auto">
+                <!-- Image Viewport Container -->
+                <div class="mb-4 md:mb-6">
+                    <div class="bg-slate-700/50 rounded-lg p-3 md:p-4 border border-slate-600/50">
+                        <h4 class="text-white font-semibold mb-2 md:mb-3 text-sm md:text-base">
+                            <i class="fas fa-hand-paper text-blue-400 mr-2"></i>Position Your Image
+                        </h4>
+                        <p class="text-slate-300 text-xs md:text-sm mb-3 md:mb-4">Click and drag to move the image. The preview shows what will be saved.</p>
+
+                        <!-- Simple image with overlay crop -->
+                        <div class="relative bg-slate-800 border-2 border-slate-500 rounded-lg mx-auto w-full max-w-[400px] aspect-[4/3]" id="imageViewport">
+
+                            <!-- Image display -->
+                            <img id="cropImage" class="absolute inset-0 w-full h-full object-contain" style="display: none;">
+
+                            <!-- Crop overlay -->
+                            <div id="cropOverlay" class="absolute inset-0 hidden">
+                                <!-- Crop selection area -->
+                                <div id="cropBox" class="absolute border-2 border-yellow-400 bg-yellow-400/20 cursor-move"
+                                     style="left: 100px; top: 80px; width: 300px; height: 240px;">
+
+                                    <!-- Resize handles -->
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-nw-resize -top-2 -left-2" data-handle="nw"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-ne-resize -top-2 -right-2" data-handle="ne"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-sw-resize -bottom-2 -left-2" data-handle="sw"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-se-resize -bottom-2 -right-2" data-handle="se"></div>
+
+                                    <!-- Edge handles -->
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-n-resize -top-2 left-1/2 transform -translate-x-1/2" data-handle="n"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-s-resize -bottom-2 left-1/2 transform -translate-x-1/2" data-handle="s"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-w-resize -left-2 top-1/2 transform -translate-y-1/2" data-handle="w"></div>
+                                    <div class="absolute w-4 h-4 bg-yellow-400 border-2 border-white cursor-e-resize -right-2 top-1/2 transform -translate-y-1/2" data-handle="e"></div>
+                                </div>
+
+                                <!-- Dark overlay outside crop area -->
+                                <div class="absolute inset-0 bg-black/50 pointer-events-none" style="clip-path: polygon(0 0, 100px 0, 100px 80px, 400px 80px, 400px 320px, 100px 320px, 100px 100%, 0 100%)"></div>
+                            </div>
+                        </div>
+
+                        <!-- Simple Controls -->
+                        <div class="mt-3 md:mt-4 space-y-2 md:space-y-3">
+                            <button id="enableCropBtn" onclick="enableCropMode()" class="w-full bg-amber-500 hover:bg-amber-600 text-white px-3 md:px-4 py-2 md:py-3 rounded transition text-sm md:text-base lg:text-lg font-semibold">
+                                🔲 Start Cropping
+                            </button>
+                            <button id="disableCropBtn" onclick="disableCropMode()" class="w-full bg-gray-500 hover:bg-gray-600 text-white px-3 md:px-4 py-2 md:py-3 rounded transition text-sm md:text-base lg:text-lg font-semibold hidden">
+                                ❌ Stop Cropping
+                            </button>
+                            <button onclick="acceptEditedImage()" class="w-full bg-green-500 hover:bg-green-600 text-white px-3 md:px-4 py-2 md:py-3 rounded transition text-sm md:text-base lg:text-lg font-semibold">
+                                ✅ Save This Image
+                            </button>
+                            <button onclick="closeImageEditor()" class="w-full bg-red-500 hover:bg-red-600 text-white px-3 md:px-4 py-2 md:py-3 rounded transition text-sm md:text-base lg:text-lg font-semibold">
+                                ❌ Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Info -->
+                <div class="bg-slate-700/50 rounded-lg p-3 md:p-4 border border-slate-600/50">
+                    <div class="grid grid-cols-2 gap-3 md:gap-4 text-xs md:text-sm">
+                        <div>
+                            <span class="text-slate-400">Image Size:</span>
+                            <div class="text-white" id="imageSize">-</div>
+                        </div>
+                        <div>
+                            <span class="text-slate-400">File Size:</span>
+                            <div class="text-white" id="fileSize">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-end gap-2 sm:gap-0 sm:space-x-4 p-3 sm:p-4 md:p-6 border-t border-slate-600">
+                <button onclick="closeImageEditor()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base">
+                    Cancel
+                </button>
+                <button onclick="acceptEditedImage()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 md:px-6 py-2 rounded-lg transition text-sm md:text-base">
+                    <i class="fas fa-check mr-2"></i>Use This Image
+                </button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Booking Modal -->
+    <div id="newBookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-2 md:p-4">
+        <div class="bg-slate-800 rounded-lg md:rounded-xl max-w-2xl w-full max-h-[95vh] overflow-y-auto">
+            <div class="sticky top-0 bg-slate-800 border-b border-slate-700 p-3 md:p-6 flex justify-between items-center">
+                <h3 class="text-base md:text-2xl font-semibold text-white">
+                    <i class="fas fa-plus-circle text-amber-500 mr-1 md:mr-2 text-sm md:text-xl"></i>
+                    <span id="newBookingModalTitle">Create New Booking</span>
+                </h3>
+                <button onclick="closeNewBookingModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fas fa-times text-lg md:text-2xl"></i>
+                </button>
+            </div>
+            <form id="adminBookingForm" class="p-3 md:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Guest Name *</label>
+                        <input type="text" id="adminGuestName" required class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Phone Number *</label>
+                        <input type="tel" id="adminGuestPhone" required class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Email Address *</label>
+                        <input type="email" id="adminGuestEmail" required class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Duration *</label>
+                        <select id="adminDurationType" required onchange="updateAdminPrice()" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-xs md:text-sm">
+                            <option value="6h">6 Hours - ₱999</option>
+                            <option value="10h">10 Hours - ₱1,599</option>
+                            <option value="21h">21 Hours (Overnight) - ₱1,799+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Check-in Time *</label>
+                        <input type="time" id="adminCheckInTime" required value="14:00" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <input type="hidden" id="adminCheckInDate">
+                    <input type="hidden" id="adminCheckOutDate">
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Number of Guests *</label>
+                        <input type="number" id="adminGuestCount" required value="2" min="1" max="10" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Total Amount *</label>
+                        <input type="number" id="adminTotalAmount" required value="999" min="0" step="0.01" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">Special Requests</label>
+                        <textarea id="adminSpecialRequests" rows="2" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-sm"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs md:text-sm font-medium text-slate-300 mb-1 md:mb-2">
+                            <i class="fas fa-id-card mr-1 md:mr-2"></i>Guest ID Photo (Optional)
+                        </label>
+                        <input type="file" id="adminGuestIdPhoto" accept="image/*" class="w-full bg-slate-700 text-slate-300 px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none file:mr-2 md:file:mr-4 file:py-1 md:file:py-2 file:px-2 md:file:px-4 file:rounded-lg file:border-0 file:text-xs md:file:text-sm file:font-semibold file:bg-amber-500 file:text-white hover:file:bg-amber-600 text-xs md:text-sm">
+                        <p class="text-[10px] md:text-xs text-slate-400 mt-1">Upload a photo of the guest's ID for verification</p>
+                    </div>
+
+                    <!-- Add-ons Section -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-300 mb-3">Add-ons</label>
+                        <div class="space-y-4">
+                            <!-- Pool Pass -->
+                            <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-swimmer text-blue-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-blue-900 text-base">Pool Pass</div>
+                                            <div class="text-sm text-blue-700">Swimming pool access - ₱150 each</div>
+                                            <div class="text-xs text-blue-600 mt-1">
+                                                <i class="fas fa-info-circle mr-1"></i>
+                                                <strong>Note:</strong> Price may vary during holidays (₱300 each)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('poolPass', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-blue-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-blue-200 flex items-center justify-center hover:border-blue-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminPoolPassCount" class="font-normal text-blue-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('poolPass', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-blue-300 flex items-center justify-center hover:border-blue-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Towels -->
+                            <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-bath text-green-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-green-900 text-base">Towels</div>
+                                            <div class="text-sm text-green-700">Fresh towel set - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('towels', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-green-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-green-200 flex items-center justify-center hover:border-green-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminTowelsCount" class="font-normal text-green-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('towels', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-green-300 flex items-center justify-center hover:border-green-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bath Robe -->
+                            <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-user-tie text-indigo-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-indigo-900 text-base">Bath Robe</div>
+                                            <div class="text-sm text-indigo-700">Luxury bath robe - ₱100 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('bathRobe', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-indigo-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-indigo-200 flex items-center justify-center hover:border-indigo-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminBathRobeCount" class="font-normal text-indigo-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('bathRobe', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-indigo-300 flex items-center justify-center hover:border-indigo-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extra Comforter -->
+                            <div class="p-4 bg-pink-50 rounded-lg border border-pink-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-bed text-pink-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-pink-900 text-base">Extra Comforter</div>
+                                            <div class="text-sm text-pink-700">Additional comforter - ₱100 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('extraComforter', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-pink-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-pink-200 flex items-center justify-center hover:border-pink-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminExtraComforterCount" class="font-normal text-pink-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('extraComforter', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-pink-300 flex items-center justify-center hover:border-pink-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Guest Kit -->
+                            <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-gift text-yellow-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-yellow-900 text-base">Guest Kit</div>
+                                            <div class="text-sm text-yellow-700">Amenity kit for guests - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('guestKit', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-yellow-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-yellow-200 flex items-center justify-center hover:border-yellow-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminGuestKitCount" class="font-normal text-yellow-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('guestKit', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-yellow-300 flex items-center justify-center hover:border-yellow-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extra Slippers -->
+                            <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center flex-1">
+                                        <i class="fas fa-shoe-prints text-gray-600 text-xl mr-3"></i>
+                                        <div>
+                                            <div class="font-medium text-gray-900 text-base">Extra Slippers</div>
+                                            <div class="text-sm text-gray-700">Comfortable slippers - ₱50 each</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <button type="button" onclick="updateAdminAddon('extraSlippers', -1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-gray-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:border-gray-200 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="adminExtraSlippersCount" class="font-normal text-gray-900 min-w-[16px] text-center">0</span>
+                                        <button type="button" onclick="updateAdminAddon('extraSlippers', 1)"
+                                                class="addon-counter-btn w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-gray-800 transition-colors">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" style="display:block;fill:none;height:12px;width:12px;stroke:currentColor;stroke-width:1.5;overflow:visible">
+                                                <path d="M6 1v10M1 6h10"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Breakdown -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-300 mb-3">Price Breakdown</label>
+                        <div id="adminPriceBreakdown" class="bg-amber-50 rounded-lg p-4">
+                            <!-- Price details will be loaded here -->
+                            <div class="text-center text-gray-500 py-4">
+                                <i class="fas fa-calculator text-3xl mb-2"></i>
+                                <p class="text-sm">Price will be calculated based on your selections</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Proof Upload -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-300 mb-3">
+                            <i class="fas fa-receipt mr-2"></i>Payment Proof (Optional)
+                        </label>
+                        <div class="bg-green-50 rounded-lg p-6 border border-green-200">
+                            <div class="space-y-4">
+                                <div class="border-2 border-dashed border-green-300 rounded-lg p-6 text-center hover:border-green-400 transition">
+                                    <input type="file" id="adminPaymentProof" name="paymentProof" accept="image/*" class="hidden" onchange="handleAdminPaymentProofUpload(this)">
+                                    <label for="adminPaymentProof" class="cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-green-500 mb-2"></i>
+                                        <p class="text-green-700 mb-1">Click to upload payment screenshot</p>
+                                        <p class="text-green-600 text-sm">PNG, JPG, JPEG up to 5MB</p>
+                                    </label>
+                                </div>
+
+                                <!-- Preview uploaded image -->
+                                <div id="adminPaymentProofPreview" class="hidden">
+                                    <div class="bg-white rounded-lg p-4 border border-green-200">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-sm font-medium text-green-900">Payment Proof:</span>
+                                            <button type="button" onclick="removeAdminPaymentProof()" class="text-red-500 hover:text-red-700">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                        <img id="adminPaymentProofImage" src="" alt="Payment Proof" class="max-w-full h-auto rounded border">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <p class="text-sm text-yellow-800">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    <strong>Note:</strong> Upload payment proof if guest has already paid. Booking will be pending verification until CSR approves.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+                        <i class="fas fa-check mr-2"></i>Create Booking
+                    </button>
+                    <button type="button" onclick="closeNewBookingModal()" class="bg-slate-600 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Haven Booking Calendar -->
+    <div class="dashboard-card rounded-xl p-3 md:p-6 mb-8">
+        <h3 class="text-base md:text-xl font-semibold text-white mb-3 md:mb-4">
+            <i class="fas fa-calendar-check text-amber-500 mr-2"></i>Haven Booking Calendar
+        </h3>
+
+        <!-- Haven Selector -->
+        <div class="mb-3 md:mb-4">
+            <select id="havenSelector" class="w-full bg-slate-700 text-white px-3 md:px-4 py-2 rounded-lg border border-slate-600 focus:border-amber-500 focus:outline-none text-xs md:text-sm">
+                <option value="">Select a Haven...</option>
+            </select>
+        </div>
+
+        <!-- Calendar Container -->
+        <div id="havenCalendar" class="bg-slate-700/30 rounded-lg p-2 md:p-4">
+            <div class="text-center text-slate-400 py-4 md:py-8">
+                <i class="fas fa-calendar-alt text-2xl md:text-4xl mb-2"></i>
+                <p class="text-xs md:text-sm">Select a Haven to view booking calendar</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Profit Details Modal -->
+    <div id="profitDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden overflow-y-auto" onclick="if(event.target === this) closeProfitModal()">
+        <div class="min-h-screen flex items-center justify-center p-2 sm:p-4">
+            <div class="bg-slate-800 rounded-xl sm:rounded-2xl shadow-2xl w-full max-w-4xl my-4 max-h-[95vh] overflow-y-auto">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-4 sm:p-6 border-b border-slate-700 sticky top-0 bg-slate-800 z-10">
+                    <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-white flex items-center">
+                        <i class="fas fa-chart-line text-green-500 mr-2 md:mr-3"></i>
+                        <span id="profitModalTitle">Profit Details</span>
+                    </h2>
+                    <button onclick="closeProfitModal()" class="text-slate-400 hover:text-white transition">
+                        <i class="fas fa-times text-xl md:text-2xl"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-4 sm:p-6" id="profitModalContent">
+                    <!-- Content will be dynamically loaded here -->
+                    <div class="text-center py-8">
+                        <i class="fas fa-spinner fa-spin text-4xl text-amber-500 mb-4"></i>
+                        <p class="text-slate-400">Loading details...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Haven Modal -->
+    <div id="addHavenModal" class="fixed inset-0 modal-overlay hidden z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Add New Haven</h2>
+                <button onclick="closeModal('addHavenModal')" class="text-gray-500 hover:text-gray-800 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form id="addHavenForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Haven Name *</label>
+                        <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="e.g., Haven 10">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tower *</label>
+                        <input type="text" name="tower" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="e.g., Tower A, Tower B, Building 1">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Floor *</label>
+                        <input type="text" name="floor" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="e.g., 5th Floor">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">View *</label>
+                        <input type="text" name="view" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="e.g., City View, Garden View, Sea View">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-800">Rate Structure</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">6 Hours Rate (₱) *</label>
+                            <input type="number" name="weekday_rate_6h" required min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="999" value="999">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">10 Hours Rate (₱) *</label>
+                            <input type="number" name="weekday_rate_10h" required min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="1599" value="1599">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">21 Hours Weekday (₱) *</label>
+                            <input type="number" name="weekday_rate_21h" required min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="1799" value="1799">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">21 Hours Weekend (Fri-Sat) (₱) *</label>
+                            <input type="number" name="weekend_rate_21h" required min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="1999" value="1999">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea name="description" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 text-gray-800" placeholder="Optional description of the haven..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Amenities</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="WiFi" class="mr-2" checked>
+                            <i class="fas fa-wifi mr-1 text-blue-400"></i>WiFi
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Netflix" class="mr-2" checked>
+                            <i class="fab fa-netflix mr-1 text-red-500"></i>Netflix
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="PS4" class="mr-2">
+                            <i class="fab fa-playstation mr-1 text-blue-500"></i>PS4
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Glow Bed" class="mr-2">
+                            <i class="fas fa-bed mr-1 text-yellow-400"></i>Glow Bed
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Air Conditioning" class="mr-2" checked>
+                            <i class="fas fa-snowflake mr-1 text-cyan-400"></i>Air Conditioning
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Kitchen" class="mr-2">
+                            <i class="fas fa-utensils mr-1 text-orange-400"></i>Kitchen
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Balcony" class="mr-2">
+                            <i class="fas fa-building mr-1 text-green-400"></i>Balcony
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="TV" class="mr-2" checked>
+                            <i class="fas fa-tv mr-1 text-purple-400"></i>TV
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Pool Access" class="mr-2" checked>
+                            <i class="fas fa-swimming-pool mr-1 text-blue-400"></i>Pool Access
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Parking" class="mr-2">
+                            <i class="fas fa-car mr-1 text-gray-400"></i>Parking
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Washer/Dryer" class="mr-2">
+                            <i class="fas fa-tshirt mr-1 text-indigo-400"></i>Washer/Dryer
+                        </label>
+                        <label class="flex items-center text-gray-700">
+                            <input type="checkbox" name="amenities" value="Towels" class="mr-2">
+                            <i class="fas fa-bath mr-1 text-teal-400"></i>Towels
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeModal('addHavenModal')"
+                            class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl transition">
+                        <i class="fas fa-plus mr-2"></i>Add Haven
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/activity-logger.js"></script>
+    <script src="js/partner-dashboard.js"></script>
+</body>
+</html>

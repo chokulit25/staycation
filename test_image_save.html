@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Image Save</title>
+</head>
+<body>
+    <h1>Test Haven Image Save</h1>
+    <button onclick="testSave()">Test Save Image to Haven 9</button>
+    <pre id="result"></pre>
+
+    <script>
+    async function testSave() {
+        const result = document.getElementById('result');
+        result.textContent = 'Testing...';
+
+        try {
+            // Create test image data
+            const testData = {
+                id: 9, // Haven 9
+                name: 'Haven 9',
+                tower: 'Tower A',
+                floor: 1,
+                view_type: 'Garden View',
+                weekday_rate_6h: 1799,
+                weekday_rate_10h: 1799,
+                weekday_rate_21h: 1799,
+                weekend_rate_21h: 1799,
+                images: [
+                    {
+                        id: Date.now().toString(),
+                        name: 'test-image.jpg',
+                        data: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+                        size: 100,
+                        uploaded_at: new Date().toISOString()
+                    }
+                ]
+            };
+
+            console.log('Sending test data:', testData);
+
+            const response = await fetch('../php/api/havens.php?action=update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(testData)
+            });
+
+            const apiResult = await response.json();
+            console.log('API Response:', apiResult);
+
+            result.textContent = JSON.stringify(apiResult, null, 2);
+
+            // Now fetch the haven to verify
+            const verifyResponse = await fetch('../php/api/havens.php?action=details&id=9');
+            const verifyResult = await verifyResponse.json();
+
+            result.textContent += '\n\n=== VERIFICATION ===\n';
+            result.textContent += 'Haven images count: ' + (verifyResult.haven.images ? verifyResult.haven.images.length : 0);
+            result.textContent += '\nImages: ' + JSON.stringify(verifyResult.haven.images, null, 2);
+
+        } catch (error) {
+            result.textContent = 'Error: ' + error.message;
+            console.error('Error:', error);
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+[18-Sep-2025 02:24:30 UTC] Upload attempt - POST: Array
+(
+)
+
+[18-Sep-2025 02:24:30 UTC] Upload attempt - FILES: Array
+(
+    [background] => Array
+        (
+            [name] => test.jpg
+            [type] => image/jpeg
+            [size] => 1000000
+            [tmp_name] => 
+            [error] => 4
+        )
+
+)
+
+[18-Sep-2025 04:26:04 Europe/Berlin] Upload attempt - POST: Array
+(
+)
+
+[18-Sep-2025 04:26:04 Europe/Berlin] Upload attempt - FILES: Array
+(
+    [background] => Array
+        (
+            [name] => PRIMARY DEVICE SPECIFICATIONS.png
+            [full_path] => PRIMARY DEVICE SPECIFICATIONS.png
+            [type] => image/png
+            [tmp_name] => C:\xampppp\tmp\php5851.tmp
+            [error] => 0
+            [size] => 26486
+        )
+
+)
+
+[18-Sep-2025 04:26:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function imagecreatefrompng() in C:\xampppp\htdocs\StaycationHaven\php\api\background.php:128
+Stack trace:
+#0 C:\xampppp\htdocs\StaycationHaven\php\api\background.php(99): BackgroundAPI->convertToJpg()
+#1 C:\xampppp\htdocs\StaycationHaven\php\api\background.php(209): BackgroundAPI->uploadBackground()
+#2 {main}
+  thrown in C:\xampppp\htdocs\StaycationHaven\php\api\background.php on line 128
